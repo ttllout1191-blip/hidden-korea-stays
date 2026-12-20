@@ -1,0 +1,2387 @@
+[
+  {
+    "id": "001",
+    "regionKey": "seoul",
+    "nearestAirport": "ICN",
+    "lat": 37.5805,
+    "lng": 126.9685,
+    "image": "images/stay_01.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/wxPtIEEuh7g",
+    "bookingUrl": "https://www.stayfolio.com/findstay/hanok-essay-nuha",
+    "i18n": {
+      "en": {
+        "region": "Seoul",
+        "title": "Private Stone Jacuzzi Hanok",
+        "location": "Jongno-gu, Seoul",
+        "distance": "Central Seoul",
+        "highlights": [
+          "Private sunken stone jacuzzi",
+          "Crackling stone fireplace",
+          "Quiet hanok courtyard"
+        ],
+        "transit": {
+          "public": "ICN AREX → Seoul Stn → Line 3 Gyeongbokgung (70 min)",
+          "taxi": "60 min from ICN · 30 min from GMP",
+          "car": "Not needed (walkable central Seoul)"
+        }
+      },
+      "zh": {
+        "region": "首尔",
+        "title": "首尔私汤石砌按摩浴缸韩屋",
+        "location": "首尔 钟路区",
+        "distance": "首尔市中心",
+        "highlights": [
+          "私密下沉式石砌按摩浴缸",
+          "温馨壁炉与传统木梁结构",
+          "静谧独享传统韩屋庭院"
+        ],
+        "transit": {
+          "public": "仁川机场AREX→首尔站→3号线景福宫站 (约70分钟)",
+          "taxi": "仁川机场约60分钟 · 金浦机场约30分钟",
+          "car": "首尔市中心步行/地铁最方便，无需租车"
+        }
+      },
+      "ja": {
+        "region": "ソウル",
+        "title": "ソウル貸切ジャグジー韓屋",
+        "location": "ソウル 鐘路区",
+        "distance": "ソウル中心部",
+        "highlights": [
+          "プライベート石造りジャグジー",
+          "暖炉と伝統的な木の梁",
+          "静かな貸切韓屋の中庭"
+        ],
+        "transit": {
+          "public": "仁川空港AREX→ソウル駅→3号線景福宮駅 (約70分)",
+          "taxi": "仁川空港から約60分 · 金浦空港から約30分",
+          "car": "ソウル中心部のため電車・タクシー推奨"
+        }
+      },
+      "ko": {
+        "region": "서울",
+        "title": "서울 서촌 프라이빗 자쿠지 한옥",
+        "location": "서울 종로구",
+        "distance": "서울 도심",
+        "highlights": [
+          "프라이빗 석조 자쿠지 스파",
+          "아늑한 벽난로와 전통 서까래",
+          "조용한 독채 한옥 중정 마당"
+        ],
+        "transit": {
+          "public": "인천공항 공항철도 → 서울역 → 3호선 경복궁역 (70분)",
+          "taxi": "인천공항 60분 · 김포공항 30분",
+          "car": "도심 한옥 특성상 대중교통·택시 추천"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🏯",
+        "queryKo": "경복궁",
+        "queryEn": "Gyeongbokgung Palace Seoul",
+        "i18n": {
+          "en": {
+            "name": "Gyeongbokgung Palace",
+            "dist": "8 min walk",
+            "tip": "Grand Joseon royal palace — free entry when wearing hanbok"
+          },
+          "zh": {
+            "name": "景福宫",
+            "dist": "步行8分钟",
+            "tip": "朝鲜王朝正宫，穿韩服可免费入场拍照"
+          },
+          "ja": {
+            "name": "景福宮",
+            "dist": "徒歩8分",
+            "tip": "朝鮮王朝最大の王宮・韓服着用で入場無料"
+          },
+          "ko": {
+            "name": "경복궁",
+            "dist": "도보 8분",
+            "tip": "서촌 골목에서 바로 이어지는 조선 대표 궁궐 산책"
+          }
+        }
+      },
+      {
+        "icon": "🥟",
+        "queryKo": "통인시장",
+        "queryEn": "Tongin Market Seoul",
+        "i18n": {
+          "en": {
+            "name": "Tongin Traditional Market",
+            "dist": "5 min walk",
+            "tip": "Famous brass-coin dosirak lunchbox & oil tteokbokki"
+          },
+          "zh": {
+            "name": "通仁传统市场",
+            "dist": "步行5分钟",
+            "tip": "人气铜钱便当盒饭与特色油炒年糕"
+          },
+          "ja": {
+            "name": "通仁市場",
+            "dist": "徒歩5分",
+            "tip": "名物の古銭弁当カフェと油トッポッキが楽しめる市場"
+          },
+          "ko": {
+            "name": "통인시장",
+            "dist": "도보 5분",
+            "tip": "엽전 도시락과 기름떡볶이로 유명한 서촌 전통시장"
+          }
+        }
+      },
+      {
+        "icon": "☕",
+        "queryKo": "서촌 카페거리",
+        "queryEn": "Seochon Village Seoul",
+        "i18n": {
+          "en": {
+            "name": "Seochon Hanok & Cafe Alley",
+            "dist": "3 min walk",
+            "tip": "Quiet artisan hanok cafes, indie bookshops & galleries"
+          },
+          "zh": {
+            "name": "西村韩屋咖啡街",
+            "dist": "步行3分钟",
+            "tip": "小众韩屋咖啡馆、独立书店与艺术画廊聚集地"
+          },
+          "ja": {
+            "name": "西村(ソチョン)カフェ通り",
+            "dist": "徒歩3分",
+            "tip": "おしゃれな韓屋カフェや雑貨店が並ぶ静かな路地"
+          },
+          "ko": {
+            "name": "서촌 골목·카페거리",
+            "dist": "도보 3분",
+            "tip": "감성 한옥 카페와 독립서점, 갤러리가 모여 있는 산책 코스"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "002",
+    "regionKey": "gangwon",
+    "nearestAirport": "ICN",
+    "lat": 37.8228,
+    "lng": 128.1555,
+    "image": "images/stay_02.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/jbXVslnJZCM",
+    "bookingUrl": "https://linktr.ee/HiddenKoreaStays",
+    "i18n": {
+      "en": {
+        "region": "Gangwon",
+        "title": "Forest Cedar Hinoki Retreat",
+        "location": "Gangwon-do, Korea",
+        "distance": "2 hrs from Seoul",
+        "highlights": [
+          "Deep cedar hinoki soaking tub",
+          "Reflecting water bridge",
+          "Mountain pine views"
+        ],
+        "transit": {
+          "public": "ITX/KTX from Seoul → Local Bus/Taxi 25 min",
+          "taxi": "25 min from nearest KTX/bus terminal",
+          "car": "2 hrs from Seoul via Expwy (Recommended · Free parking)"
+        }
+      },
+      "zh": {
+        "region": "江原道",
+        "title": "江原道森林桧木私汤旅馆",
+        "location": "韩国 江原道",
+        "distance": "距首尔约2小时",
+        "highlights": [
+          "直面松林的深邃桧木私汤",
+          "极具建筑美感的水上步道",
+          "静谧山林极简度假空间"
+        ],
+        "transit": {
+          "public": "首尔乘KTX/ITX至江原道后打车约25分钟",
+          "taxi": "距最近KTX站/客运站打车约25分钟",
+          "car": "首尔自驾约2小时 (强烈推荐 · 免费停车)"
+        }
+      },
+      "ja": {
+        "region": "江原道",
+        "title": "江原道・森のヒノキ風呂ステイ",
+        "location": "韓国 江原道",
+        "distance": "ソウルから約2時間",
+        "highlights": [
+          "松林を望む深いヒノキ風呂",
+          "水面に映える幻想的なブリッジ",
+          "静寂に包まれた山間の隠れ家"
+        ],
+        "transit": {
+          "public": "ソウルからKTX/ITX → 最寄駅からタクシー約25分",
+          "taxi": "最寄りのKTX駅・バスターミナルから約25分",
+          "car": "ソウルから高速で約2時間 (レンタカー推奨・無料駐車)"
+        }
+      },
+      "ko": {
+        "region": "강원",
+        "title": "강원 숲속 히노끼 료칸 스테이",
+        "location": "강원도",
+        "distance": "서울에서 2시간",
+        "highlights": [
+          "소나무 숲 통창 대형 히노끼탕",
+          "물 위를 걷는 감성 수공간 브릿지",
+          "고요한 산속 힐링 건축 스테이"
+        ],
+        "transit": {
+          "public": "서울 KTX/시외버스 이동 후 택시 약 25분",
+          "taxi": "인근 KTX역·터미널에서 택시 약 25분",
+          "car": "서울 출발 약 2시간 (렌트카 추천 · 무료 주차)"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🌲",
+        "queryKo": "인제 원대리 자작나무숲",
+        "queryEn": "Inje Wondae-ri Birch Forest Gangwon",
+        "i18n": {
+          "en": {
+            "name": "Wondae-ri Birch Forest",
+            "dist": "25 min drive",
+            "tip": "Fairytale white birch forest trail, magical in winter snow"
+          },
+          "zh": {
+            "name": "麟蹄院垈里白桦林",
+            "dist": "驾车25分钟",
+            "tip": "童话般的白色白桦林步道，冬季雪景尤为绝美"
+          },
+          "ja": {
+            "name": "麟蹄(インジェ)白樺の森",
+            "dist": "車で25分",
+            "tip": "幻想的な白い白樺並木、冬の雪景色が特に人気"
+          },
+          "ko": {
+            "name": "원대리 자작나무숲",
+            "dist": "차량 25분",
+            "tip": "하얀 자작나무가 장관을 이루는 강원 대표 힐링 숲길"
+          }
+        }
+      },
+      {
+        "icon": "🍜",
+        "queryKo": "강원 막국수 맛집",
+        "queryEn": "Gangwon Makguksu Buckwheat Noodles",
+        "i18n": {
+          "en": {
+            "name": "Local Buckwheat Makguksu",
+            "dist": "15 min drive",
+            "tip": "Nutty perilla-oil buckwheat noodles & boiled pork slices"
+          },
+          "zh": {
+            "name": "江原道荞麦冷面老店",
+            "dist": "驾车15分钟",
+            "tip": "必尝香浓紫苏油荞麦面配白切五花肉"
+          },
+          "ja": {
+            "name": "江原道名物マッククス",
+            "dist": "車で15分",
+            "tip": "香ばしいエゴマ油の蕎麦マッククスと茹で豚"
+          },
+          "ko": {
+            "name": "강원 들기름 막국수 맛집",
+            "dist": "차량 15분",
+            "tip": "고소한 들기름 막국수와 수육으로 즐기는 로컬 별미"
+          }
+        }
+      },
+      {
+        "icon": "☕",
+        "queryKo": "강원 숲뷰 카페",
+        "queryEn": "Gangwon Mountain View Cafe",
+        "i18n": {
+          "en": {
+            "name": "Pine Mountain View Cafe",
+            "dist": "10 min drive",
+            "tip": "Floor-to-ceiling forest window coffee & fresh pastries"
+          },
+          "zh": {
+            "name": "山林全景烘焙咖啡馆",
+            "dist": "驾车10分钟",
+            "tip": "落地窗直面松林山景，适合午后静享手冲咖啡"
+          },
+          "ja": {
+            "name": "森のパノラマカフェ",
+            "dist": "車で10分",
+            "tip": "全面窓から松林を眺めるゆったりコーヒータイム"
+          },
+          "ko": {
+            "name": "산속 통창 베이커리 카페",
+            "dist": "차량 10분",
+            "tip": "소나무 숲 뷰를 보며 쉬어가기 좋은 감성 대형 카페"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "003",
+    "regionKey": "jeju",
+    "nearestAirport": "CJU",
+    "lat": 33.2461,
+    "lng": 126.526,
+    "image": "images/stay_03.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/6wqg04n1b-U",
+    "bookingUrl": "https://linktr.ee/HiddenKoreaStays",
+    "i18n": {
+      "en": {
+        "region": "Jeju",
+        "title": "Heated Ocean Pool Villa",
+        "location": "Seogwipo, Jeju Island",
+        "distance": "1 hr flight from Seoul",
+        "highlights": [
+          "6m private heated ocean pool",
+          "Volcanic island panorama",
+          "Folding glass living room"
+        ],
+        "transit": {
+          "public": "Airport Bus #600 from Jeju Airport (CJU) (75 min)",
+          "taxi": "55 min directly from Jeju Airport (CJU)",
+          "car": "50 min from CJU (Best for Jeju · Free parking)"
+        }
+      },
+      "zh": {
+        "region": "济州岛",
+        "title": "济州海景恒温泳池独栋别墅",
+        "location": "济州岛 西归浦",
+        "distance": "首尔直飞1小时",
+        "highlights": [
+          "6米私密海景恒温泳池",
+          "直面济州火山岛绝美海景",
+          "全景折叠玻璃门客厅"
+        ],
+        "transit": {
+          "public": "济州机场(CJU)乘600路机场大巴 (约75分钟)",
+          "taxi": "济州机场(CJU)直达打车约55分钟",
+          "car": "济州机场自驾约50分钟 (济州首选 · 免费停车)"
+        }
+      },
+      "ja": {
+        "region": "済州島",
+        "title": "済州オーシャン温水プールヴィラ",
+        "location": "済州島 西帰浦",
+        "distance": "ソウルから空路1時間",
+        "highlights": [
+          "6mの貸切オーシャン温水プール",
+          "火山島を望むパノラマ海景",
+          "開放的な全面ガラスリビング"
+        ],
+        "transit": {
+          "public": "済州空港(CJU)からリムジンバス600番 (約75分)",
+          "taxi": "済州空港(CJU)からタクシーで約55分",
+          "car": "済州空港から車で約50分 (レンタカー最適・無料駐車)"
+        }
+      },
+      "ko": {
+        "region": "제주",
+        "title": "제주 오션뷰 온수 풀빌라",
+        "location": "제주 서귀포시",
+        "distance": "김포에서 비행 1시간",
+        "highlights": [
+          "6m 프라이빗 오션뷰 온수풀",
+          "범섬이 보이는 탁 트인 바다 전망",
+          "폴딩도어 통창 복층 거실"
+        ],
+        "transit": {
+          "public": "제주공항(CJU) 600번 리무진버스 이용 (약 75분)",
+          "taxi": "제주공항(CJU)에서 택시 약 55분",
+          "car": "제주공항 출발 약 50분 (렌트카 강력 추천 · 무료 주차)"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🌊",
+        "queryKo": "애월 한담해안산책로",
+        "queryEn": "Aewol Handam Coastal Walk Jeju",
+        "i18n": {
+          "en": {
+            "name": "Aewol Coastal Walk & Cafes",
+            "dist": "15 min drive",
+            "tip": "Volcanic basalt shore, transparent kayak & sunset cafes"
+          },
+          "zh": {
+            "name": "涯月汉潭海岸步道与咖啡街",
+            "dist": "驾车15分钟",
+            "tip": "火山玄武岩果冻海、透明皮划艇与日落海景咖啡馆"
+          },
+          "ja": {
+            "name": "涯月(エウォル)海岸カフェ通り",
+            "dist": "車で15分",
+            "tip": "エメラルドの海沿い散歩と絶景サンセットカフェ"
+          },
+          "ko": {
+            "name": "애월 한담해안산책로",
+            "dist": "차량 15분",
+            "tip": "에메랄드빛 제주 바다와 오션뷰 카페가 이어진 산책로"
+          }
+        }
+      },
+      {
+        "icon": "🏖️",
+        "queryKo": "협재해수욕장",
+        "queryEn": "Hyeopjae Beach Jeju",
+        "i18n": {
+          "en": {
+            "name": "Hyeopjae Emerald Beach",
+            "dist": "20 min drive",
+            "tip": "Crystal-clear turquoise shallows facing Biyangdo Island"
+          },
+          "zh": {
+            "name": "挟才海水浴场",
+            "dist": "驾车20分钟",
+            "tip": "白色贝壳沙滩与澄澈绿松石海面，正对飞扬岛"
+          },
+          "ja": {
+            "name": "挟才(ヒョプチェ)ビーチ",
+            "dist": "車で20分",
+            "tip": "飛揚島を望む透き通ったエメラルドグリーンの海"
+          },
+          "ko": {
+            "name": "협재해수욕장",
+            "dist": "차량 20분",
+            "tip": "비양도가 정면으로 보이는 제주 대표 에메랄드빛 해변"
+          }
+        }
+      },
+      {
+        "icon": "🍖",
+        "queryKo": "제주 흑돼지 맛집",
+        "queryEn": "Jeju Black Pork BBQ",
+        "i18n": {
+          "en": {
+            "name": "Jeju Black Pork Charcoal BBQ",
+            "dist": "10 min drive",
+            "tip": "Thick-cut local black pork grilled with savory meljeot dip"
+          },
+          "zh": {
+            "name": "济州黑猪肉炭火烤肉",
+            "dist": "驾车10分钟",
+            "tip": "厚切济州特色黑猪肉配咸香鳀鱼酱必吃体验"
+          },
+          "ja": {
+            "name": "済州黒豚炭火焼き",
+            "dist": "車で10分",
+            "tip": "厚切り黒豚を本場メルジョッ(イワシ塩辛)で堪能"
+          },
+          "ko": {
+            "name": "제주 흑돼지 숯불구이",
+            "dist": "차량 10분",
+            "tip": "두툼한 제주 흑돼지와 멜젓 조합의 필수 저녁 코스"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "004",
+    "regionKey": "gyeongju",
+    "nearestAirport": "PUS",
+    "lat": 35.8342,
+    "lng": 129.2102,
+    "image": "images/stay_04.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/zhjijPNxMHk",
+    "bookingUrl": "https://www.stayfolio.com/findstay/biroso-hanok",
+    "i18n": {
+      "en": {
+        "region": "Gyeongju",
+        "title": "Sunlit Private Jacuzzi Hanok",
+        "location": "Gyeongju, Gyeongsangbuk-do",
+        "distance": "2 hrs KTX from Seoul",
+        "highlights": [
+          "Sunlit sunken stone jacuzzi",
+          "Traditional tiled roof sunset",
+          "Private walled courtyard"
+        ],
+        "transit": {
+          "public": "KTX Seoul → Gyeongju Stn (2h) → Bus/Taxi 15 min",
+          "taxi": "15 min from Gyeongju KTX · 65 min from PUS Airport",
+          "car": "60 min from Gimhae (PUS) or Daegu (TAE) Airport"
+        }
+      },
+      "zh": {
+        "region": "庆州",
+        "title": "庆州阳光私密按摩浴缸独栋韩屋",
+        "location": "庆尚北道 庆州市",
+        "distance": "首尔KTX约2小时",
+        "highlights": [
+          "阳光洒入的大型石砌私汤浴缸",
+          "传统韩式瓦檐与绝美晚霞",
+          "高墙围合的静谧私密庭院"
+        ],
+        "transit": {
+          "public": "首尔KTX→庆州站(2小时)→打车/公交15分钟",
+          "taxi": "庆州KTX站约15分钟 · 釜山金海机场约65分钟",
+          "car": "从金海机场(PUS)或大邱机场(TAE)自驾约60分钟"
+        }
+      },
+      "ja": {
+        "region": "慶州",
+        "title": "慶州・光差し込む貸切ジャグジー韓屋",
+        "location": "慶尚北道 慶州市",
+        "distance": "ソウルからKTX約2時間",
+        "highlights": [
+          "陽射しあふれる大型石造りジャグジー",
+          "伝統瓦屋根と美しい夕焼け",
+          "高い塀に囲まれた完全貸切の中庭"
+        ],
+        "transit": {
+          "public": "ソウルからKTX慶州駅(2時間) → タクシー約15分",
+          "taxi": "慶州KTX駅から15分 · 金海空港(PUS)から約65分",
+          "car": "金海空港(PUS)・大邱空港(TAE)から車で約60分"
+        }
+      },
+      "ko": {
+        "region": "경주",
+        "title": "경주 프라이빗 자쿠지 독채 한옥",
+        "location": "경북 경주시",
+        "distance": "서울 KTX 2시간",
+        "highlights": [
+          "햇살 가득 들어오는 대형 석조 자쿠지",
+          "전통 기와 지붕과 아름다운 노을",
+          "높은 담장 안 우리만의 프라이빗 마당"
+        ],
+        "transit": {
+          "public": "서울역 KTX → 경주역(2시간) → 택시·버스 15분",
+          "taxi": "경주역 15분 · 김해공항(PUS) 65분",
+          "car": "김해공항(PUS)·대구공항(TAE)에서 차로 60분"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🛍️",
+        "queryKo": "경주 황리단길",
+        "queryEn": "Hwangnidan-gil Gyeongju",
+        "i18n": {
+          "en": {
+            "name": "Hwangnidan-gil Hanok Street",
+            "dist": "5 min walk",
+            "tip": "Trendy hanok cafes, 10-won cheese bread & boutique shops"
+          },
+          "zh": {
+            "name": "皇理团路韩屋街",
+            "dist": "步行5分钟",
+            "tip": "人气韩屋咖啡店、10元芝士饼与复古文创小店"
+          },
+          "ja": {
+            "name": "皇理団ギル(ファンニダンギル)",
+            "dist": "徒歩5分",
+            "tip": "韓屋カフェや名物10ウォンパンが並ぶ慶州の人気通り"
+          },
+          "ko": {
+            "name": "황리단길",
+            "dist": "도보 5분",
+            "tip": "한옥 카페·소품샵·십원빵 먹거리가 모인 경주 핫플레이스"
+          }
+        }
+      },
+      {
+        "icon": "🌿",
+        "queryKo": "경주 대릉원 첨성대",
+        "queryEn": "Daereungwon Tombs Cheomseongdae Gyeongju",
+        "i18n": {
+          "en": {
+            "name": "Daereungwon & Cheomseongdae",
+            "dist": "8 min walk",
+            "tip": "Iconic Silla royal mounds & 7th-century stone observatory"
+          },
+          "zh": {
+            "name": "大陵苑与瞻星台",
+            "dist": "步行8分钟",
+            "tip": "新罗王陵草丘网红拍照点与千年古天文台"
+          },
+          "ja": {
+            "name": "大陵苑・瞻星台",
+            "dist": "徒歩8分",
+            "tip": "新羅王朝の古墳群と現存最古の石造天文台"
+          },
+          "ko": {
+            "name": "대릉원·첨성대",
+            "dist": "도보 8분",
+            "tip": "목련 포토존과 천년 신라 야경 산책이 아름다운 명소"
+          }
+        }
+      },
+      {
+        "icon": "🌙",
+        "queryKo": "경주 동궁과 월지",
+        "queryEn": "Donggung Palace and Wolji Pond Gyeongju",
+        "i18n": {
+          "en": {
+            "name": "Donggung Palace & Wolji Pond",
+            "dist": "10 min drive",
+            "tip": "Must-visit nighttime mirror reflection of illuminated pavilions"
+          },
+          "zh": {
+            "name": "东宫与月池 (雁鸭池)",
+            "dist": "驾车10分钟",
+            "tip": "韩国顶级夜景，华灯初上时湖面亭台倒影如画"
+          },
+          "ja": {
+            "name": "東宮と月池(雁鴨池)",
+            "dist": "車で10分",
+            "tip": "水面にライトアップが映る慶州屈指の絶景夜景スポット"
+          },
+          "ko": {
+            "name": "동궁과 월지",
+            "dist": "차량 10분",
+            "tip": "해 질 녘 연못에 비치는 야경이 압권인 경주 필수 코스"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "005",
+    "regionKey": "busan",
+    "nearestAirport": "PUS",
+    "lat": 35.1532,
+    "lng": 129.1186,
+    "image": "images/stay_05.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/8Pa5riyrsWc",
+    "bookingUrl": "https://www.stayfolio.com/findstay/onuji-stay",
+    "i18n": {
+      "en": {
+        "region": "Busan",
+        "title": "Gwangan Bridge Hinoki Stay",
+        "location": "Gwangalli, Busan",
+        "distance": "2.5 hrs KTX from Seoul",
+        "highlights": [
+          "Hinoki bath facing Gwangan Bridge",
+          "Floor-to-ceiling ocean glass",
+          "Minimalist warm-wood suite"
+        ],
+        "transit": {
+          "public": "PUS Airport Light Rail → Line 2 Gwangalli Stn (55 min)",
+          "taxi": "40 min from Gimhae Airport (PUS) · 25 min from Busan KTX",
+          "car": "Easy by Subway/Taxi (beachfront parking limited)"
+        }
+      },
+      "zh": {
+        "region": "釜山",
+        "title": "釜山广安大桥全景桧木汤宿",
+        "location": "釜山 广安里",
+        "distance": "首尔KTX约2.5小时",
+        "highlights": [
+          "正对广安大桥的私密桧木浴缸",
+          "落地全景海景大窗",
+          "极简原木治愈系海滨套房"
+        ],
+        "transit": {
+          "public": "金海机场(PUS)轻轨→2号线广安站 (约55分钟)",
+          "taxi": "金海机场约40分钟 · 釜山KTX站约25分钟",
+          "car": "海边停车位有限，地铁/打车出行最轻松"
+        }
+      },
+      "ja": {
+        "region": "釜山",
+        "title": "釜山・広安大橋オーシャンヒノキ宿",
+        "location": "釜山 広安里",
+        "distance": "ソウルからKTX約2.5時間",
+        "highlights": [
+          "広安大橋を正面に望む貸切ヒノキ風呂",
+          "海を一望するパノラマ全面ガラス",
+          "温もりあるミニマルウッドスイート"
+        ],
+        "transit": {
+          "public": "金海空港(PUS)軽電鉄→2号線広安駅 (約55分)",
+          "taxi": "金海空港から約40分 · 釜山KTX駅から約25分",
+          "car": "地下鉄・タクシー移動が便利 (海辺は駐車制限あり)"
+        }
+      },
+      "ko": {
+        "region": "부산",
+        "title": "부산 광안대교 오션뷰 히노끼 스테이",
+        "location": "부산 광안리",
+        "distance": "서울 KTX 2시간 30분",
+        "highlights": [
+          "광안대교가 정면으로 보이는 히노끼탕",
+          "침대 옆 파노라마 통창 오션뷰",
+          "따뜻한 우드 감성 미니멀 스위트"
+        ],
+        "transit": {
+          "public": "김해공항(PUS) 경전철 → 2호선 광안역 (55분)",
+          "taxi": "김해공항 40분 · 부산역 KTX 25분",
+          "car": "해변가 주차 혼잡으로 지하철·택시 추천"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🌉",
+        "queryKo": "광안리 해수욕장",
+        "queryEn": "Gwangalli Beach Busan",
+        "i18n": {
+          "en": {
+            "name": "Gwangalli Beach & Drone Show",
+            "dist": "3 min walk",
+            "tip": "Front-row Gwangan Bridge night views & free Saturday drone show"
+          },
+          "zh": {
+            "name": "广安里海水浴场与无人机秀",
+            "dist": "步行3分钟",
+            "tip": "正面欣赏广安大桥夜景，每周六晚免费无人机表演"
+          },
+          "ja": {
+            "name": "広安里ビーチ・ドローンショー",
+            "dist": "徒歩3分",
+            "tip": "広安大橋の夜景と毎週土曜の無料ドローンショー"
+          },
+          "ko": {
+            "name": "광안리 해수욕장",
+            "dist": "도보 3분",
+            "tip": "광안대교 야경 산책과 매주 토요일 드론 라이트쇼 명소"
+          }
+        }
+      },
+      {
+        "icon": "🐟",
+        "queryKo": "부산 밀락더마켓",
+        "queryEn": "Millak The Market Busan",
+        "i18n": {
+          "en": {
+            "name": "Millak The Market",
+            "dist": "8 min walk",
+            "tip": "Trendy harbor food hall with ocean stairs & craft beer"
+          },
+          "zh": {
+            "name": "民乐The Market海景市集",
+            "dist": "步行8分钟",
+            "tip": "人气海景阶梯美食广场、精酿啤酒与潮流快闪店"
+          },
+          "ja": {
+            "name": "ミラック・ザ・マーケット",
+            "dist": "徒歩8分",
+            "tip": "海を眺める階段席が人気のトレンド複合フードホール"
+          },
+          "ko": {
+            "name": "밀락더마켓",
+            "dist": "도보 8분",
+            "tip": "광안대교 뷰 계단 좌석과 부산 로컬 맛집이 모인 복합공간"
+          }
+        }
+      },
+      {
+        "icon": "🚃",
+        "queryKo": "해운대 블루라인파크 스카이캡슐",
+        "queryEn": "Haeundae Blueline Park Sky Capsule Busan",
+        "i18n": {
+          "en": {
+            "name": "Haeundae Sky Capsule",
+            "dist": "15 min drive",
+            "tip": "Private colorful coastal rail pod gliding over the sea"
+          },
+          "zh": {
+            "name": "海云台天空胶囊小火车",
+            "dist": "驾车15分钟",
+            "tip": "超火彩色空中海景小火车，建议提前网上预约"
+          },
+          "ja": {
+            "name": "海雲台スカイカプセル",
+            "dist": "車で15分",
+            "tip": "海沿いを走るカラフルな個室モノレール(事前予約推奨)"
+          },
+          "ko": {
+            "name": "해운대 스카이캡슐",
+            "dist": "차량 15분",
+            "tip": "바다 위를 달리는 미포~청사포 감성 해변 열차"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "006",
+    "regionKey": "nearseoul",
+    "nearestAirport": "GMP",
+    "lat": 37.4917,
+    "lng": 127.4876,
+    "image": "images/stay_06.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/t6Bj_wLryDU",
+    "bookingUrl": "https://www.stayfolio.com/findstay/onsoop",
+    "i18n": {
+      "en": {
+        "region": "Near Seoul",
+        "title": "Forest Sauna & Firepit Villa",
+        "location": "Yangpyeong, Gyeonggi-do",
+        "distance": "1 hr from Seoul",
+        "highlights": [
+          "Cedar barrel dry sauna",
+          "Private outdoor firepit",
+          "Indoor wood-burning fireplace"
+        ],
+        "transit": {
+          "public": "KTX/Subway to Yangpyeong Stn (50 min) → Taxi 15 min",
+          "taxi": "15 min from Yangpyeong Stn · 75 min from GMP Airport",
+          "car": "1 hr from Seoul · 95 min from ICN (Free private parking)"
+        }
+      },
+      "zh": {
+        "region": "首尔近郊",
+        "title": "杨平森林桑拿与篝火独栋别墅",
+        "location": "京畿道 杨平郡",
+        "distance": "距首尔仅1小时",
+        "highlights": [
+          "森林景半月窗桧木干蒸桑拿",
+          "私密户外草坪篝火区",
+          "室内温馨柴火壁炉与全景林窗"
+        ],
+        "transit": {
+          "public": "首尔乘KTX/地铁至杨平站(50分钟)→打车15分钟",
+          "taxi": "杨平站打车15分钟 · 金浦机场约75分钟",
+          "car": "首尔自驾1小时 · 仁川机场约95分钟 (免费私家车位)"
+        }
+      },
+      "ja": {
+        "region": "ソウル近郊",
+        "title": "楊平・森のサウナ＆焚き火ヴィラ",
+        "location": "京畿道 楊平郡",
+        "distance": "ソウルから車で1時間",
+        "highlights": [
+          "森を望む半月窓のヒノキサウナ",
+          "貸切ガーデンの焚き火スペース",
+          "薪ストーブと全面フォレストビュー"
+        ],
+        "transit": {
+          "public": "ソウルからKTX/電車で楊平駅(50分) → タクシー15分",
+          "taxi": "楊平駅から15分 · 金浦空港(GMP)から約75分",
+          "car": "ソウルから車で1時間 · 仁川空港から95分 (無料駐車)"
+        }
+      },
+      "ko": {
+        "region": "서울 근교",
+        "title": "양평 숲속 사우나 & 불멍 독채",
+        "location": "경기 양평군",
+        "distance": "서울에서 1시간",
+        "highlights": [
+          "숲뷰 반달 통창 편백 건식 사우나",
+          "프라이빗 야외 마당 불멍 파이어핏",
+          "거실 벽난로와 탁 트인 숲뷰 통창"
+        ],
+        "transit": {
+          "public": "청량리 KTX·경의중앙선 양평역(50분) → 택시 15분",
+          "taxi": "양평역 15분 · 김포공항 75분",
+          "car": "서울 출발 1시간 · 인천공항 95분 (전용 무료 주차)"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🌅",
+        "queryKo": "양평 두물머리",
+        "queryEn": "Dumulmeori Yangpyeong",
+        "i18n": {
+          "en": {
+            "name": "Dumulmeori Two-River Point",
+            "dist": "25 min drive",
+            "tip": "Misty river sunrise spot & famous lotus-leaf hotdog"
+          },
+          "zh": {
+            "name": "杨平两水头",
+            "dist": "驾车25分钟",
+            "tip": "韩剧经典晨雾江景取景地，必吃荷叶热狗"
+          },
+          "ja": {
+            "name": "楊平・両水里(トゥムルモリ)",
+            "dist": "車で25分",
+            "tip": "朝霧と大樹が美しい名所・名物の蓮の葉ホットドッグ"
+          },
+          "ko": {
+            "name": "양평 두물머리",
+            "dist": "차량 25분",
+            "tip": "물안개 피는 강변 산책과 명물 연핫도그가 유명한 곳"
+          }
+        }
+      },
+      {
+        "icon": "🪷",
+        "queryKo": "양평 세미원",
+        "queryEn": "Semewon Garden Yangpyeong",
+        "i18n": {
+          "en": {
+            "name": "Semewon Water Garden",
+            "dist": "25 min drive",
+            "tip": "Peaceful traditional water garden & floating boat bridge"
+          },
+          "zh": {
+            "name": "洗美苑水上庭院",
+            "dist": "驾车25分钟",
+            "tip": "宁静优雅的韩式水上庭院与木船浮桥"
+          },
+          "ja": {
+            "name": "洗美苑(セミウォン)庭園",
+            "dist": "車で25分",
+            "tip": "美しい水上庭園と伝統的な木舟の橋を歩いて渡れる名所"
+          },
+          "ko": {
+            "name": "세미원 정원",
+            "dist": "차량 25분",
+            "tip": "배다리를 건너 두물머리와 이어지는 사계절 수생정원"
+          }
+        }
+      },
+      {
+        "icon": "🥐",
+        "queryKo": "양평 숲뷰 대형 베이커리 카페",
+        "queryEn": "Yangpyeong Forest Bakery Cafe",
+        "i18n": {
+          "en": {
+            "name": "Yangpyeong Pine Bakery Cafe",
+            "dist": "12 min drive",
+            "tip": "Sunlit forest-view terrace pastries & slow morning coffee"
+          },
+          "zh": {
+            "name": "杨平森林景观烘焙咖啡馆",
+            "dist": "驾车12分钟",
+            "tip": "被松林环绕的阳光玻璃房咖啡与现烤面包"
+          },
+          "ja": {
+            "name": "楊平・森のベーカリーカフェ",
+            "dist": "車で12分",
+            "tip": "木漏れ日の中で焼きたてパンとコーヒーを楽しむカフェ"
+          },
+          "ko": {
+            "name": "양평 숲뷰 베이커리 카페",
+            "dist": "차량 12분",
+            "tip": "체크아웃 후 들르기 좋은 양평 숲속 대형 베이커리"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "007",
+    "regionKey": "jeolla",
+    "nearestAirport": "RSU",
+    "lat": 34.7219,
+    "lng": 127.7436,
+    "image": "images/stay_07.jpg",
+    "youtubeUrl": "https://www.youtube.com/channel/UC8aHLYtLKQOdG5g5rlPSJkw",
+    "bookingUrl": "https://www.trip.com/hotels/yeosu-hotel-detail-26439768/la-terrace-resort/?Allianceid=11713843&SID=338329916&trip_sub1=hks_007",
+    "i18n": {
+      "en": {
+        "region": "Yeosu",
+        "title": "Ocean Infinity Pool & Winter Market Resort",
+        "location": "Yeosu, Jeollanam-do",
+        "distance": "25 min from Yeosu Airport",
+        "highlights": [
+          "Heated oceanfront infinity pool at sunset",
+          "European-style Christmas market & carousel",
+          "Glowing private cabanas & ocean-view suites"
+        ],
+        "transit": {
+          "public": "Seoul Yongsan KTX → Yeosu Expo Stn (2h 50m) + 15 min taxi",
+          "taxi": "25 min from Yeosu Airport (RSU) · 15 min from Yeosu Expo Stn",
+          "car": "Free resort parking available"
+        }
+      },
+      "zh": {
+        "region": "丽水",
+        "title": "海景无边泳池与圣诞冬日市集度假村",
+        "location": "全罗南道 丽水市",
+        "distance": "距丽水机场约25分钟",
+        "highlights": [
+          "绝美日落海景恒温无边泳池",
+          "度假村内欧式圣诞市集与旋转木马",
+          "私密海景凉亭与宽敞木质海景客房"
+        ],
+        "transit": {
+          "public": "首尔龙山站KTX → 丽水EXPO站(约2小时50分) + 出租车15分钟",
+          "taxi": "丽水机场(RSU)打车约25分钟 · 丽水EXPO站约15分钟",
+          "car": "度假村内提供免费停车场"
+        }
+      },
+      "ja": {
+        "region": "麗水",
+        "title": "オーシャンインフィニティプール＆冬マーケット",
+        "location": "全羅南道 麗水市",
+        "distance": "麗水空港から車で25分",
+        "highlights": [
+          "夕焼けの海を一望する温水インフィニティプール",
+          "リゾート内のクリスマスマーケット＆メリーゴーランド",
+          "幻想的なナイトカバナ＆オーシャンビュー客室"
+        ],
+        "transit": {
+          "public": "ソウル龍山KTX → 麗水EXPO駅(約2時間50分) + タクシー15分",
+          "taxi": "麗水空港(RSU)から約25分・麗水EXPO駅から約15分",
+          "car": "無料駐車場完備"
+        }
+      },
+      "ko": {
+        "region": "여수",
+        "title": "여수 오션뷰 인피니티풀 & 크리스마스 리조트",
+        "location": "전남 여수시 돌산읍",
+        "distance": "여수엑스포역 차량 15분",
+        "highlights": [
+          "노을 지는 여수 바다 위 온수 인피니티풀",
+          "유럽풍 크리스마스 마켓 & 회전목마",
+          "반짝이는 프라이빗 카바나 & 오션뷰 객실"
+        ],
+        "transit": {
+          "public": "용산역 KTX → 여수엑스포역(2시간 50분) + 택시 15분",
+          "taxi": "여수공항(RSU) 25분 · 여수엑스포역 15분",
+          "car": "리조트 내 무료 주차 가능"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🚡",
+        "queryKo": "여수 해상케이블카",
+        "queryEn": "Yeosu Maritime Cable Car",
+        "i18n": {
+          "en": {
+            "name": "Yeosu Maritime Cable Car",
+            "dist": "10 min drive",
+            "tip": "Glass-floor ocean cable car connecting Dolsan & Jasan"
+          },
+          "zh": {
+            "name": "丽水海上缆车",
+            "dist": "驾车10分钟",
+            "tip": "横跨丽水海面的透明水晶车厢缆车"
+          },
+          "ja": {
+            "name": "麗水海上ケーブルカー",
+            "dist": "車で10分",
+            "tip": "海の上を空中散歩できる絶景クリスタルキャビン"
+          },
+          "ko": {
+            "name": "여수 해상케이블카",
+            "dist": "차량 10분",
+            "tip": "돌산과 자산을 잇는 바다 위 크리스탈 캐빈"
+          }
+        }
+      },
+      {
+        "icon": "🌉",
+        "queryKo": "여수 낭만포차거리",
+        "queryEn": "Yeosu Romantic Pocha Street",
+        "i18n": {
+          "en": {
+            "name": "Yeosu Romantic Pocha Street",
+            "dist": "15 min drive",
+            "tip": "Iconic night-view seafood stalls under Dolsan Bridge"
+          },
+          "zh": {
+            "name": "丽水浪漫布帐马车街",
+            "dist": "驾车15分钟",
+            "tip": "在突山大桥夜景下品尝海鲜美食的热门夜市"
+          },
+          "ja": {
+            "name": "麗水浪漫ポチャ通り",
+            "dist": "車で15分",
+            "tip": "麗水の夜景を眺めながら海鮮料理を楽しめる名所"
+          },
+          "ko": {
+            "name": "여수 낭만포차거리",
+            "dist": "차량 15분",
+            "tip": "여수 밤바다와 돌산대교 야경 속 해산물 맛집 거리"
+          }
+        }
+      },
+      {
+        "icon": "🌺",
+        "queryKo": "여수 오동도",
+        "queryEn": "Odongdo Island Yeosu",
+        "i18n": {
+          "en": {
+            "name": "Odongdo Camellia Island",
+            "dist": "18 min drive",
+            "tip": "Scenic coastal trails & winter-blooming red camellias"
+          },
+          "zh": {
+            "name": "丽水梧桐岛",
+            "dist": "驾车18分钟",
+            "tip": "冬日山茶花盛开的海岸步道与灯塔观景台"
+          },
+          "ja": {
+            "name": "麗水 梧桐島(オドンド)",
+            "dist": "車で18分",
+            "tip": "冬に赤い椿が咲く海岸散歩道と灯台"
+          },
+          "ko": {
+            "name": "여수 오동도",
+            "dist": "차량 18분",
+            "tip": "겨울 동백꽃이 피는 해안 산책로와 등대 전망대"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "008",
+    "regionKey": "jeju",
+    "nearestAirport": "CJU",
+    "lat": 33.4281,
+    "lng": 126.4712,
+    "image": "images/stay_08.jpg",
+    "youtubeUrl": "https://www.youtube.com/channel/UC8aHLYtLKQOdG5g5rlPSJkw",
+    "bookingUrl": "https://www.trip.com/hotels/jeju-hotel-detail-100386385/amber-pure-hill-hotel-resort/?Allianceid=11713843&SID=338329916&trip_sub1=hks_008",
+    "i18n": {
+      "en": {
+        "region": "Jeju",
+        "title": "520m Hallasan Glass Infinity Pool Resort",
+        "location": "Jeju-si, Jeju Island",
+        "distance": "20 min from Jeju Airport",
+        "highlights": [
+          "Glass-walled rooftop infinity pool at 520m elevation",
+          "Private open-air mineral spa in Jeju forest",
+          "5-star wood-toned suites overlooking Mt. Hallasan"
+        ],
+        "transit": {
+          "public": "CJU Airport → Bus 240 to 1100-ro Forest Stop (30 min)",
+          "taxi": "20 min from Jeju International Airport (CJU)",
+          "car": "20 min drive from CJU · Free valet/resort parking"
+        }
+      },
+      "zh": {
+        "region": "济州岛",
+        "title": "海拔520米汉拿山透明玻璃无边泳池度假村",
+        "location": "济州特别自治道 济州市",
+        "distance": "距济州机场约20分钟",
+        "highlights": [
+          "海拔520米汉拿山林间悬空透明无边泳池",
+          "森林私密露天温泉与香槟放松体验",
+          "俯瞰汉拿山的五星级原木套房"
+        ],
+        "transit": {
+          "public": "济州机场乘坐240路公交至1100路林区站(约30分钟)",
+          "taxi": "济州国际机场(CJU)打车约20分钟",
+          "car": "距济州机场自驾20分钟 · 提供免费停车"
+        }
+      },
+      "ja": {
+        "region": "済州島",
+        "title": "標高520m 漢拏山の透明インフィニティプール",
+        "location": "済州特別自治道 済州市",
+        "distance": "済州空港から車で20分",
+        "highlights": [
+          "標高520mの森に浮かぶガラス張りインフィニティプール",
+          "森に囲まれたプライベート露天スパ",
+          "漢拏山を望む5つ星ウッドスイートルーム"
+        ],
+        "transit": {
+          "public": "済州空港から240番バスで1100道路方面へ約30分",
+          "taxi": "済州国際空港(CJU)からタクシーで約20分",
+          "car": "空港から車で20分・無料駐車場完備"
+        }
+      },
+      "ko": {
+        "region": "제주",
+        "title": "해발 520m 한라산 투명 인피니티풀 리조트",
+        "location": "제주시 1100로 (한라산 중산간)",
+        "distance": "제주공항 차량 20분",
+        "highlights": [
+          "해발 520m 숲속 공중 투명 유리 인피니티풀",
+          "프라이빗 숲 뷰 노천 스파 & 온수풀",
+          "한라산 능선이 보이는 5성급 우드 스위트룸"
+        ],
+        "transit": {
+          "public": "제주공항 → 240번 버스 이용 1100로 하차 (약 30분)",
+          "taxi": "제주국제공항(CJU)에서 택시 20분",
+          "car": "제주공항 차량 20분 · 리조트 무료 주차"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "⛰️",
+        "queryKo": "한라산 어리목탐방로",
+        "queryEn": "Hallasan Eorimok Trail",
+        "i18n": {
+          "en": {
+            "name": "Hallasan Eorimok Trail",
+            "dist": "10 min drive",
+            "tip": "Scenic snow-covered mountain boardwalk & winter forest trail"
+          },
+          "zh": {
+            "name": "汉拿山御里牧登山路",
+            "dist": "驾车10分钟",
+            "tip": "绝美的汉拿山雪景林间栈道"
+          },
+          "ja": {
+            "name": "漢拏山 御里牧コース",
+            "dist": "車で10分",
+            "tip": "冬は美しい雪景色が広がる漢拏山の人気トレイル"
+          },
+          "ko": {
+            "name": "한라산 어리목 탐방로",
+            "dist": "차량 10분",
+            "tip": "겨울 설경 산책하기 좋은 한라산 대표 탐방 코스"
+          }
+        }
+      },
+      {
+        "icon": "🌲",
+        "queryKo": "제주 한라수목원",
+        "queryEn": "Halla Arboretum Jeju",
+        "i18n": {
+          "en": {
+            "name": "Halla Arboretum",
+            "dist": "12 min drive",
+            "tip": "Peaceful native Jeju forest walk & night food market nearby"
+          },
+          "zh": {
+            "name": "汉拿树木园",
+            "dist": "驾车12分钟",
+            "tip": "漫步济州原生林与傍晚树木园夜市"
+          },
+          "ja": {
+            "name": "漢拏樹木園",
+            "dist": "車で12分",
+            "tip": "済州の自然林散策と夜の樹木園ナイトマーケット"
+          },
+          "ko": {
+            "name": "한라수목원",
+            "dist": "차량 12분",
+            "tip": "조용한 숲 산책과 저녁 수목원 야시장 코스"
+          }
+        }
+      },
+      {
+        "icon": "🌊",
+        "queryKo": "제주 이호테우해변",
+        "queryEn": "Iho Tewoo Beach Jeju",
+        "i18n": {
+          "en": {
+            "name": "Iho Tewoo Beach",
+            "dist": "22 min drive",
+            "tip": "Iconic red & white horse lighthouses at golden sunset"
+          },
+          "zh": {
+            "name": "梨湖木筏海边",
+            "dist": "驾车22分钟",
+            "tip": "济州标志性的红白小马灯塔与日落海滩"
+          },
+          "ja": {
+            "name": "梨湖テウ海水浴場",
+            "dist": "車で22分",
+            "tip": "赤と白の馬の灯台がフォトジェニックな夕日スポット"
+          },
+          "ko": {
+            "name": "이호테우 해변",
+            "dist": "차량 22분",
+            "tip": "공항 근처 붉은·하얀 말 등대와 노을 명소"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "009",
+    "regionKey": "gangwon",
+    "nearestAirport": "ICN",
+    "lat": 37.7985,
+    "lng": 128.9125,
+    "image": "images/stay_09.jpg",
+    "youtubeUrl": "https://www.youtube.com/channel/UC8aHLYtLKQOdG5g5rlPSJkw",
+    "bookingUrl": "https://www.trip.com/hotels/gangneung-si-hotel-detail-15677672/skybay-gyeongpo-hotel/?Allianceid=11713843&SID=338329916&trip_sub1=hks_009",
+    "i18n": {
+      "en": {
+        "region": "Gangneung",
+        "title": "Twin-Tower Oceanfront Hotel Near Goblin & BTS Spots",
+        "location": "Gyeongpo Beach, Gangneung",
+        "distance": "15 min from Gangneung KTX",
+        "highlights": [
+          "Iconic twin-tower ocean & Gyeongpo Lake views",
+          "Near Goblin Breakwater & BTS Bus Stop",
+          "Panoramic sea-view dining & lounge"
+        ],
+        "transit": {
+          "public": "Seoul Stn KTX → Gangneung Stn (2h) + 15 min taxi",
+          "taxi": "15 min from Gangneung KTX Station",
+          "car": "Free guest parking on-site"
+        }
+      },
+      "zh": {
+        "region": "江陵",
+        "title": "鬼怪防波堤与BTS打卡地旁海景双子塔酒店",
+        "location": "江原道 江陵市 镜浦海滩",
+        "distance": "距江陵KTX站15分钟",
+        "highlights": [
+          "镜浦海滩与镜浦湖全景海景双子塔酒店",
+          "毗邻《鬼怪》防波堤与BTS公交站打卡地",
+          "全景海景餐厅与休闲酒廊"
+        ],
+        "transit": {
+          "public": "首尔站KTX → 江陵站(约2小时) + 出租车15分钟",
+          "taxi": "江陵KTX站打车约15分钟",
+          "car": "酒店内提供免费停车"
+        }
+      },
+      "ja": {
+        "region": "江陵",
+        "title": "トッケビ防波堤・BTS聖地近くのオーシャンビューホテル",
+        "location": "江原道 江陵市 鏡浦ビーチ",
+        "distance": "江陵KTX駅から車で15分",
+        "highlights": [
+          "鏡浦海と湖を一望するツインタワーホテル",
+          "ドラマ「トッケビ」防波堤＆BTSバス停へ好アクセス",
+          "パノラマオーシャンビューレストラン＆ラウンジ"
+        ],
+        "transit": {
+          "public": "ソウル駅KTX → 江陵駅(約2時間) + タクシー15分",
+          "taxi": "江陵KTX駅から約15分",
+          "car": "宿泊者無料駐車場あり"
+        }
+      },
+      "ko": {
+        "region": "강릉",
+        "title": "도깨비·BTS 성지 인접 트윈타워 오션뷰 호텔",
+        "location": "강원 강릉시 경포해변",
+        "distance": "강릉KTX역 차량 15분",
+        "highlights": [
+          "동해와 경포호가 한눈에 담기는 트윈타워 오션뷰",
+          "도깨비 방파제 · BTS 버스정류장 인접",
+          "파노라마 바다 전망 레스토랑 & 라운지"
+        ],
+        "transit": {
+          "public": "서울역 KTX → 강릉역(2시간) + 택시 15분",
+          "taxi": "강릉역에서 택시 15분",
+          "car": "호텔 내 무료 주차 가능"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🧣",
+        "queryKo": "주문진 도깨비 촬영지 방파제",
+        "queryEn": "Jumunjin Goblin Breakwater",
+        "i18n": {
+          "en": {
+            "name": "Goblin (Dokkaebi) Breakwater",
+            "dist": "20 min drive",
+            "tip": "Iconic ocean breakwater from K-Drama Goblin"
+          },
+          "zh": {
+            "name": "注文津《鬼怪》防波堤",
+            "dist": "驾车20分钟",
+            "tip": "《孤单又灿烂的神-鬼怪》经典海边拍摄地"
+          },
+          "ja": {
+            "name": "注文津「トッケビ」防波堤",
+            "dist": "車で20分",
+            "tip": "韓国ドラマ『トッケビ』の名シーン撮影スポット"
+          },
+          "ko": {
+            "name": "주문진 도깨비 방파제",
+            "dist": "차량 20분",
+            "tip": "드라마 도깨비 대표 명장면 촬영지"
+          }
+        }
+      },
+      {
+        "icon": "💜",
+        "queryKo": "강릉 향호해변 BTS 버스정류장",
+        "queryEn": "BTS Bus Stop Gangneung",
+        "i18n": {
+          "en": {
+            "name": "BTS Bus Stop (Hyangho Beach)",
+            "dist": "22 min drive",
+            "tip": "Famous You Never Walk Alone album cover bus stop"
+          },
+          "zh": {
+            "name": "BTS防弹少年团公交站",
+            "dist": "驾车22分钟",
+            "tip": "BTS专辑封面拍摄地海边人气打卡点"
+          },
+          "ja": {
+            "name": "BTS バス停（香湖海水浴場）",
+            "dist": "車で22分",
+            "tip": "BTSのアルバムジャケット撮影地として人気のスポット"
+          },
+          "ko": {
+            "name": "향호해변 BTS 버스정류장",
+            "dist": "차량 22분",
+            "tip": "BTS 앨범 자켓 촬영지로 유명한 해변 포토존"
+          }
+        }
+      },
+      {
+        "icon": "🌊",
+        "queryKo": "강릉 경포해변",
+        "queryEn": "Gyeongpo Beach Gangneung",
+        "i18n": {
+          "en": {
+            "name": "Gyeongpo Beach & Lake",
+            "dist": "1 min walk",
+            "tip": "Sunrise ocean promenade & lakeside bike path"
+          },
+          "zh": {
+            "name": "镜浦海滩与镜浦湖",
+            "dist": "步行1分钟",
+            "tip": "出门即达东海日出沙滩与环湖步道"
+          },
+          "ja": {
+            "name": "鏡浦ビーチ＆鏡浦湖",
+            "dist": "徒歩1分",
+            "tip": "日の出が美しいビーチと湖畔のサイクリングコース"
+          },
+          "ko": {
+            "name": "경포해변 & 경포호",
+            "dist": "도보 1분",
+            "tip": "호텔 바로 앞 동해 일출 해변과 호수 산책로"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "010",
+    "regionKey": "nearseoul",
+    "nearestAirport": "ICN",
+    "lat": 37.2636,
+    "lng": 127.0322,
+    "image": "images/stay_10.jpg",
+    "youtubeUrl": "https://www.youtube.com/channel/UC8aHLYtLKQOdG5g5rlPSJkw",
+    "bookingUrl": "https://www.trip.com/hotels/suwon-hotel-detail-100437539/four-points-by-sheraton-suwon/?Allianceid=11713843&SID=338329916&trip_sub1=hks_010",
+    "i18n": {
+      "en": {
+        "region": "Suwon (Near Seoul)",
+        "title": "Rooftop Pool Hotel Near K-Drama Filming Spots",
+        "location": "Paldal-gu, Suwon",
+        "distance": "40 min from Seoul",
+        "highlights": [
+          "Rooftop pool & poolside afternoon tea",
+          "Close to Hwaseong Fortress & Haenggung-dong",
+          "Panoramic skyline suites & sky bar"
+        ],
+        "transit": {
+          "public": "Subway Suin-Bundang Line Suwon City Hall Stn (5 min walk)",
+          "taxi": "40 min from Gangnam Seoul · 65 min from ICN",
+          "car": "Free hotel guest parking"
+        }
+      },
+      "zh": {
+        "region": "水原（首尔近郊）",
+        "title": "K-Drama打卡地旁屋顶泳池景观酒店",
+        "location": "京畿道 水原市 八达区",
+        "distance": "距首尔约40分钟",
+        "highlights": [
+          "高空屋顶泳池与池畔下午茶体验",
+          "邻近水原华城与行宫洞热门韩剧拍摄地",
+          "全景城市天际线套房与夜景酒吧"
+        ],
+        "transit": {
+          "public": "地铁水仁盆唐线 水原市厅站步行5分钟",
+          "taxi": "首尔江南打车约40分钟 · 仁川机场约65分钟",
+          "car": "酒店内提供免费停车"
+        }
+      },
+      "ja": {
+        "region": "水原（ソウル近郊）",
+        "title": "韓ドラ聖地近くのルーフトッププールホテル",
+        "location": "京畿道 水原市 八達区",
+        "distance": "ソウルから約40分",
+        "highlights": [
+          "開放感あふれるルーフトッププール＆アフタヌーンティー",
+          "水原華城・行宮洞など人気ドラマロケ地へ好アクセス",
+          "パノラマシティビュースイート＆ナイトバー"
+        ],
+        "transit": {
+          "public": "地下鉄水仁・盆唐線 水原市庁駅 徒歩5分",
+          "taxi": "ソウル江南から約40分・仁川空港から約65分",
+          "car": "ホテル無料駐車場完備"
+        }
+      },
+      "ko": {
+        "region": "수원 (서울 근교)",
+        "title": "K-드라마 성지 인접 루프탑 풀 시티뷰 호텔",
+        "location": "경기도 수원시 팔달구",
+        "distance": "서울 강남 40분",
+        "highlights": [
+          "도심 뷰 루프탑 풀 & 풀사이드 애프터눈 티",
+          "수원 화성 · 행궁동 K-드라마 촬영지 인접",
+          "통창 시티뷰 스위트룸 & 나이트 바"
+        ],
+        "transit": {
+          "public": "수인분당선 수원시청역 도보 5분",
+          "taxi": "서울 강남 40분 · 인천공항 65분",
+          "car": "투숙객 무료 주차 가능"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🎬",
+        "queryKo": "수원 행궁동",
+        "queryEn": "Haenggung-dong Suwon",
+        "i18n": {
+          "en": {
+            "name": "Haenggung-dong (K-Drama Alley)",
+            "dist": "10 min drive",
+            "tip": "Filming spot of Lovely Runner & Our Beloved Summer"
+          },
+          "zh": {
+            "name": "水原行宫洞壁画街",
+            "dist": "驾车10分钟",
+            "tip": "《背着善宰跑》《那年我们》热门韩剧取景地"
+          },
+          "ja": {
+            "name": "水原 行宮洞(ヘングンドン)",
+            "dist": "車で10分",
+            "tip": "『ソンジェ背負って走れ』等の人気ドラマロケ地"
+          },
+          "ko": {
+            "name": "수원 행궁동",
+            "dist": "차량 10분",
+            "tip": "선재 업고 튀어·그 해 우리는 등 K-드라마 촬영 성지"
+          }
+        }
+      },
+      {
+        "icon": "🏯",
+        "queryKo": "수원 화성 행궁",
+        "queryEn": "Hwaseong Fortress Suwon",
+        "i18n": {
+          "en": {
+            "name": "Hwaseong Fortress (UNESCO)",
+            "dist": "12 min drive",
+            "tip": "Illuminated castle walls & hot-air balloon night view"
+          },
+          "zh": {
+            "name": "水原华城行宫",
+            "dist": "驾车12分钟",
+            "tip": "世界文化遗产城墙夜景与热气球体验"
+          },
+          "ja": {
+            "name": "水原華城(ユネスコ世界遺産)",
+            "dist": "車で12分",
+            "tip": "ライトアップされた城郭と気球アクティビティが人気"
+          },
+          "ko": {
+            "name": "수원 화성 & 행궁",
+            "dist": "차량 12분",
+            "tip": "유네스코 세계문화유산 성곽 야경과 플라잉수원"
+          }
+        }
+      },
+      {
+        "icon": "📚",
+        "queryKo": "스타필드 수원 별마당도서관",
+        "queryEn": "Starfield Library Suwon",
+        "i18n": {
+          "en": {
+            "name": "Starfield Library Suwon",
+            "dist": "15 min drive",
+            "tip": "Spectacular multi-story atrium library & shopping"
+          },
+          "zh": {
+            "name": "水原Starfield星空图书馆",
+            "dist": "驾车15分钟",
+            "tip": "震撼的多层挑高网红图书馆与大型购物中心"
+          },
+          "ja": {
+            "name": "スターフィールド水原 星空図書館",
+            "dist": "車で15分",
+            "tip": "SNSで話題の吹き抜け巨大図書館＆ショッピングモール"
+          },
+          "ko": {
+            "name": "별마당 도서관 수원",
+            "dist": "차량 15분",
+            "tip": "초대형 복층 아트리움 도서관과 쇼핑 명소"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "011",
+    "regionKey": "seoul",
+    "nearestAirport": "ICN",
+    "lat": 37.5746,
+    "lng": 126.9845,
+    "image": "images/stay_11.jpg",
+    "youtubeUrl": "https://www.youtube.com/channel/UC8aHLYtLKQOdG5g5rlPSJkw",
+    "bookingUrl": "https://www.trip.com/hotels/seoul-hotel-detail-45422158/nine-tree-by-parnas-seoul-insadong/?Allianceid=11713843&SID=338329916&trip_sub1=hks_011",
+    "i18n": {
+      "en": {
+        "region": "Seoul",
+        "title": "5-Min Walk to Gyeongbokgung & Insadong Hotel",
+        "location": "Jongno-gu, Seoul",
+        "distance": "Central Seoul",
+        "highlights": [
+          "5-min walk to Gyeongbokgung, Insadong & Bukchon",
+          "Corner city-view suites & modern hanok art rooms",
+          "Bunk-bed family rooms for effortless group stays"
+        ],
+        "transit": {
+          "public": "ICN Airport Limousine 6011 or Line 3 Anguk Stn (4 min walk)",
+          "taxi": "60 min from ICN · 35 min from GMP",
+          "car": "Walkable central Seoul (underground parking available)"
+        }
+      },
+      "zh": {
+        "region": "首尔",
+        "title": "步行5分钟达景福宫与仁寺洞首尔核心酒店",
+        "location": "首尔 钟路区 仁寺洞",
+        "distance": "首尔市中心",
+        "highlights": [
+          "步行可达景福宫、仁寺洞、北村韩屋村",
+          "首尔全景转角套房与韩屋艺术元素客房",
+          "配备双层床亲子家庭房，出行超便利"
+        ],
+        "transit": {
+          "public": "仁川机场大巴6011路 或 地铁3号线安国站步行4分钟",
+          "taxi": "仁川机场约60分钟 · 金浦机场约35分钟",
+          "car": "市中心步行/地铁出行最方便"
+        }
+      },
+      "ja": {
+        "region": "ソウル",
+        "title": "景福宮・仁寺洞徒歩5分 ソウル中心ホテル",
+        "location": "ソウル 鐘路区 仁寺洞",
+        "distance": "ソウル中心部",
+        "highlights": [
+          "景福宮・仁寺洞・北村韓屋村まで徒歩すぐ",
+          "ソウル市街を一望するコーナースイート",
+          "家族旅行に人気の2段ベッドファミリールーム完備"
+        ],
+        "transit": {
+          "public": "仁川空港リムジン6011番 または 地下鉄3号線 安国駅徒歩4分",
+          "taxi": "仁川空港から約60分・金浦空港から約35分",
+          "car": "観光地へ徒歩圏内で移動に最適"
+        }
+      },
+      "ko": {
+        "region": "서울",
+        "title": "경복궁·인사동 도보 5분 외국인 1순위 서울 호텔",
+        "location": "서울 종로구 인사동",
+        "distance": "서울 도심 핵심",
+        "highlights": [
+          "경복궁 · 인사동 · 북촌(도깨비·BTS 성지) 도보권",
+          "통창 코너 시티뷰 스위트 & 한옥 감성 트윈룸",
+          "이층침대 패밀리 룸 등 다양한 객실 타입"
+        ],
+        "transit": {
+          "public": "3호선 안국역 도보 4분 · 공항버스 6011번",
+          "taxi": "인천공항 60분 · 김포공항 35분",
+          "car": "도심 도보/지하철 이동 최적"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🏯",
+        "queryKo": "서울 경복궁",
+        "queryEn": "Gyeongbokgung Palace Seoul",
+        "i18n": {
+          "en": {
+            "name": "Gyeongbokgung Palace",
+            "dist": "6 min walk",
+            "tip": "Royal palace hanbok walk & BTS performance landmark"
+          },
+          "zh": {
+            "name": "景福宫",
+            "dist": "步行6分钟",
+            "tip": "韩服打卡必去古宫与BTS特别舞台取景地"
+          },
+          "ja": {
+            "name": "景福宮(キョンボックン)",
+            "dist": "徒歩6分",
+            "tip": "韓服体験の定番スポット＆BTS特別ステージ舞台"
+          },
+          "ko": {
+            "name": "경복궁",
+            "dist": "도보 6분",
+            "tip": "한복 체험과 BTS 특별 무대 배경이 된 대표 고궁"
+          }
+        }
+      },
+      {
+        "icon": "🏮",
+        "queryKo": "서울 북촌 한옥마을",
+        "queryEn": "Bukchon Hanok Village Seoul",
+        "i18n": {
+          "en": {
+            "name": "Bukchon Hanok Village",
+            "dist": "8 min walk",
+            "tip": "Goblin filming alleys & traditional Korean rooftops"
+          },
+          "zh": {
+            "name": "北村韩屋村",
+            "dist": "步行8分钟",
+            "tip": "《鬼怪》等韩剧经典取景地传统韩屋街区"
+          },
+          "ja": {
+            "name": "北村韓屋村",
+            "dist": "徒歩8分",
+            "tip": "『トッケビ』など人気ドラマのロケ地として有名"
+          },
+          "ko": {
+            "name": "북촌 한옥마을",
+            "dist": "도보 8분",
+            "tip": "도깨비 등 K-드라마 촬영지로 사랑받는 한옥 골목"
+          }
+        }
+      },
+      {
+        "icon": "🎨",
+        "queryKo": "인사동 쌈지길",
+        "queryEn": "Insadong Ssamziegil Seoul",
+        "i18n": {
+          "en": {
+            "name": "Insadong Ssamziegil",
+            "dist": "1 min walk",
+            "tip": "Traditional tea houses, crafts & Korean street snacks"
+          },
+          "zh": {
+            "name": "仁寺洞人人广场",
+            "dist": "步行1分钟",
+            "tip": "传统茶馆、手工艺品与特色街头美食"
+          },
+          "ja": {
+            "name": "仁寺洞 サムジキル",
+            "dist": "徒歩1分",
+            "tip": "伝統茶屋や韓国雑貨、食べ歩きが楽しめる通り"
+          },
+          "ko": {
+            "name": "인사동 쌈지길",
+            "dist": "도보 1분",
+            "tip": "전통 찻집과 공예품, 길거리 간식이 가득한 문화거리"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "012",
+    "regionKey": "nearseoul",
+    "nearestAirport": "ICN",
+    "lat": 37.4665,
+    "lng": 126.3905,
+    "image": "images/stay_12.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/wWtBUXZgjhw",
+    "bookingUrl": "https://www.trip.com/hotels/incheon-hotel-detail-113752459/inspire-entertainment-resort/?Allianceid=11713843&SID=338329916&trip_sub1=hks_012",
+    "i18n": {
+      "en": {
+        "region": "Incheon",
+        "title": "15-Min from ICN 5-Star Entertainment Resort",
+        "location": "Yeongjongdo, Incheon",
+        "distance": "15 min from Incheon Airport (ICN)",
+        "highlights": [
+          "150m Aurora LED digital media art ceiling",
+          "Year-round glass-dome indoor water park",
+          "On-site K-POP arena & free ICN/Hongdae/Myeongdong shuttle"
+        ],
+        "transit": {
+          "public": "Free Resort Shuttle from ICN Terminal 1 & 2 (15 min)",
+          "taxi": "15 min from ICN Airport · 55 min from Seoul",
+          "car": "Free guest parking & EV charging on-site"
+        }
+      },
+      "zh": {
+        "region": "仁川",
+        "title": "仁川机场15分钟五星级综合娱乐度假村",
+        "location": "仁川 永宗岛",
+        "distance": "距仁川机场(ICN) 15分钟",
+        "highlights": [
+          "150米超震撼极光LED数字艺术天幕街",
+          "四季恒温玻璃穹顶室内水上乐园",
+          "自带K-POP演唱会场馆 + 机场/弘大/明洞免费班车"
+        ],
+        "transit": {
+          "public": "仁川机场T1/T2免费度假村穿梭巴士 (约15分钟)",
+          "taxi": "仁川机场打车约15分钟 · 首尔市区约55分钟",
+          "car": "住客免费停车及充电桩"
+        }
+      },
+      "ja": {
+        "region": "仁川",
+        "title": "仁川空港15分・5つ星エンタメ統合リゾート",
+        "location": "仁川 永宗島",
+        "distance": "仁川空港(ICN)から15分",
+        "highlights": [
+          "全長150mの超巨大LEDデジタルアート天井ストリート",
+          "一年中楽しめるガラスドーム屋内ウォーターパーク",
+          "K-POP専用アリーナ併設＆空港・弘大・明洞無料シャトル"
+        ],
+        "transit": {
+          "public": "仁川空港T1・T2から無料シャトルバス (約15分)",
+          "taxi": "仁川空港からタクシー約15分・ソウルから約55分",
+          "car": "宿泊者無料駐車場・EV充電設備あり"
+        }
+      },
+      "ko": {
+        "region": "인천",
+        "title": "인천공항 15분 5성급 복합 엔터테인먼트 리조트",
+        "location": "인천 영종도",
+        "distance": "인천공항에서 15분",
+        "highlights": [
+          "천장 전체가 펼쳐지는 초대형 LED 미디어아트 거리",
+          "사계절 유리돔 실내 워터파크 & 투숙객 전용 수영장",
+          "K-POP 아레나 콘서트장 & 공항·홍대·명동 무료 셔틀"
+        ],
+        "transit": {
+          "public": "인천공항 T1·T2 무료 리조트 셔틀버스 (약 15분)",
+          "taxi": "인천공항 15분 · 서울 도심 55분",
+          "car": "투숙객 무료 주차 및 전기차 충전소 완비"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🎤",
+        "queryKo": "인스파이어 아레나",
+        "queryEn": "INSPIRE Arena Incheon",
+        "i18n": {
+          "en": {
+            "name": "INSPIRE K-POP Arena",
+            "dist": "Inside Resort",
+            "tip": "Korea first 15,000-seat K-POP concert arena right next to the hotel"
+          },
+          "zh": {
+            "name": "INSPIRE K-POP 演唱会场馆",
+            "dist": "度假村内直通",
+            "tip": "韩国首座1.5万座K-POP专业场馆，看演唱会步行回房"
+          },
+          "ja": {
+            "name": "INSPIRE K-POPアリーナ",
+            "dist": "リゾート内直結",
+            "tip": "1.5万席のK-POP専用アリーナへ徒歩すぐアクセス"
+          },
+          "ko": {
+            "name": "K-POP 전용 아레나",
+            "dist": "리조트 내 직결",
+            "tip": "1만 5천 석 규모 K-POP 콘서트와 글로벌 공연이 열리는 성지"
+          }
+        }
+      },
+      {
+        "icon": "🌅",
+        "queryKo": "을왕리 해수욕장",
+        "queryEn": "Eurwangni Beach Incheon",
+        "i18n": {
+          "en": {
+            "name": "Eurwangni Sunset Beach",
+            "dist": "10 min drive",
+            "tip": "Famous West Sea sunset beach with grilled clams & ocean cafes"
+          },
+          "zh": {
+            "name": "乙旺里日落海滩",
+            "dist": "驾车10分钟",
+            "tip": "仁川人气西海日落海滩，必尝海边炭烤贝壳"
+          },
+          "ja": {
+            "name": "乙旺里(ウルワンニ)ビーチ",
+            "dist": "車で10分",
+            "tip": "西海の美しい夕日と名物の焼き貝が楽しめる海辺"
+          },
+          "ko": {
+            "name": "을왕리 해수욕장",
+            "dist": "차량 10분",
+            "tip": "서해 낙조와 조개구이·오션뷰 카페로 유명한 영종도 명소"
+          }
+        }
+      },
+      {
+        "icon": "🎡",
+        "queryKo": "영종도 구읍뱃터",
+        "queryEn": "Gueup Batter Yeongjongdo Incheon",
+        "i18n": {
+          "en": {
+            "name": "Yeongjongdo Seaside & Cafe Pier",
+            "dist": "20 min drive",
+            "tip": "Oceanfront boardwalk, seaside railbike & local seafood market"
+          },
+          "zh": {
+            "name": "永宗岛海滨步道与咖啡街",
+            "dist": "驾车20分钟",
+            "tip": "海景铁道自行车、新鲜海鲜市场与网红海景咖啡馆"
+          },
+          "ja": {
+            "name": "永宗島シーサイド・カフェ通り",
+            "dist": "車で20分",
+            "tip": "海沿いレールバイクと海鮮市場が楽しめる人気エリア"
+          },
+          "ko": {
+            "name": "영종도 구읍뱃터·씨사이드파크",
+            "dist": "차량 20분",
+            "tip": "바다 레일바이크와 회센터·오션뷰 카페가 모인 산책 코스"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "013",
+    "regionKey": "busan",
+    "nearestAirport": "PUS",
+    "lat": 35.1597,
+    "lng": 129.1643,
+    "image": "images/stay_013.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/4exOBJcjwyM",
+    "bookingUrl": "https://www.trip.com/hotels/busan-hotel-detail-689014/paradise-hotel-busan/?Allianceid=11713843&SID=338329916&trip_sub1=hks_013",
+    "nearbySpots": [
+      {
+        "icon": "🚋",
+        "queryKo": "해운대 블루라인파크 미포정거장",
+        "queryEn": "Haeundae Blueline Park Mipo Station Busan",
+        "i18n": {
+          "en": {
+            "name": "Haeundae Blueline Park (Mipo Sky Capsule)",
+            "dist": "5 min walk",
+            "tip": "Iconic oceanfront sky capsule & beach train right beside Haeundae"
+          },
+          "zh": {
+            "name": "海云台蓝线公园尾浦站 (天空胶囊)",
+            "dist": "步行5分钟",
+            "tip": "釜山必打卡海景天空胶囊小火车，建议日落前搭乘"
+          },
+          "ja": {
+            "name": "海雲台ブルーラインパーク 尾浦駅",
+            "dist": "徒歩5分",
+            "tip": "海沿いを走る大人気のスカイカプセル＆海辺列車乗り場"
+          },
+          "ko": {
+            "name": "해운대 블루라인파크 미포정거장",
+            "dist": "도보 5분",
+            "tip": "해운대 바다를 따라 달리는 스카이캡슐·해변열차 필수 코스"
+          }
+        }
+      },
+      {
+        "icon": "🌃",
+        "queryKo": "더베이 101 동백섬",
+        "queryEn": "The Bay 101 Dongbaekseom Busan",
+        "i18n": {
+          "en": {
+            "name": "Dongbaekseom Island & The Bay 101",
+            "dist": "12 min walk",
+            "tip": "Scenic coastal trail and Busan's most famous skyscraper reflection night view"
+          },
+          "zh": {
+            "name": "冬柏岛 & The Bay 101 夜景",
+            "dist": "步行12分钟",
+            "tip": "绝美海滨步道与釜山最具代表性的摩天楼倒影夜景"
+          },
+          "ja": {
+            "name": "冬柏島＆ザ・ベイ101夜景",
+            "dist": "徒歩12分",
+            "tip": "海辺の散策路と釜山No.1の高層ビルリフレクション夜景スポット"
+          },
+          "ko": {
+            "name": "동백섬 산책로 & 더베이 101",
+            "dist": "도보 12분",
+            "tip": "해안 산책로와 마린시티 반영 야경으로 유명한 부산 대표 명소"
+          }
+        }
+      },
+      {
+        "icon": "💜",
+        "queryKo": "감천문화마을",
+        "queryEn": "Gamcheon Culture Village Busan",
+        "i18n": {
+          "en": {
+            "name": "Gamcheon Culture Village (BTS Mural Spot)",
+            "dist": "35 min drive",
+            "tip": "Colorful hillside village famous for BTS Jimin & Jungkook murals"
+          },
+          "zh": {
+            "name": "甘川文化村 (BTS壁画打卡地)",
+            "dist": "驾车35分钟",
+            "tip": "色彩斑斓的网红阶梯村，必看BTS智旻与柾国壁画"
+          },
+          "ja": {
+            "name": "甘川文化村 (BTS壁画聖地)",
+            "dist": "車で35分",
+            "tip": "カラフルな街並みとBTSジミン＆ジョングク壁画の聖地"
+          },
+          "ko": {
+            "name": "감천문화마을 (BTS 벽화 성지)",
+            "dist": "차량 35분",
+            "tip": "알록달록한 골목길과 BTS 지민·정국 벽화로 외국인 필수 방문지"
+          }
+        }
+      }
+    ],
+    "i18n": {
+      "en": {
+        "region": "Busan",
+        "title": "Haeundae Outdoor Ocean Spa 5-Star Hotel",
+        "location": "Haeundae-gu, Busan",
+        "distance": "Beachfront Haeundae",
+        "highlights": [
+          "4-season outdoor Ocean Spa Cimer",
+          "Haeundae ocean-view balconies",
+          "BMW Kids Driving & Kids Village"
+        ],
+        "transit": {
+          "public": "Gimhae Airport (PUS) → Airport Limousine Bus to Haeundae (60 min)",
+          "taxi": "45 min from PUS · 35 min from Busan KTX Stn",
+          "car": "Free valet/guest parking on site"
+        }
+      },
+      "ko": {
+        "region": "부산",
+        "title": "해운대 5성급 야외 오션스파 씨메르 호텔",
+        "location": "부산 해운대구 해운대해변로",
+        "distance": "해운대 해변 바로 앞",
+        "highlights": [
+          "4계절 야외 오션스파 씨메르",
+          "해운대 오션뷰 발코니 객실",
+          "BMW 키즈 드라이빙 & 키즈빌리지"
+        ],
+        "transit": {
+          "public": "김해공항 리무진버스 해운대 하차 (60분) / 2호선 해운대역 도보 10분",
+          "taxi": "김해공항 45분 · 부산역(KTX) 35분",
+          "car": "호텔 내 투숙객 무료 주차 가능"
+        }
+      },
+      "ja": {
+        "region": "釜山",
+        "title": "海雲台オーシャン露天温泉スパ5つ星ホテル",
+        "location": "釜山・海雲台ビーチ目の前",
+        "distance": "海雲台ビーチ直結",
+        "highlights": [
+          "年中無休の海一望オーシャンスパ「シメール」",
+          "海雲台オーシャンビューバルコニー",
+          "BMWキッズドライビング＆キッズビレッジ"
+        ],
+        "transit": {
+          "public": "金海空港リムジンバスで海雲台下車 (約60分)",
+          "taxi": "金海空港から約45分・釜山KTX駅から約35分",
+          "car": "ホテル専用駐車場無料"
+        }
+      },
+      "zh": {
+        "region": "釜山",
+        "title": "海云台海景露天温泉五星级酒店",
+        "location": "釜山海云台海滩正前方",
+        "distance": "直通海云台海滩",
+        "highlights": [
+          "四季海景露天温泉 Cimer",
+          "海云台全海景阳台客房",
+          "BMW儿童驾驶乐园与亲子天地"
+        ],
+        "transit": {
+          "public": "金海机场大巴直达海云台 (约60分钟)",
+          "taxi": "距金海机场45分钟 · 釜山KTX站35分钟",
+          "car": "酒店提供住客免费停车"
+        }
+      }
+    }
+  },
+  {
+    "id": "014",
+    "regionKey": "gangwon",
+    "nearestAirport": "YNY",
+    "lat": 38.2108,
+    "lng": 128.4979,
+    "image": "images/stay_014.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/q6b5CnAF2W8",
+    "bookingUrl": "https://www.trip.com/hotels/goseong-gun-hotel-detail-80329879/sono-felice-delpino-goseong/?Allianceid=11713843&SID=338329916&trip_sub1=hks_014",
+    "nearbySpots": [
+      {
+        "icon": "🏔️",
+        "queryKo": "설악산 국립공원",
+        "queryEn": "Seoraksan National Park Sokcho",
+        "i18n": {
+          "en": {
+            "name": "Seoraksan National Park & Cable Car",
+            "dist": "15 min drive",
+            "tip": "Korea's most dramatic granite mountain peaks & snowy winter cable car"
+          },
+          "zh": {
+            "name": "雪岳山国立公园 & 缆车",
+            "dist": "驾车15分钟",
+            "tip": "韩国最壮观的花岗岩雪景山峰与人气缆车观景台"
+          },
+          "ja": {
+            "name": "雪岳山国立公園＆ケーブルカー",
+            "dist": "車で15分",
+            "tip": "壮大な岩峰と雪景色を一望できる韓国屈指の名山"
+          },
+          "ko": {
+            "name": "설악산 국립공원 & 권금성 케이블카",
+            "dist": "차량 15분",
+            "tip": "울산바위와 설악산 절경을 한눈에 담는 강원도 대표 국립공원"
+          }
+        }
+      },
+      {
+        "icon": "🍗",
+        "queryKo": "속초 중앙시장",
+        "queryEn": "Sokcho Tourist & Fishery Market",
+        "i18n": {
+          "en": {
+            "name": "Sokcho Jungang Market (Dakgangjeong)",
+            "dist": "18 min drive",
+            "tip": "Famous local food market for sweet crispy fried chicken & stuffed squid"
+          },
+          "zh": {
+            "name": "束草中央市场 (韩式炸鸡块)",
+            "dist": "驾车18分钟",
+            "tip": "必尝束草人气甜辣炸鸡块、鱿鱼米肠与新鲜海鲜"
+          },
+          "ja": {
+            "name": "束草中央市場 (タッカンジョン)",
+            "dist": "車で18分",
+            "tip": "名物の甘辛タッカンジョンとイカスンデが楽しめるローカル市場"
+          },
+          "ko": {
+            "name": "속초 중앙시장 (닭강정·오징어순대)",
+            "dist": "차량 18분",
+            "tip": "속초 대표 먹거리 닭강정·오징어순대·씨앗호떡 로컬 맛집 코스"
+          }
+        }
+      },
+      {
+        "icon": "🎡",
+        "queryKo": "속초 해수욕장 속초아이",
+        "queryEn": "Sokcho Beach Sokcho Eye",
+        "i18n": {
+          "en": {
+            "name": "Sokcho Beach & Sokcho Eye Ferris Wheel",
+            "dist": "20 min drive",
+            "tip": "East Sea beachfront Ferris wheel with panoramic ocean & mountain views"
+          },
+          "zh": {
+            "name": "束草海水浴场 & 束草之眼摩天轮",
+            "dist": "驾车20分钟",
+            "tip": "紧邻东海海滩的超人气海景摩天轮打卡地"
+          },
+          "ja": {
+            "name": "束草海水浴場＆ソクチョアイ観覧車",
+            "dist": "車で20分",
+            "tip": "東海のビーチ目の前にそびえる絶景観覧車スポット"
+          },
+          "ko": {
+            "name": "속초 해수욕장 & 속초아이 대관람차",
+            "dist": "차량 20분",
+            "tip": "동해바다와 설악산을 동시에 조망하는 속초 랜드마크 대관람차"
+          }
+        }
+      }
+    ],
+    "i18n": {
+      "en": {
+        "region": "Gangwon",
+        "title": "Ulsanbawi Mountain View Thermal Resort",
+        "location": "Goseong / Sokcho, Gangwon",
+        "distance": "15 min to Seoraksan",
+        "highlights": [
+          "Iconic Ulsanbawi Rock view at The Ambrosia",
+          "Natural underground thermal infinity pool",
+          "Spacious family suites & indoor kids zone"
+        ],
+        "transit": {
+          "public": "Seoul Express Bus → Sokcho Terminal → Taxi (15 min)",
+          "taxi": "15 min from Sokcho Bus Terminal · 30 min from YNY",
+          "car": "2h 20m from Seoul · Free resort parking"
+        }
+      },
+      "ko": {
+        "region": "강원",
+        "title": "설악산 울산바위 파노라마 천연 온천 리조트",
+        "location": "강원 고성군 토성면 (속초 인접)",
+        "distance": "설악산 차 15분",
+        "highlights": [
+          "더 엠브로시아 울산바위 정면 파노라마 뷰",
+          "사계절 천연 알칼리 온천 인피니티풀",
+          "넓은 패밀리 스위트 & 실내 키즈플레이존"
+        ],
+        "transit": {
+          "public": "서울 고속·동서울 버스터미널 → 속초 하차 → 택시 15분",
+          "taxi": "속초 고속버스터미널 차 15분 · 양양공항 30분",
+          "car": "서울 출발 약 2시간 20분 · 리조트 무료 주차"
+        }
+      },
+      "ja": {
+        "region": "江原道",
+        "title": "雪岳山・蔚山岩パノラマ天然温泉リゾート",
+        "location": "江原道・高城 / 束草エリア",
+        "distance": "雪岳山から車15分",
+        "highlights": [
+          "カフェ「アンブロシア」蔚山岩正面絶景",
+          "天然アルカリ温泉インフィニティプール",
+          "広々ファミリースィート＆キッズゾーン"
+        ],
+        "transit": {
+          "public": "ソウル高速バス→束草ターミナル→タクシー15分",
+          "taxi": "束草ターミナルから車15分・襄陽空港30分",
+          "car": "ソウルから車約2時間20分・無料駐車場"
+        }
+      },
+      "zh": {
+        "region": "江原道",
+        "title": "雪岳山蔚山岩全景天然温泉度假村",
+        "location": "江原道高城 / 束草",
+        "distance": "距雪岳山15分钟车程",
+        "highlights": [
+          "The Ambrosia 咖啡厅蔚山岩全景落地窗",
+          "四季天然碱性温泉无边泳池",
+          "宽敞家庭套房与室内儿童乐园"
+        ],
+        "transit": {
+          "public": "首尔高速巴士至束草客运站 → 出租车15分钟",
+          "taxi": "距束草客运站15分钟 · 襄阳机场30分钟",
+          "car": "首尔自驾约2小时20分 · 免费停车"
+        }
+      }
+    }
+  },
+  {
+    "id": "015",
+    "regionKey": "gyeongsang",
+    "nearestAirport": "PUS",
+    "lat": 35.8453,
+    "lng": 129.2869,
+    "image": "images/stay_15.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/tRAMbZaWhlk",
+    "bookingUrl": "https://www.trip.com/hotels/gyeongju-hotel-detail-1586942/hyundai-hotel-gyeongju/?Allianceid=11713843&SID=338329916&trip_sub1=hks_015",
+    "nearbySpots": [
+      {
+        "icon": "🏯",
+        "queryKo": "경주 동궁과 월지",
+        "queryEn": "Donggung Palace and Wolji Pond Gyeongju",
+        "i18n": {
+          "en": {
+            "name": "Donggung Palace & Wolji Pond",
+            "dist": "12 min drive",
+            "tip": "Arrive at 5:30 PM to see the golden palace reflections light up the pond"
+          },
+          "zh": {
+            "name": "东宫与月池（雁鸭池）",
+            "dist": "驾车12分钟",
+            "tip": "建议17:30抵达，欣赏金色宫殿倒映湖面的绝美夜景"
+          },
+          "ja": {
+            "name": "東宮と月池（雁鴨池）",
+            "dist": "車で12分",
+            "tip": "17:30頃の点灯タイミングが水面の黄金リフレクション狙い目"
+          },
+          "ko": {
+            "name": "동궁과 월지 (안압지)",
+            "dist": "차량 12분",
+            "tip": "오후 5시 30분 점등 시간에 맞추면 황금빛 야경 반영이 압권"
+          }
+        }
+      },
+      {
+        "icon": "🛍️",
+        "queryKo": "경주 황리단길",
+        "queryEn": "Hwangnidan-gil Gyeongju",
+        "i18n": {
+          "en": {
+            "name": "Hwangnidan-gil Hanok Street",
+            "dist": "15 min drive",
+            "tip": "Trendy hanok cafes, street snacks, and Daereungwon Royal Tombs"
+          },
+          "zh": {
+            "name": "庆州皇理团路韩屋街",
+            "dist": "驾车15分钟",
+            "tip": "打卡韩屋咖啡厅、特色小吃与大陵苑古墓群"
+          },
+          "ja": {
+            "name": "慶州・皇理団ギル（ファンニダンギル）",
+            "dist": "車で15分",
+            "tip": "おしゃれ韓屋カフェや食べ歩き、大陵苑散策に最適"
+          },
+          "ko": {
+            "name": "경주 황리단길 & 대릉원",
+            "dist": "차량 15분",
+            "tip": "감성 한옥 카페·로컬 맛집과 대릉원 산책 코스"
+          }
+        }
+      },
+      {
+        "icon": "🏛️",
+        "queryKo": "경주 불국사",
+        "queryEn": "Bulguksa Temple Gyeongju",
+        "i18n": {
+          "en": {
+            "name": "Bulguksa Temple (UNESCO)",
+            "dist": "18 min drive",
+            "tip": "UNESCO World Heritage Silla temple famous for stone pagodas & autumn foliage"
+          },
+          "zh": {
+            "name": "佛国寺（世界文化遗产）",
+            "dist": "驾车18分钟",
+            "tip": "新罗千年古刹，世界文化遗产与赏枫胜地"
+          },
+          "ja": {
+            "name": "仏国寺（ユネスコ世界遺産）",
+            "dist": "車で18分",
+            "tip": "新羅時代の国宝石塔が残る世界遺産寺院"
+          },
+          "ko": {
+            "name": "경주 불국사 (유네스코 세계유산)",
+            "dist": "차량 18분",
+            "tip": "다보탑·석가탑이 있는 천년 신라 사찰"
+          }
+        }
+      }
+    ],
+    "i18n": {
+      "en": {
+        "region": "Gyeongju",
+        "title": "5-Star Lakeside Book-Cafe Hotel",
+        "location": "Bomun Lake, Gyeongju",
+        "distance": "Right on Bomun Lake",
+        "highlights": [
+          "Famous 'Gyeongju Sancheak' book cafe & lounge",
+          "Panoramic Bomun Lake-view family suites",
+          "Indoor/outdoor pools & in-hotel bowling alley"
+        ],
+        "transit": {
+          "public": "KTX Seoul → Gyeongju Stn (2h) → Bus 700 / Taxi (25 min)",
+          "taxi": "25 min from KTX Gyeongju Stn · 75 min from PUS",
+          "car": "Free hotel parking · Easy drive to all UNESCO sites"
+        }
+      },
+      "ko": {
+        "region": "경주",
+        "title": "보문호수 5성급 감성 북카페 호텔",
+        "location": "경북 경주시 보문로 (보문호수)",
+        "distance": "보문호수 바로 앞",
+        "highlights": [
+          "경주 핫플 '경주산책' 북카페 & 라이프스타일 라운지",
+          "보문호수 파노라마 뷰 패밀리 스위트 객실",
+          "실내·야외 수영장 & 호텔 내 볼링장 완비"
+        ],
+        "transit": {
+          "public": "KTX 서울역 → 경주역(2시간) → 700번 버스/택시 25분",
+          "taxi": "KTX 경주역 차 25분 · 김해공항 약 75분",
+          "car": "호텔 무료 주차 · 동궁과 월지/황리단길 차 12~15분"
+        }
+      },
+      "ja": {
+        "region": "慶州",
+        "title": "普門湖5つ星ブックカフェホテル",
+        "location": "慶尚北道・慶州市 普門湖",
+        "distance": "普門湖の目の前",
+        "highlights": [
+          "人気ブックカフェ「慶州散策」併設のライフスタイルホテル",
+          "普門湖を一望するパノラマ・ファミリースイート",
+          "屋内・屋外プール＆館内ボウリング場完備"
+        ],
+        "transit": {
+          "public": "KTXソウル→慶州駅(約2時間)→700番バス/タクシー25分",
+          "taxi": "KTX慶州駅から車25分・釜山金海空港から約75分",
+          "car": "無料駐車場完備・東宮と月池まで車12分"
+        }
+      },
+      "zh": {
+        "region": "庆州",
+        "title": "普门湖五星级网红书店咖啡酒店",
+        "location": "庆尚北道 庆州市 普门湖畔",
+        "distance": "紧邻普门湖",
+        "highlights": [
+          "超人气「庆州散步」网红书店咖啡厅",
+          "普门湖全景落地窗家庭套房",
+          "室内外恒温泳池与酒店保龄球馆"
+        ],
+        "transit": {
+          "public": "KTX首尔站→庆州站(约2小时)→700路公交/出租车25分钟",
+          "taxi": "距KTX庆州站25分钟 · 釜山金海机场约75分钟",
+          "car": "酒店免费停车 · 距东宫与月池仅12分钟车程"
+        }
+      }
+    }
+  }
+]

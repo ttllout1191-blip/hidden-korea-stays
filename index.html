@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="light only" />
+  <title>HiddenKoreaStays — Interactive Korea Stay Map</title>
+  <!-- Google Analytics 4 (Private Owner Analytics) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C90NM5ZNC8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-C90NM5ZNC8');
+    function trackEvent(name, params) {
+      try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+    }
+  </script>
+  <link rel="icon" type="image/png" href="branding/profile_02_hk_monogram.png" />
+  <link rel="apple-touch-icon" href="branding/profile_02_hk_monogram.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      color-scheme: light only;
+      --bg: #f6f1e9;
+      --surface: #fdfaf5;
+      --surface-2: #ede4d6;
+      --text: #2c241b;
+      --muted: #786958;
+      --border: #dfd4c3;
+      --accent: #7c4a2d;
+      --accent-text: #fdfaf5;
+      --pin-bg: #3d2f24;
+      --pin-text: #fdfaf5;
+      --pin-active: #b45309;
+      --airport-bg: #1e3a5f;
+      --airport-dom-bg: #475569;
+      --airport-text: #f0f7ff;
+      --airport-active: #0284c7;
+      --heart: #e11d48;
+      --shadow: 0 14px 36px rgba(44,36,27,0.18);
+      --brand-font: 'Cormorant Garamond', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Inter', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 60px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex-shrink: 0; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+      border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(44,36,27,0.18);
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-text-wrap { min-width: 0; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex; align-items: center; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 5px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: all .18s; white-space: nowrap;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--accent); color: var(--accent-text); box-shadow: 0 2px 6px rgba(44,36,27,0.18); }
+
+    .pill-link {
+      text-decoration: none; font-size: 12px; font-weight: 700; padding: 8px 12px;
+      border-radius: 999px; display: inline-flex; align-items: center; gap: 5px;
+      transition: transform .15s, opacity .15s; white-space: nowrap;
+    }
+    .pill-link:hover { transform: translateY(-1px); opacity: 0.94; }
+    .pill-link.primary { background: var(--accent); color: var(--accent-text); }
+    .pill-link.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    /* Controls Bar: Search + Airport Toggle + Region Filters */
+    .controls-wrap {
+      position: fixed; top: 70px; left: 14px; right: 14px; z-index: 950;
+      display: flex; flex-direction: column; gap: 7px; pointer-events: none;
+    }
+    .controls-row {
+      display: flex; align-items: center; gap: 7px; overflow-x: auto; padding-bottom: 2px;
+    }
+    .controls-row::-webkit-scrollbar { display: none; }
+
+    .search-box {
+      pointer-events: auto; display: inline-flex; align-items: center; gap: 5px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 11px; box-shadow: 0 4px 12px rgba(44,36,27,0.09); flex-shrink: 0;
+    }
+    .search-box input {
+      border: none; background: transparent; outline: none; color: var(--text);
+      font-size: 12px; font-weight: 600; width: 118px; font-family: inherit;
+    }
+    .search-box input::placeholder { color: var(--muted); font-weight: 500; }
+
+    .toggle-btn {
+      pointer-events: auto; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(44,36,27,0.09);
+      transition: all .18s; flex-shrink: 0;
+    }
+    .toggle-btn.active { background: var(--airport-bg); color: #fff; border-color: var(--airport-bg); }
+
+    .filter-chip {
+      pointer-events: auto; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(44,36,27,0.09);
+      transition: all .18s; flex-shrink: 0;
+    }
+    .filter-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .filter-chip.saved-chip.active { background: var(--heart); border-color: var(--heart); color: #fff; }
+
+    /* Map */
+    #map {
+      position: fixed; top: 60px; left: 0; right: 0; bottom: 0; z-index: 1;
+    }
+    .leaflet-control-zoom { margin-top: 98px !important; }
+    .leaflet-tile-pane { filter: sepia(0.24) saturate(0.75) brightness(1.02) contrast(0.97); }
+
+    /* Custom Numbered Stay Pin */
+    .stay-pin {
+      background: var(--pin-bg); color: var(--pin-text); border: 2px solid #fdfaf5;
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(44,36,27,0.32); white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+      transition: transform .18s, background .18s;
+    }
+    .stay-pin:hover { transform: scale(1.08); }
+    .stay-pin.active { background: var(--pin-active); color: #ffffff; transform: scale(1.14); z-index: 999 !important; }
+
+    /* Clickable Airport Map Pins */
+    .airport-pin {
+      background: var(--airport-bg); color: var(--airport-text); border: 1.5px solid #ffffff;
+      border-radius: 8px; padding: 3px 7px; font-size: 10.5px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(30,58,95,0.32); white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px; opacity: 0.9; cursor: pointer;
+      transition: transform .18s, opacity .18s, background .18s;
+    }
+    .airport-pin.domestic {
+      background: var(--airport-dom-bg); font-size: 10px; padding: 2px 6px; opacity: 0.82;
+    }
+    .airport-pin:hover { opacity: 1; transform: scale(1.07); }
+    .airport-pin.selected {
+      background: var(--airport-active); border-color: #fef08a; opacity: 1; transform: scale(1.12);
+      box-shadow: 0 6px 18px rgba(2,132,199,0.5);
+    }
+
+    /* Stay Detail Card (Collapsible with Top-Right X + Sticky Bottom Action Buttons) */
+    .stay-card {
+      position: fixed; z-index: 1050; right: 20px; bottom: 78px; width: 404px; max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 165px);
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow); overflow: hidden;
+      transition: transform .24s ease, opacity .22s ease;
+    }
+    .stay-card.hidden {
+      transform: translateY(28px) scale(0.97);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .card-scroll { overflow-y: auto; flex: 1; min-height: 0; }
+    .card-scroll::-webkit-scrollbar { width: 5px; }
+    .card-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    .card-img-wrap { position: relative; height: 170px; overflow: hidden; flex-shrink: 0; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-badge {
+      position: absolute; top: 12px; left: 12px; background: rgba(44,36,27,0.84); color: #fdfaf5;
+      backdrop-filter: blur(8px); padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .card-dist {
+      position: absolute; bottom: 10px; left: 12px; background: rgba(253,250,245,0.94); color: #2c241b;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .card-top-actions {
+      position: absolute; top: 10px; right: 10px; display: flex; gap: 7px; z-index: 5;
+    }
+    .icon-circle-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.85);
+      background: rgba(24,20,16,0.72); color: #ffffff; backdrop-filter: blur(8px);
+      display: grid; place-items: center; font-size: 16px; font-weight: 700; cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+    .icon-circle-btn:hover { transform: scale(1.08); background: rgba(24,20,16,0.9); }
+    .icon-circle-btn.saved { background: var(--heart); border-color: #fff; color: #fff; }
+
+    .card-body { padding: 13px 16px 12px; }
+    .card-loc { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .card-title { font-family: var(--brand-font); font-size: 21px; font-weight: 700; line-height: 1.25; margin-bottom: 7px; }
+    .card-highlights { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 11px; }
+    .card-highlights li { font-size: 12px; color: var(--text); opacity: 0.92; line-height: 1.35; }
+    .card-highlights li::before { content: "✦ "; color: var(--pin-active); font-weight: 700; }
+
+    /* Getting There + Interactive Airport Selector */
+    .transit-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+    .transit-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11.5px; font-weight: 700; color: var(--accent); margin-bottom: 7px;
+    }
+    .transit-km { font-size: 11px; font-weight: 700; color: var(--airport-active); white-space: nowrap; }
+    .airport-controls { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .airport-select {
+      flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); border-radius: 9px; padding: 6px 8px; font-size: 11.5px; font-weight: 700;
+      font-family: inherit; cursor: pointer; outline: none;
+    }
+    .airport-select:focus { border-color: var(--airport-active); }
+    .ap-quick {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all .15s;
+    }
+    .ap-quick:hover { border-color: var(--airport-active); }
+    .ap-quick.active { background: var(--airport-active); color: #fff; border-color: var(--airport-active); }
+
+    .transit-rows { display: flex; flex-direction: column; gap: 5px; }
+    .transit-row {
+      display: grid; grid-template-columns: 74px 1fr; gap: 6px; align-items: start;
+      font-size: 11.5px; line-height: 1.35;
+    }
+    .transit-label { font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .transit-val { color: var(--text); font-weight: 500; }
+
+    /* Naver Map & Google Maps Direct Links */
+    .map-app-btns {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 4px;
+    }
+    .map-app-btn {
+      text-decoration: none; text-align: center; padding: 7px 8px; border-radius: 10px;
+      font-size: 11.5px; font-weight: 700; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); transition: all .15s;
+    }
+    .map-app-btn:hover { border-color: var(--accent); background: var(--surface-2); }
+    .map-app-btn.naver { color: #03a94d; }
+    .map-app-btn.google { color: #1a73e8; }
+
+    /* Stay Info / Nearby Travel Info Tabs */
+    .card-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 3px; margin-bottom: 12px;
+    }
+    .card-tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 700; padding: 7px 8px; border-radius: 9px;
+      cursor: pointer; transition: all .15s; font-family: inherit;
+    }
+    .card-tab-btn.active {
+      background: var(--accent); color: var(--accent-text);
+      box-shadow: 0 2px 8px rgba(124,74,45,0.22);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .spots-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+    .spot-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 11px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .spot-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .spot-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .spot-dist {
+      font-size: 10.5px; font-weight: 700; color: var(--accent);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .spot-tip { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .spot-links { display: flex; gap: 6px; margin-top: 2px; }
+    .spot-link {
+      text-decoration: none; font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); transition: all .15s;
+    }
+    .spot-link.naver { color: #03a94d; }
+    .spot-link.google { color: #1a73e8; }
+    .spot-link:hover { border-color: var(--accent); }
+    .spots-empty { font-size: 12px; color: var(--muted); text-align: center; padding: 18px 8px; }
+
+    /* Sticky Bottom Buttons */
+    .card-footer {
+      padding: 10px 14px 12px; background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex-shrink: 0;
+    }
+    .btn {
+      text-decoration: none; text-align: center; padding: 11px 10px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; transition: opacity .15s, transform .15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-book { background: var(--accent); color: var(--accent-text); }
+    .btn-yt { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    /* Left Collapsible Stay List (Desktop — closed by default, opens on click) */
+    .side-list-panel {
+      position: fixed; top: 158px; left: 14px; bottom: 20px; width: 274px; z-index: 920;
+      background: rgba(253, 250, 245, 0.94); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .side-list-panel.open { display: flex; }
+    .side-list-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      font-size: 13px; font-weight: 700; color: var(--text); flex-shrink: 0;
+    }
+    .side-list {
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+      overflow-y: auto; flex: 1;
+    }
+    .side-list::-webkit-scrollbar { display: none; }
+    .mini-item {
+      pointer-events: auto; display: flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px; cursor: pointer; box-shadow: 0 4px 16px rgba(44,36,27,0.08); transition: all .18s;
+    }
+    .mini-item:hover, .mini-item.active { border-color: var(--pin-active); transform: translateX(3px); }
+    .mini-item img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .mini-meta { min-width: 0; flex: 1; }
+    .mini-id { font-size: 10.5px; font-weight: 700; color: var(--pin-active); }
+    .mini-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-reg { font-size: 11px; color: var(--muted); }
+
+    /* Mobile Floating "View Stays" Button + Bottom Drawer */
+    .mobile-fab {
+      display: none;
+      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%); z-index: 980;
+      background: var(--accent); color: var(--accent-text); border: 2px solid #fdfaf5;
+      border-radius: 999px; padding: 11px 20px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 28px rgba(44,36,27,0.32); cursor: pointer; white-space: nowrap;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed; left: 12px; right: 12px; bottom: 76px; max-height: 58vh; z-index: 1040;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow); flex-direction: column; overflow: hidden;
+    }
+    .mobile-drawer.open { display: flex; }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px;
+    }
+    .drawer-close {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .drawer-list {
+      padding: 10px 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .side-list-panel, #btnToggleList { display: none !important; }
+      .brand-text-wrap, .yt-header-btn { display: none; }
+      header { padding: 0 10px; gap: 6px; height: 56px; }
+      #map { top: 56px; }
+      .controls-wrap { top: 64px; left: 10px; right: 10px; gap: 6px; }
+      .leaflet-control-zoom { margin-top: 94px !important; }
+      .lang-btn { padding: 4px 6.5px; font-size: 11px; }
+      .pill-link { padding: 7px 10px; font-size: 11px; }
+      .stay-card {
+        left: 10px; right: 10px; bottom: 76px; width: auto;
+        max-height: calc(100vh - 196px);
+      }
+      .card-img-wrap { height: 148px; }
+      .mobile-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark"><img src="branding/profile_02_hk_monogram.png" alt="HiddenKoreaStays" /></div>
+      <div class="brand-text-wrap">
+        <div class="brand-title">HiddenKoreaStays</div>
+        <span class="brand-sub" id="uiSubtitle">Curated by a Korean Local · Interactive Stay Map</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </div>
+      <a class="pill-link ghost yt-header-btn" href="https://www.youtube.com/channel/UC8aHLYtLKQOdG5g5rlPSJkw" target="_blank" rel="noopener">▶ YouTube</a>
+      <a class="pill-link primary" id="uiLinktree" href="https://linktr.ee/HiddenKoreaStays" target="_blank" rel="noopener">🔗 Linktree ↗</a>
+    </div>
+  </header>
+
+  <div class="controls-wrap">
+    <div class="controls-row">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="#004, Busan..." autocomplete="off" />
+      </div>
+      <button class="toggle-btn active" id="btnToggleAirports">✈️ Airports ON</button>
+      <button class="toggle-btn" id="btnToggleList">📋 Stays (0) ▾</button>
+    </div>
+    <div class="controls-row" id="filterBar"></div>
+  </div>
+
+  <div class="side-list-panel" id="sideListPanel">
+    <div class="side-list-head">
+      <span id="uiSideListTitle">Korea Stays</span>
+      <button class="drawer-close" id="btnCloseSideList" aria-label="Close list">✕</button>
+    </div>
+    <div class="side-list" id="sideList"></div>
+  </div>
+  <div id="map"></div>
+
+  <!-- Mobile Floating Button to Open Stay List when Card is Closed -->
+  <button class="mobile-fab" id="mobileFab">📋 Stays (6)</button>
+
+  <!-- Mobile Stay List Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-head">
+      <span id="uiDrawerTitle">Korea Stays</span>
+      <button class="drawer-close" id="btnCloseDrawer" aria-label="Close list">✕</button>
+    </div>
+    <div class="drawer-list" id="mobileDrawerList"></div>
+  </div>
+
+  <!-- Stay Detail Card -->
+  <div class="stay-card hidden" id="stayCard">
+    <div class="card-scroll">
+      <div class="card-img-wrap">
+        <img id="cImg" src="" alt="Stay photo" />
+        <div class="card-badge" id="cBadge">#001</div>
+        <div class="card-dist" id="cDist">Central Seoul</div>
+        <div class="card-top-actions">
+          <button class="icon-circle-btn" id="btnHeart" aria-label="Save to wishlist">♡</button>
+          <button class="icon-circle-btn" id="btnCloseCard" aria-label="Close card">✕</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-loc" id="cLoc">Location</div>
+        <div class="card-title" id="cTitle">Stay Title</div>
+
+        <div class="card-tabs" role="tablist">
+          <button class="card-tab-btn active" id="tabStayBtn" data-tab="stay" role="tab">🏠 Stay Info</button>
+          <button class="card-tab-btn" id="tabTravelBtn" data-tab="travel" role="tab">🧭 Nearby Spots</button>
+        </div>
+
+        <div class="tab-panel active" id="panelStay">
+          <ul class="card-highlights" id="cHighlights"></ul>
+
+          <div class="transit-box">
+            <div class="transit-head">
+              <span id="uiTransitTitle">✈️ Arrival Airport</span>
+              <span class="transit-km" id="cRouteKm">~0 km</span>
+            </div>
+            <div class="airport-controls">
+              <select class="airport-select" id="airportSelect" aria-label="Select arrival airport"></select>
+              <button class="ap-quick" id="btnQuickICN">ICN</button>
+              <button class="ap-quick" id="btnQuickNearest">Nearest</button>
+            </div>
+            <div class="transit-rows">
+              <div class="transit-row">
+                <span class="transit-label" id="uiLblPublic">🚇 Transit</span>
+                <span class="transit-val" id="cPublic">-</span>
+              </div>
+              <div class="transit-row">
+                <span class="transit-label" id="uiLblTaxi">🚕 Taxi</span>
+                <span class="transit-val" id="cTaxi">-</span>
+              </div>
+              <div class="transit-row">
+                <span class="transit-label" id="uiLblCar">🚗 Car</span>
+                <span class="transit-val" id="cCar">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-app-btns">
+            <a id="cNaverMap" class="map-app-btn naver" href="#" target="_blank" rel="noopener">📍 Naver Map ↗</a>
+            <a id="cGoogleMap" class="map-app-btn google" href="#" target="_blank" rel="noopener">🗺️ Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panelTravel">
+          <div class="spots-list" id="cSpotsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <a id="cBook" class="btn btn-book" href="#" target="_blank" rel="noopener">Book Stay ↗</a>
+      <a id="cYt" class="btn btn-yt" href="#" target="_blank" rel="noopener">▶ Watch Short</a>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const AIRPORTS = [
+      { code: 'ICN', type: 'intl', lat: 37.4602, lng: 126.4407, names: { en: 'Incheon', zh: '仁川', ja: '仁川', ko: '인천' } },
+      { code: 'GMP', type: 'intl', lat: 37.5583, lng: 126.7906, names: { en: 'Gimpo', zh: '金浦', ja: '金浦', ko: '김포' } },
+      { code: 'PUS', type: 'intl', lat: 35.1796, lng: 128.9382, names: { en: 'Gimhae (Busan)', zh: '金海(釜山)', ja: '金海(釜山)', ko: '김해(부산)' } },
+      { code: 'CJU', type: 'intl', lat: 33.5104, lng: 126.4914, names: { en: 'Jeju', zh: '济州', ja: '済州', ko: '제주' } },
+      { code: 'TAE', type: 'intl', lat: 35.8941, lng: 128.6589, names: { en: 'Daegu', zh: '大邱', ja: '大邱', ko: '대구' } },
+      { code: 'CJJ', type: 'dom',  lat: 36.7166, lng: 127.4991, names: { en: 'Cheongju', zh: '清州', ja: '清州', ko: '청주' } },
+      { code: 'KWJ', type: 'dom',  lat: 35.1264, lng: 126.8089, names: { en: 'Gwangju', zh: '光州', ja: '光州', ko: '광주' } },
+      { code: 'RSU', type: 'dom',  lat: 34.8423, lng: 127.6169, names: { en: 'Yeosu', zh: '丽水', ja: '麗水', ko: '여수' } },
+      { code: 'USN', type: 'dom',  lat: 35.5935, lng: 129.3518, names: { en: 'Ulsan', zh: '蔚山', ja: '蔚山', ko: '울산' } },
+      { code: 'KPO', type: 'dom',  lat: 35.9879, lng: 129.4205, names: { en: 'Pohang·Gyeongju', zh: '浦项庆州', ja: '浦項・慶州', ko: '포항경주' } },
+      { code: 'YNY', type: 'dom',  lat: 38.0613, lng: 128.6692, names: { en: 'Yangyang', zh: '襄阳(江原)', ja: '襄陽(江原)', ko: '양양' } },
+      { code: 'HIN', type: 'dom',  lat: 35.0885, lng: 128.0703, names: { en: 'Sacheon (Jinju)', zh: '泗川(晋州)', ja: '泗川(晋州)', ko: '사천(진주)' } }
+    ];
+
+    const UI_TEXT = {
+      en: {
+        subtitle: 'Curated by a Korean Local · Interactive Stay Map',
+        all: 'All',
+        saved: '❤️ Saved',
+        searchPh: '#004, Busan...',
+        airportsOn: '✈️ Airports ON',
+        airportsOff: '✈️ Airports OFF',
+        viewStays: '📋 View Stays',
+        drawerTitle: 'Hidden Korea Stays',
+        book: 'Book Stay ↗',
+        watch: '▶ Watch Short',
+        linktree: '🔗 Linktree ↗',
+        naverMap: '📍 Naver Map ↗',
+        googleMap: '🗺️ Google Maps ↗',
+        transitTitle: '✈️ Arrival Airport',
+        grpIntl: 'International Hubs',
+        grpDom: 'Domestic / Regional Airports',
+        nearestBtn: 'Nearest',
+        lblPublic: '🚇 Transit',
+        lblTaxi: '🚕 Taxi',
+        lblCar: '🚗 Car',
+        tabStay: '🏠 Stay Info',
+        tabTravel: '🧭 Nearby Spots',
+        spotsEmpty: 'Nearby travel spots coming soon!',
+        spotNaver: '📍 Naver ↗',
+        spotGoogle: '🗺️ Google ↗',
+        regions: { seoul: 'Seoul', nearseoul: 'Gyeonggi · Incheon', gangwon: 'Gangwon-do', gyeongju: 'Gyeongsang-do', busan: 'Busan', jeolla: 'Jeolla-do', jeju: 'Jeju Island' }
+      },
+      zh: {
+        subtitle: '韩国本地人精选隐藏住宿 · 互动地图',
+        all: '全部',
+        saved: '❤️ 收藏',
+        searchPh: '#004, 釜山...',
+        airportsOn: '✈️ 机场显示',
+        airportsOff: '✈️ 机场隐藏',
+        viewStays: '📋 查看住宿列表',
+        drawerTitle: '韩国隐藏宝藏住宿',
+        book: '预订住宿 ↗',
+        watch: '▶ 观看短视频',
+        linktree: '🔗 Linktree ↗',
+        naverMap: '📍 Naver 地图 ↗',
+        googleMap: '🗺️ 谷歌地图 ↗',
+        transitTitle: '✈️ 选择抵达机场',
+        grpIntl: '主要国际机场',
+        grpDom: '韩国国内/地方机场',
+        nearestBtn: '最近',
+        lblPublic: '🚇 公共交通',
+        lblTaxi: '🚕 打车',
+        lblCar: '🚗 租车自驾',
+        tabStay: '🏠 住宿信息',
+        tabTravel: '🧭 周边景点',
+        spotsEmpty: '周边旅行攻略正在陆续更新中！',
+        spotNaver: '📍 Naver ↗',
+        spotGoogle: '🗺️ 谷歌 ↗',
+        regions: { seoul: '首尔', nearseoul: '京畿道·仁川', gangwon: '江原道', gyeongju: '庆尚道', busan: '釜山', jeolla: '全罗道', jeju: '济州岛' }
+      },
+      ja: {
+        subtitle: '韓国ローカル厳選の隠れ家宿 · マップガイド',
+        all: 'すべて',
+        saved: '❤️ 保存済み',
+        searchPh: '#004, 釜山...',
+        airportsOn: '✈️ 空港 ON',
+        airportsOff: '✈️ 空港 OFF',
+        viewStays: '📋 宿一覧を見る',
+        drawerTitle: '韓国の隠れ家宿リスト',
+        book: '宿を予約 ↗',
+        watch: '▶ ショートを見る',
+        linktree: '🔗 Linktree ↗',
+        naverMap: '📍 Naver Map ↗',
+        googleMap: '🗺️ Google Map ↗',
+        transitTitle: '✈️ 到着空港を選択',
+        grpIntl: '主要国際空港',
+        grpDom: '韓国国内・地方空港',
+        nearestBtn: '最寄り',
+        lblPublic: '🚇 電車/バス',
+        lblTaxi: '🚕 タクシー',
+        lblCar: '🚗 レンタカー',
+        tabStay: '🏠 宿情報',
+        tabTravel: '🧭 周辺スポット',
+        spotsEmpty: '周辺スポット情報は順次追加予定です！',
+        spotNaver: '📍 Naver ↗',
+        spotGoogle: '🗺️ Google ↗',
+        regions: { seoul: 'ソウル', nearseoul: '京畿道・仁川', gangwon: '江原道', gyeongju: '慶尚道', busan: '釜山', jeolla: '全羅道', jeju: '済州島' }
+      },
+      ko: {
+        subtitle: '한국 로컬이 엄선한 숨은 숙소 · 지도 가이드',
+        all: '전체',
+        saved: '❤️ 찜한 숙소',
+        searchPh: '#004, 부산...',
+        airportsOn: '✈️ 공항 표시',
+        airportsOff: '✈️ 공항 숨김',
+        viewStays: '📋 숙소 목록 보기',
+        drawerTitle: '한국 숨은 감성 숙소',
+        book: '숙소 예약 ↗',
+        watch: '▶ 쇼츠 보기',
+        linktree: '🔗 Linktree ↗',
+        naverMap: '📍 네이버지도 ↗',
+        googleMap: '🗺️ 구글맵 ↗',
+        transitTitle: '✈️ 출발 공항 선택',
+        grpIntl: '주요 국제공항',
+        grpDom: '국내선·지방 공항',
+        nearestBtn: '최단',
+        lblPublic: '🚇 대중교통',
+        lblTaxi: '🚕 택시',
+        lblCar: '🚗 렌트카',
+        tabStay: '🏠 숙소 정보',
+        tabTravel: '🧭 주변 여행지',
+        spotsEmpty: '주변 추천 여행지가 곧 추가될 예정입니다!',
+        spotNaver: '📍 네이버지도 ↗',
+        spotGoogle: '🗺️ 구글맵 ↗',
+        regions: { seoul: '서울', nearseoul: '경기도·인천', gangwon: '강원도', gyeongju: '경상도', busan: '부산', jeolla: '전라도', jeju: '제주도' }
+      }
+    };
+
+    const isMobile = () => window.innerWidth <= 860;
+
+    const map = L.map('map', { zoomControl: true }).setView(
+      isMobile() ? [35.85, 127.85] : [36.05, 127.85],
+      isMobile() ? 6 : 7
+    );
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 18
+    }).addTo(map);
+
+    let stays = [];
+    let markers = {};
+    let airportMarkers = {};
+    let routeLine = null;
+    let activeId = null;
+    let isCardOpen = false;
+    let showAirports = true;
+    let selectedAirport = 'ICN';
+    let currentRegion = 'all';
+    let currentLang = 'en';
+    let searchQuery = '';
+    let savedIds = new Set(JSON.parse(localStorage.getItem('hks_saved_stays') || '[]'));
+
+    function persistSaved() {
+      localStorage.setItem('hks_saved_stays', JSON.stringify([...savedIds]));
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function findClosestAirportCode(st) {
+      let best = AIRPORTS[0].code;
+      let bestKm = Infinity;
+      AIRPORTS.forEach(ap => {
+        if ((ap.code === 'CJU') !== (st.regionKey === 'jeju')) return;
+        const km = haversineKm(ap.lat, ap.lng, st.lat, st.lng);
+        if (km < bestKm) { bestKm = km; best = ap.code; }
+      });
+      return best;
+    }
+
+    function fmtDuration(mins, lang) {
+      const h = Math.floor(mins / 60);
+      const m = Math.round((mins % 60) / 5) * 5;
+      if (lang === 'ko') return h > 0 ? (m > 0 ? `약 ${h}시간 ${m}분` : `약 ${h}시간`) : `약 ${Math.max(15, m)}분`;
+      if (lang === 'ja') return h > 0 ? (m > 0 ? `約${h}時間${m}分` : `約${h}時間`) : `約${Math.max(15, m)}分`;
+      if (lang === 'zh') return h > 0 ? (m > 0 ? `约${h}小时${m}分` : `约${h}小时`) : `约${Math.max(15, m)}分钟`;
+      return h > 0 ? (m > 0 ? `~${h}h ${m}m` : `~${h}h`) : `~${Math.max(15, m)} min`;
+    }
+
+    function buildDynamicTransit(ap, st, lang) {
+      const d = st.i18n[lang] || st.i18n.en;
+      if (ap.code === st.nearestAirport) return d.transit;
+      const km = haversineKm(ap.lat, ap.lng, st.lat, st.lng);
+      const apName = `${ap.names[lang] || ap.names.en} (${ap.code})`;
+      const isJejuTrip = (ap.code === 'CJU') !== (st.regionKey === 'jeju');
+
+      if (isJejuTrip) {
+        if (lang === 'ko') return {
+          public: `${apName} → 국내선 비행(1시간) + 공항버스/지하철 이동`,
+          taxi: `항공 이동 필수 (도착 공항에서 택시 약 40~55분)`,
+          car: `도착 공항에서 렌트카 대여 추천 (해상 이동 구간)`
+        };
+        if (lang === 'ja') return {
+          public: `${apName} → 国内線フライト(1時間) + リムジンバス/電車`,
+          taxi: `飛行機移動が必要 (到着空港からタクシー約40〜55分)`,
+          car: `到着空港でのレンタカー利用を推奨 (海路区間)`
+        };
+        if (lang === 'zh') return {
+          public: `${apName} → 韩国国内航班(1小时) + 机场大巴/地铁`,
+          taxi: `需乘飞机前往 (抵达机场后打车约40~55分钟)`,
+          car: `建议抵达目的地机场后再租车 (跨海路线)`
+        };
+        return {
+          public: `${apName} → Domestic flight (1h) + Airport bus/subway`,
+          taxi: `Flight required first (40–55 min taxi from arrival airport)`,
+          car: `Rent a car after landing (sea crossing)`
+        };
+      }
+
+      const roadKm = Math.round(km * 1.25);
+      const carMins = Math.max(20, Math.round((roadKm / 78) * 60));
+      const taxiMins = Math.max(20, Math.round((roadKm / 72) * 60));
+      const pubMins = roadKm > 140 ? Math.round((roadKm / 145) * 60 + 55) : Math.round(carMins * 1.3);
+      const carT = fmtDuration(carMins, lang);
+      const taxiT = fmtDuration(taxiMins, lang);
+      const pubT = fmtDuration(pubMins, lang);
+
+      if (lang === 'ko') return {
+        public: roadKm > 140 ? `${apName} → KTX/시외버스 환승 (${pubT})` : `${apName} → 시내·공항버스/철도 (${pubT})`,
+        taxi: `${apName} 출발 택시 ${taxiT} (약 ${roadKm}km)`,
+        car: `${apName} 출발 렌트카 ${carT} (약 ${roadKm}km)`
+      };
+      if (lang === 'ja') return {
+        public: roadKm > 140 ? `${apName} → KTX/高速バス乗り換え (${pubT})` : `${apName} → 空港バス・電車 (${pubT})`,
+        taxi: `${apName}からタクシー ${taxiT} (約${roadKm}km)`,
+        car: `${apName}からレンタカー ${carT} (約${roadKm}km)`
+      };
+      if (lang === 'zh') return {
+        public: roadKm > 140 ? `${apName} → 换乘KTX高铁/长途巴士 (${pubT})` : `${apName} → 机场巴士/地铁 (${pubT})`,
+        taxi: `从${apName}打车 ${taxiT} (约${roadKm}公里)`,
+        car: `从${apName}自驾租车 ${carT} (约${roadKm}公里)`
+      };
+      return {
+        public: roadKm > 140 ? `${apName} → KTX train / Express bus (${pubT})` : `${apName} → Local bus / Airport rail (${pubT})`,
+        taxi: `${taxiT} by taxi from ${apName} (~${roadKm} km)`,
+        car: `${carT} drive from ${apName} (~${roadKm} km)`
+      };
+    }
+
+    function updateMobileFabVisibility() {
+      const fab = document.getElementById('mobileFab');
+      const drawerOpen = document.getElementById('mobileDrawer').classList.contains('open');
+      fab.classList.toggle('visible', isMobile() && !isCardOpen && !drawerOpen);
+    }
+
+    function openCard() {
+      isCardOpen = true;
+      document.getElementById('mobileDrawer').classList.remove('open');
+      document.getElementById('stayCard').classList.remove('hidden');
+      updateMobileFabVisibility();
+    }
+
+    function closeCard() {
+      isCardOpen = false;
+      document.getElementById('stayCard').classList.add('hidden');
+      if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+      document.querySelectorAll('.stay-pin').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.mini-item').forEach(el => el.classList.remove('active'));
+      updateMobileFabVisibility();
+    }
+
+    document.getElementById('btnCloseCard').addEventListener('click', closeCard);
+    map.on('click', () => {
+      if (isMobile() && isCardOpen) closeCard();
+      document.getElementById('mobileDrawer').classList.remove('open');
+      updateMobileFabVisibility();
+    });
+
+    document.getElementById('mobileFab').addEventListener('click', () => {
+      document.getElementById('mobileDrawer').classList.add('open');
+      updateMobileFabVisibility();
+    });
+    document.getElementById('btnCloseDrawer').addEventListener('click', () => {
+      document.getElementById('mobileDrawer').classList.remove('open');
+      updateMobileFabVisibility();
+    });
+
+    document.getElementById('btnHeart').addEventListener('click', () => {
+      if (!activeId) return;
+      if (savedIds.has(activeId)) savedIds.delete(activeId);
+      else savedIds.add(activeId);
+      persistSaved();
+      updateHeartUI();
+      renderFilters();
+      if (currentRegion === 'saved') renderMapAndList(false);
+    });
+
+    function updateHeartUI() {
+      const btn = document.getElementById('btnHeart');
+      const saved = activeId && savedIds.has(activeId);
+      btn.textContent = saved ? '♥' : '♡';
+      btn.classList.toggle('saved', !!saved);
+    }
+
+    document.getElementById('btnToggleAirports').addEventListener('click', () => {
+      showAirports = !showAirports;
+      updateAirportToggleUI();
+      renderAirports();
+      if (!showAirports && routeLine) { map.removeLayer(routeLine); routeLine = null; }
+      else if (showAirports && isCardOpen && activeId) updateRouteAndTransit(false);
+    });
+
+    function updateAirportToggleUI() {
+      const t = UI_TEXT[currentLang];
+      const btn = document.getElementById('btnToggleAirports');
+      btn.textContent = showAirports ? t.airportsOn : t.airportsOff;
+      btn.classList.toggle('active', showAirports);
+    }
+
+    function selectAirport(code, fly = true) {
+      selectedAirport = code;
+      if (!showAirports) {
+        showAirports = true;
+        updateAirportToggleUI();
+      }
+      updateRouteAndTransit(fly);
+    }
+
+    function renderAirports() {
+      Object.values(airportMarkers).forEach(m => map.removeLayer(m));
+      airportMarkers = {};
+      if (!showAirports) return;
+      AIRPORTS.forEach(ap => {
+        const isSel = ap.code === selectedAirport;
+        const isDom = ap.type === 'dom';
+        const iconEmoji = isDom ? '🛩️' : '✈️';
+        const label = `${ap.names[currentLang] || ap.names.en} (${ap.code})`;
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="airport-pin ${isDom ? 'domestic' : ''} ${isSel ? 'selected' : ''}" data-ap="${ap.code}">${iconEmoji} ${label}</div>`,
+          iconSize: [0, 0],
+          iconAnchor: [44, 11]
+        });
+        const m = L.marker([ap.lat, ap.lng], { icon, zIndexOffset: isSel ? 550 : (isDom ? 80 : 140) }).addTo(map);
+        m.on('click', (ev) => { L.DomEvent.stopPropagation(ev); selectAirport(ap.code, true); });
+        airportMarkers[ap.code] = m;
+      });
+    }
+
+    function renderAirportControls(st) {
+      const t = UI_TEXT[currentLang];
+      const sel = document.getElementById('airportSelect');
+      sel.innerHTML = '';
+      const grpIntl = document.createElement('optgroup');
+      grpIntl.label = t.grpIntl;
+      const grpDom = document.createElement('optgroup');
+      grpDom.label = t.grpDom;
+
+      AIRPORTS.forEach(ap => {
+        const opt = document.createElement('option');
+        opt.value = ap.code;
+        opt.textContent = `${ap.type === 'intl' ? '✈️' : '🛩️'} ${ap.code} · ${ap.names[currentLang] || ap.names.en}`;
+        if (ap.code === selectedAirport) opt.selected = true;
+        (ap.type === 'intl' ? grpIntl : grpDom).appendChild(opt);
+      });
+      sel.appendChild(grpIntl);
+      sel.appendChild(grpDom);
+
+      const closestCode = findClosestAirportCode(st);
+      const btnICN = document.getElementById('btnQuickICN');
+      const btnNear = document.getElementById('btnQuickNearest');
+      btnICN.classList.toggle('active', selectedAirport === 'ICN');
+      btnNear.textContent = `${t.nearestBtn} (${closestCode})`;
+      btnNear.classList.toggle('active', selectedAirport === closestCode);
+      btnNear.onclick = () => selectAirport(closestCode, true);
+    }
+
+    document.getElementById('airportSelect').addEventListener('change', (e) => selectAirport(e.target.value, true));
+    document.getElementById('btnQuickICN').addEventListener('click', () => selectAirport('ICN', true));
+
+    function updateRouteAndTransit(fly = false) {
+      const st = stays.find(s => s.id === activeId);
+      const ap = AIRPORTS.find(a => a.code === selectedAirport) || AIRPORTS[0];
+      if (!st || !ap) return;
+
+      renderAirports();
+      renderAirportControls(st);
+
+      const km = haversineKm(ap.lat, ap.lng, st.lat, st.lng);
+      document.getElementById('cRouteKm').textContent = `${ap.code} → #${st.id} · ~${km} km`;
+
+      const tr = buildDynamicTransit(ap, st, currentLang);
+      document.getElementById('cPublic').textContent = tr.public;
+      document.getElementById('cTaxi').textContent = tr.taxi;
+      document.getElementById('cCar').textContent = tr.car;
+
+      if (routeLine) map.removeLayer(routeLine);
+      if (isCardOpen && showAirports) {
+        routeLine = L.polyline([[ap.lat, ap.lng], [st.lat, st.lng]], {
+          color: '#0284c7',
+          weight: 3,
+          opacity: 0.82,
+          dashArray: '8, 7'
+        }).addTo(map);
+      }
+
+      if (fly) {
+        const padTL = isMobile() ? [30, 150] : [290, 150];
+        const padBR = isMobile() ? [30, 320] : [430, 80];
+        map.fitBounds(L.latLngBounds([[ap.lat, ap.lng], [st.lat, st.lng]]), {
+          paddingTopLeft: padTL,
+          paddingBottomRight: padBR,
+          maxZoom: 10,
+          animate: true,
+          duration: 0.7
+        });
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = UI_TEXT[lang] ? lang : 'en';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+      const t = UI_TEXT[currentLang];
+      document.getElementById('uiSubtitle').textContent = t.subtitle;
+      document.getElementById('uiLinktree').textContent = t.linktree;
+      document.getElementById('searchInput').placeholder = t.searchPh;
+      document.getElementById('uiDrawerTitle').textContent = t.drawerTitle;
+      document.getElementById('uiTransitTitle').textContent = t.transitTitle;
+      document.getElementById('uiLblPublic').textContent = t.lblPublic;
+      document.getElementById('uiLblTaxi').textContent = t.lblTaxi;
+      document.getElementById('uiLblCar').textContent = t.lblCar;
+      document.getElementById('cNaverMap').textContent = t.naverMap;
+      document.getElementById('cGoogleMap').textContent = t.googleMap;
+      document.getElementById('cBook').textContent = t.book;
+      document.getElementById('cYt').textContent = t.watch;
+      document.getElementById('tabStayBtn').textContent = t.tabStay;
+      updateTravelTabLabel();
+      updateAirportToggleUI();
+      renderFilters();
+      renderAirports();
+      renderMapAndList(false);
+      if (activeId) selectStay(activeId, false, isCardOpen);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
+    function getFilteredStays() {
+      let list = stays;
+      if (currentRegion === 'saved') {
+        list = list.filter(s => savedIds.has(s.id));
+      } else if (currentRegion !== 'all') {
+        list = list.filter(s => s.regionKey === currentRegion);
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase().replace(/^#/, '');
+        list = list.filter(s => {
+          if (s.id.includes(q)) return true;
+          return Object.values(s.i18n).some(d =>
+            d.title.toLowerCase().includes(q) ||
+            d.region.toLowerCase().includes(q) ||
+            d.location.toLowerCase().includes(q)
+          );
+        });
+      }
+      return list;
+    }
+
+    let isListOpen = false;
+    function setSideListOpen(open) {
+      isListOpen = !!open;
+      const panel = document.getElementById('sideListPanel');
+      if (panel) panel.classList.toggle('open', isListOpen);
+      updateListToggleBtn();
+    }
+    function updateListToggleBtn() {
+      const t = UI_TEXT[currentLang];
+      const cnt = getFilteredStays().length;
+      const btn = document.getElementById('btnToggleList');
+      if (btn) {
+        btn.textContent = `${t.viewStays} (${cnt}) ${isListOpen ? '▴' : '▾'}`;
+        btn.classList.toggle('active', isListOpen);
+      }
+      const head = document.getElementById('uiSideListTitle');
+      if (head) head.textContent = `${t.drawerTitle} (${cnt})`;
+    }
+    document.getElementById('btnToggleList').addEventListener('click', () => setSideListOpen(!isListOpen));
+    document.getElementById('btnCloseSideList').addEventListener('click', () => setSideListOpen(false));
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim() && !isMobile()) setSideListOpen(true);
+      renderMapAndList(false);
+      const filtered = getFilteredStays();
+      if (filtered.length === 1) {
+        selectStay(filtered[0].id, true, true);
+      }
+    });
+
+    function renderFilters() {
+      const t = UI_TEXT[currentLang];
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = '';
+
+      const addChip = (key, label, extraCls = '') => {
+        const btn = document.createElement('button');
+        btn.className = `filter-chip ${extraCls} ${key === currentRegion ? 'active' : ''}`;
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          const sameKey = (currentRegion === key);
+          currentRegion = key;
+          renderFilters();
+          renderMapAndList(true);
+          if (!isMobile()) {
+            setSideListOpen(sameKey ? !isListOpen : true);
+          } else if (key !== 'all') {
+            document.getElementById('mobileDrawer').classList.add('open');
+            updateMobileFabVisibility();
+          }
+        });
+        bar.appendChild(btn);
+      };
+
+      addChip('all', `${t.all} (${stays.length})`);
+      addChip('saved', `${t.saved} (${savedIds.size})`, 'saved-chip');
+      const regionOrder = ['seoul', 'nearseoul', 'gangwon', 'jeju', 'busan', 'gyeongju', 'jeolla'];
+      const present = [...new Set(stays.map(s => s.regionKey))];
+      present.sort((a, b) => {
+        const ia = regionOrder.indexOf(a);
+        const ib = regionOrder.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+      present.forEach(rk => {
+        const cnt = stays.filter(s => s.regionKey === rk).length;
+        addChip(rk, `${t.regions[rk] || rk} (${cnt})`);
+      });
+    }
+
+    function selectStay(id, fly = true, shouldOpen = true) {
+      const st = stays.find(s => s.id === id);
+      if (!st) return;
+      activeId = id;
+      const d = st.i18n[currentLang] || st.i18n.en;
+
+      document.getElementById('cImg').src = st.image;
+      document.getElementById('cBadge').textContent = `#${st.id} · ${d.region}`;
+      document.getElementById('cDist').textContent = d.distance;
+      document.getElementById('cLoc').textContent = `📍 ${d.location}`;
+      document.getElementById('cTitle').textContent = d.title;
+      document.getElementById('cHighlights').innerHTML = d.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('cBook').href = st.bookingUrl;
+      document.getElementById('cYt').href = st.youtubeUrl;
+
+      // Direct Naver Map & Google Maps links
+      const qLabel = encodeURIComponent(`${d.location} ${d.title}`);
+      document.getElementById('cGoogleMap').href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`;
+      document.getElementById('cNaverMap').href = `https://map.naver.com/p/search/${encodeURIComponent(st.i18n.ko.location + ' ' + st.i18n.ko.region)}`;
+
+      renderNearbySpots(st);
+      updateHeartUI();
+      if (shouldOpen) {
+        openCard();
+        trackEvent('select_stay', { stay_id: st.id, region: st.regionKey, lang: currentLang });
+      }
+
+      document.querySelectorAll('.stay-pin').forEach(el => el.classList.toggle('active', isCardOpen && el.dataset.id === id));
+      document.querySelectorAll('.mini-item').forEach(el => el.classList.toggle('active', isCardOpen && el.dataset.id === id));
+
+      updateRouteAndTransit(fly);
+    }
+
+    function buildListItem(st) {
+      const d = st.i18n[currentLang] || st.i18n.en;
+      const item = document.createElement('div');
+      item.className = `mini-item ${isCardOpen && st.id === activeId ? 'active' : ''}`;
+      item.dataset.id = st.id;
+      const heartMark = savedIds.has(st.id) ? ' ❤️' : '';
+      item.innerHTML = `
+        <img src="${st.image}" alt="${d.title}" />
+        <div class="mini-meta">
+          <div class="mini-id">#${st.id} · ${d.region}${heartMark}</div>
+          <div class="mini-name">${d.title}</div>
+          <div class="mini-reg">${d.distance}</div>
+        </div>
+      `;
+      item.addEventListener('click', () => selectStay(st.id, true, true));
+      return item;
+    }
+
+    function renderMapAndList(shouldFly = false) {
+      const t = UI_TEXT[currentLang];
+      const filtered = getFilteredStays();
+      Object.values(markers).forEach(m => map.removeLayer(m));
+      markers = {};
+
+      const sideList = document.getElementById('sideList');
+      const mobileList = document.getElementById('mobileDrawerList');
+      sideList.innerHTML = '';
+      mobileList.innerHTML = '';
+
+      document.getElementById('mobileFab').textContent = `${t.viewStays} (${filtered.length})`;
+      updateListToggleBtn();
+
+      filtered.forEach(st => {
+        const d = st.i18n[currentLang] || st.i18n.en;
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="stay-pin ${isCardOpen && st.id === activeId ? 'active' : ''}" data-id="${st.id}">#${st.id} ${d.region}</div>`,
+          iconSize: [0, 0],
+          iconAnchor: [44, 16]
+        });
+        const m = L.marker([st.lat, st.lng], { icon, zIndexOffset: st.id === activeId ? 600 : 300 }).addTo(map);
+        m.on('click', (ev) => { L.DomEvent.stopPropagation(ev); selectStay(st.id, true, true); });
+        markers[st.id] = m;
+
+        sideList.appendChild(buildListItem(st));
+        mobileList.appendChild(buildListItem(st));
+      });
+
+      if (shouldFly && filtered.length) {
+        if (currentRegion === 'all') {
+          map.flyTo([36.05, 127.85], 7, { duration: 0.6 });
+        } else {
+          selectStay(filtered[0].id, true, true);
+        }
+      }
+      updateMobileFabVisibility();
+    }
+
+    let activeTab = 'stay';
+
+    function switchCardTab(tab) {
+      activeTab = tab;
+      document.getElementById('tabStayBtn').classList.toggle('active', tab === 'stay');
+      document.getElementById('tabTravelBtn').classList.toggle('active', tab === 'travel');
+      document.getElementById('panelStay').classList.toggle('active', tab === 'stay');
+      document.getElementById('panelTravel').classList.toggle('active', tab === 'travel');
+      trackEvent('switch_tab', { tab, stay_id: activeId || '' });
+    }
+
+    function updateTravelTabLabel() {
+      const t = UI_TEXT[currentLang];
+      const st = stays.find(s => s.id === activeId);
+      const cnt = st && Array.isArray(st.nearbySpots) ? st.nearbySpots.length : 0;
+      document.getElementById('tabTravelBtn').textContent = cnt > 0 ? `${t.tabTravel} (${cnt})` : t.tabTravel;
+    }
+
+    function renderNearbySpots(st) {
+      const t = UI_TEXT[currentLang];
+      updateTravelTabLabel();
+      const box = document.getElementById('cSpotsList');
+      const spots = Array.isArray(st.nearbySpots) ? st.nearbySpots : [];
+      if (!spots.length) {
+        box.innerHTML = `<div class="spots-empty">${t.spotsEmpty}</div>`;
+        return;
+      }
+      box.innerHTML = spots.map(sp => {
+        const sd = sp.i18n[currentLang] || sp.i18n.en;
+        const naverHref = `https://map.naver.com/p/search/${encodeURIComponent(sp.queryKo || sd.name)}`;
+        const googleHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.queryEn || sd.name)}`;
+        return `
+          <div class="spot-card">
+            <div class="spot-top">
+              <div class="spot-name">${sp.icon || '📍'} ${sd.name}</div>
+              <span class="spot-dist">${sd.dist}</span>
+            </div>
+            <div class="spot-tip">${sd.tip}</div>
+            <div class="spot-links">
+              <a class="spot-link naver" href="${naverHref}" target="_blank" rel="noopener">${t.spotNaver}</a>
+              <a class="spot-link google" href="${googleHref}" target="_blank" rel="noopener">${t.spotGoogle}</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('tabStayBtn').addEventListener('click', () => switchCardTab('stay'));
+    document.getElementById('tabTravelBtn').addEventListener('click', () => switchCardTab('travel'));
+    document.getElementById('cBook').addEventListener('click', () => trackEvent('click_booking', { stay_id: activeId || '', lang: currentLang }));
+    document.getElementById('cYt').addEventListener('click', () => trackEvent('click_youtube', { stay_id: activeId || '', lang: currentLang }));
+    document.getElementById('cNaverMap').addEventListener('click', () => trackEvent('click_map', { provider: 'naver', stay_id: activeId || '' }));
+    document.getElementById('cGoogleMap').addEventListener('click', () => trackEvent('click_map', { provider: 'google', stay_id: activeId || '' }));
+
+    window.addEventListener('resize', updateMobileFabVisibility);
+
+    fetch('stays.json')
+      .then(r => r.json())
+      .then(data => {
+        stays = data;
+        // Support deep-link ?stay=004 (or ?stay=4)
+        const params = new URLSearchParams(window.location.search);
+        const paramStay = (params.get('stay') || '').replace(/^#/, '').padStart(3, '0');
+        const matched = stays.find(s => s.id === paramStay);
+
+        setLang('en');
+        if (matched) {
+          selectStay(matched.id, true, true);
+        } else {
+          // Keep both the stay list and detail card closed by default so the Korea map is clean & uncluttered!
+          setSideListOpen(false);
+          closeCard();
+        }
+      });
+  </script>
+</body>
+</html>
