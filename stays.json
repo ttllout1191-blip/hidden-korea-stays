@@ -2383,5 +2383,164 @@
         }
       }
     }
+  },
+  {
+    "id": "016",
+    "regionKey": "gangwon",
+    "nearestAirport": "ICN",
+    "lat": 37.4748,
+    "lng": 128.6112,
+    "image": "images/stay_016.jpg",
+    "youtubeUrl": "https://www.youtube.com/channel/UC8aHLYtLKQOdG5g5rlPSJkw",
+    "bookingUrl": "https://www.trip.com/hotels/jeongseon-gun-hotel-detail-15309493/park-roche-resortandwellness/?Allianceid=11713843&SID=338329916&trip_sub1=hks_016",
+    "nearbySpots": [
+      {
+        "icon": "🚡",
+        "queryKo": "정선 가리왕산 케이블카",
+        "queryEn": "Gariwangsan Cable Car Jeongseon",
+        "i18n": {
+          "en": {
+            "name": "Gariwangsan Cable Car",
+            "dist": "3 min walk",
+            "tip": "2018 Pyeongchang Olympic ski slope — gondola views over snow-covered fir ridges right beside the resort"
+          },
+          "zh": {
+            "name": "加里旺山缆车",
+            "dist": "步行3分钟",
+            "tip": "平昌冬奥会滑雪场改建，乘缆车俯瞰白雪覆盖的冷杉林山脊"
+          },
+          "ja": {
+            "name": "加里旺山ケーブルカー",
+            "dist": "徒歩3分",
+            "tip": "平昌五輪のスキー会場から雪のモミ林の稜線を一望"
+          },
+          "ko": {
+            "name": "가리왕산 케이블카",
+            "dist": "도보 3분",
+            "tip": "평창올림픽 활강 코스 위를 오르는 겨울 설경 케이블카 (운휴일 확인)"
+          }
+        }
+      },
+      {
+        "icon": "🌲",
+        "queryKo": "정선 로미지안 가든",
+        "queryEn": "Romijian Garden Jeongseon",
+        "i18n": {
+          "en": {
+            "name": "Romijian Garden",
+            "dist": "8 min drive",
+            "tip": "Hillside forest garden on the Gariwangsan ridge with themed trails, lookout towers & winter scenery"
+          },
+          "zh": {
+            "name": "罗美智安花园",
+            "dist": "驾车8分钟",
+            "tip": "加里旺山550米高地上的治愈森林花园，主题步道与观景塔相连"
+          },
+          "ja": {
+            "name": "ロミジアンガーデン",
+            "dist": "車で8分",
+            "tip": "加里旺山550m高地に広がる癒しの森・散策コースと展望塔"
+          },
+          "ko": {
+            "name": "로미지안 가든",
+            "dist": "차량 8분",
+            "tip": "가리왕산 550m 고지 10만 평 치유의 숲 산책로"
+          }
+        }
+      },
+      {
+        "icon": "🚂",
+        "queryKo": "정선 레일바이크 아우라지",
+        "queryEn": "Jeongseon Rail Bike Auraji",
+        "i18n": {
+          "en": {
+            "name": "Auraji & Jeongseon Rail Bike",
+            "dist": "30 min drive",
+            "tip": "Pedal 7.2 km along an old railway from Gujeol-ri to Auraji, where two rivers meet"
+          },
+          "zh": {
+            "name": "阿乌拉吉与旌善铁路自行车",
+            "dist": "驾车30分钟",
+            "tip": "沿旧铁轨骑行7.2公里至两江交汇的阿乌拉吉，旌善阿里郎的发源地"
+          },
+          "ja": {
+            "name": "アウラジ＆旌善レールバイク",
+            "dist": "車で30分",
+            "tip": "旧線路7.2kmを走るレールバイクと二つの川が合流するアウラジ"
+          },
+          "ko": {
+            "name": "아우라지 & 정선 레일바이크",
+            "dist": "차량 30분",
+            "tip": "구절리→아우라지 옛 철길 7.2km 레일바이크와 아우라지 뱃사공 명소"
+          }
+        }
+      }
+    ],
+    "i18n": {
+      "en": {
+        "region": "Gangwon",
+        "title": "Snowy Mountain Outdoor Jacuzzi Wellness Resort",
+        "location": "Jeongseon, Gangwon",
+        "distance": "2h 20m from Seoul by car",
+        "highlights": [
+          "3 private outdoor jacuzzis steaming in the snow (reserve ahead)",
+          "Indoor Aqua Club spa & sauna with mountain views (06:00–22:00)",
+          "Free daily Sugam Meditation, yoga & foam-roller classes"
+        ],
+        "transit": {
+          "public": "Seoul Stn → KTX-Eum Jinbu (Odaesan) Stn (1h 40m) → Taxi / Wawabus (30 min)",
+          "taxi": "30 min from Jinbu KTX-Eum Stn · Najeon Stn 5.8 km · ~2h 20m from Seoul",
+          "car": "~2h 20m–2h 40m from Seoul · Free resort parking"
+        }
+      },
+      "ko": {
+        "region": "강원",
+        "title": "눈 내리는 산속 노천 자쿠지 웰니스 리조트",
+        "location": "강원 정선군 북평면 (중봉길)",
+        "distance": "서울 차 2시간 20분",
+        "highlights": [
+          "눈 내리는 프라이빗 노천 자쿠지 3대 (사전 예약제)",
+          "산을 바라보는 아쿠아클럽 인도어 스파·사우나 (06:00~22:00)",
+          "투숙객 무료 숙암 명상·요가·폼롤러 웰니스 클래스"
+        ],
+        "transit": {
+          "public": "서울역 → KTX-이음 진부(오대산)역(1시간 40분) → 택시/와와버스 30분",
+          "taxi": "진부 KTX-이음역 차 30분 · 나전역 5.8km · 서울 출발 약 2시간 20분",
+          "car": "서울 출발 약 2시간 20분~2시간 40분 · 리조트 무료 주차"
+        }
+      },
+      "ja": {
+        "region": "江原道",
+        "title": "雪の山あい露天ジャグジー＆ウェルネスリゾート",
+        "location": "江原道・旌善郡 北坪面",
+        "distance": "ソウルから車約2時間20分",
+        "highlights": [
+          "雪の中で湯けむり立つ個室露天ジャグジー3基（要事前予約）",
+          "山を望む屋内アクアクラブ・スパ＆サウナ（6:00〜22:00）",
+          "宿泊客無料のスガム瞑想・ヨガ・フォームローラー教室"
+        ],
+        "transit": {
+          "public": "ソウル駅 → KTXイウム 珍富（五台山）駅(約1時間40分) → タクシー/ワワバス30分",
+          "taxi": "珍富KTX駅から車30分・羅田（ナジョン）駅5.8km・ソウルから約2時間20分",
+          "car": "ソウルから車約2時間20分〜2時間40分・無料駐車場完備"
+        }
+      },
+      "zh": {
+        "region": "江原道",
+        "title": "雪山山间露天按摩浴缸养生度假村",
+        "location": "江原道 旌善郡 北坪面",
+        "distance": "距首尔车程约2小时20分",
+        "highlights": [
+          "雪中热气蒸腾的3个私人露天按摩浴缸（需提前预约）",
+          "坐拥山景的Aqua Club室内水疗与桑拿（06:00–22:00）",
+          "住客免费参加每日Sugam冥想、瑜伽与泡沫轴课程"
+        ],
+        "transit": {
+          "public": "首尔站 → KTX-Eum 珍富(五台山)站(约1小时40分) → 出租车/瓦瓦巴士约30分钟",
+          "taxi": "珍富KTX站打车约30分钟 · 罗田站5.8km · 首尔出发约2小时20分",
+          "car": "首尔出发约2小时20分~2小时40分 · 度假村免费停车"
+        }
+      }
+    }
   }
 ]
