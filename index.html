@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="color-scheme" content="light only" />
   <title>HiddenKoreaStays — Interactive Korea Stay Map</title>
+  <meta name="description" content="Curated hidden hanoks, ocean villas, and forest stays across South Korea with airport transit &amp; nearby spots." />
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hidden Korea Stays" />
+  <meta property="og:title" content="Hidden Korea Stays — Interactive Korea Stay Map" />
+  <meta property="og:description" content="Curated hidden hanoks, ocean villas, and forest stays across South Korea with airport transit &amp; nearby spots." />
+  <meta property="og:url" content="https://ttllout1191-blip.github.io/hidden-korea-stays/" />
+  <meta property="og:image" content="https://ttllout1191-blip.github.io/hidden-korea-stays/images/stay_015.jpg" />
+  <meta property="og:image:alt" content="Hidden Korea Stays — lakeside hotel on Bomun Lake, Gyeongju at sunset" />
+  <meta property="og:image:width" content="720" />
+  <meta property="og:image:height" content="1280" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hidden Korea Stays — Interactive Korea Stay Map" />
+  <meta name="twitter:description" content="Curated hidden hanoks, ocean villas, and forest stays across South Korea with airport transit &amp; nearby spots." />
+  <meta name="twitter:image" content="https://ttllout1191-blip.github.io/hidden-korea-stays/images/stay_015.jpg" />
   <!-- Google Analytics 4 (Private Owner Analytics) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C90NM5ZNC8"></script>
   <script>
@@ -305,8 +320,8 @@
 
     /* Sticky Bottom Buttons */
     .card-footer {
-      padding: 10px 14px 12px; background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex-shrink: 0;
+      padding: 10px 14px 9px; background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; row-gap: 6px; flex-shrink: 0;
     }
     .btn {
       text-decoration: none; text-align: center; padding: 11px 10px; border-radius: 12px;
@@ -315,6 +330,20 @@
     .btn:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-book { background: var(--accent); color: var(--accent-text); }
     .btn-yt { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .affiliate-note {
+      grid-column: 1 / -1; text-align: center; font-size: 10px; line-height: 1.3;
+      color: var(--muted); letter-spacing: -0.005em;
+    }
+
+    /* Share toast ("Copied!") */
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 6px);
+      background: rgba(44,36,27,0.92); color: #fdfaf5; padding: 8px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; z-index: 2000; opacity: 0; pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease; white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(44,36,27,0.28);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* Left Collapsible Stay List (Desktop — closed by default, opens on click) */
     .side-list-panel {
@@ -386,7 +415,14 @@
         left: 10px; right: 10px; bottom: 76px; width: auto;
         max-height: calc(100vh - 196px);
       }
-      .card-img-wrap { height: 148px; }
+      .card-img-wrap { height: 136px; }
+      .card-body { padding: 11px 14px 10px; }
+      .card-top-actions { top: 8px; right: 8px; gap: 6px; }
+      .icon-circle-btn { width: 32px; height: 32px; font-size: 15px; }
+      .card-footer { padding: 8px 10px 8px; column-gap: 7px; row-gap: 5px; }
+      .card-footer .btn { padding: 9px 8px; font-size: 12.5px; border-radius: 11px; }
+      .affiliate-note { font-size: 9px; line-height: 1.25; }
+      .toast { bottom: 18px; }
       .mobile-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
     }
   </style>
@@ -408,7 +444,7 @@
         <button class="lang-btn" data-lang="ja">日本語</button>
         <button class="lang-btn" data-lang="ko">한국어</button>
       </div>
-      <a class="pill-link ghost yt-header-btn" href="https://www.youtube.com/channel/UC8aHLYtLKQOdG5g5rlPSJkw" target="_blank" rel="noopener">▶ YouTube</a>
+      <a class="pill-link ghost yt-header-btn" href="https://www.youtube.com/@HiddenKoreaStays815" target="_blank" rel="noopener">▶ YouTube</a>
       <a class="pill-link primary" id="uiLinktree" href="https://linktr.ee/HiddenKoreaStays" target="_blank" rel="noopener">🔗 Linktree ↗</a>
     </div>
   </header>
@@ -454,6 +490,7 @@
         <div class="card-badge" id="cBadge">#001</div>
         <div class="card-dist" id="cDist">Central Seoul</div>
         <div class="card-top-actions">
+          <button class="icon-circle-btn" id="btnShare" aria-label="Share this stay" title="Share">🔗</button>
           <button class="icon-circle-btn" id="btnHeart" aria-label="Save to wishlist">♡</button>
           <button class="icon-circle-btn" id="btnCloseCard" aria-label="Close card">✕</button>
         </div>
@@ -511,8 +548,11 @@
     <div class="card-footer">
       <a id="cBook" class="btn btn-book" href="#" target="_blank" rel="noopener">Book Stay ↗</a>
       <a id="cYt" class="btn btn-yt" href="#" target="_blank" rel="noopener">▶ Watch Short</a>
+      <div class="affiliate-note">*Some booking links may include affiliate links at no extra cost to you.</div>
     </div>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
@@ -800,6 +840,70 @@
       document.getElementById('mobileDrawer').classList.remove('open');
       updateMobileFabVisibility();
     });
+
+    const SITE_BASE_URL = 'https://ttllout1191-blip.github.io/hidden-korea-stays/';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    async function copyTextFallback(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    async function shareActiveStay() {
+      if (!activeId) return;
+      const st = stays.find(s => s.id === activeId);
+      if (!st) return;
+      const d = st.i18n[currentLang] || st.i18n.en;
+      const url = `${SITE_BASE_URL}?stay=${st.id}`;
+      const shareTitle = `${d.title} · Hidden Korea Stays`;
+
+      if (isMobile() && navigator.share) {
+        try {
+          await navigator.share({ title: shareTitle, text: `${d.title} — Hidden Korea Stays`, url });
+          trackEvent('share_stay', { stay_id: st.id, method: 'native' });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          // Other errors: fall back to clipboard copy below
+        }
+      }
+
+      const ok = await copyTextFallback(url);
+      if (ok) {
+        trackEvent('share_stay', { stay_id: st.id, method: 'clipboard' });
+        showToast('Copied!');
+        const btn = document.getElementById('btnShare');
+        if (btn) {
+          btn.textContent = '✓';
+          setTimeout(() => { btn.textContent = '🔗'; }, 1600);
+        }
+      }
+    }
+
+    document.getElementById('btnShare').addEventListener('click', shareActiveStay);
 
     document.getElementById('btnHeart').addEventListener('click', () => {
       if (!activeId) return;
