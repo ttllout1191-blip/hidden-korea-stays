@@ -2542,5 +2542,164 @@
         }
       }
     }
+  },
+  {
+    "id": "017",
+    "regionKey": "chungcheong",
+    "nearestAirport": "ICN",
+    "lat": 37.15805,
+    "lng": 128.04787,
+    "image": "images/stay_017.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/6Cx59rrVOig",
+    "bookingUrl": "https://www.trip.com/hotels/jecheon-si-hotel-detail-117010371/restree-and-forest-resom/?Allianceid=11713843&SID=338329916&trip_sub1=hks_017",
+    "nearbySpots": [
+      {
+        "icon": "🎬",
+        "queryKo": "제천 원박리 터널",
+        "queryEn": "Wonbak-ri Tunnel Jecheon",
+        "i18n": {
+          "en": {
+            "name": "Wonbak-ri Tunnel",
+            "dist": "12 min drive",
+            "tip": "Filming spot for the drama 'Hotel del Luna' — a quiet country tunnel framed by trees"
+          },
+          "zh": {
+            "name": "院朴里隧道",
+            "dist": "驾车12分钟",
+            "tip": "韩剧《德鲁纳酒店》取景地，绿树环绕的静谧乡间隧道"
+          },
+          "ja": {
+            "name": "ウォンバク里トンネル",
+            "dist": "車で12分",
+            "tip": "ドラマ『ホテル・デル・ルナ』のロケ地。木々に囲まれた静かな田舎のトンネル"
+          },
+          "ko": {
+            "name": "원박리 터널",
+            "dist": "차량 12분",
+            "tip": "드라마 '호텔 델루나' 촬영지 — 나무에 둘러싸인 조용한 시골 터널"
+          }
+        }
+      },
+      {
+        "icon": "💧",
+        "queryKo": "제천 의림지",
+        "queryEn": "Uirimji Reservoir Jecheon",
+        "i18n": {
+          "en": {
+            "name": "Uirimji Reservoir",
+            "dist": "26 min drive",
+            "tip": "Ancient reservoir with a lakeside walk, pavilion and winter scenery"
+          },
+          "zh": {
+            "name": "义林池",
+            "dist": "驾车26分钟",
+            "tip": "历史悠久的古水库，湖边步道、亭子与冬日风景"
+          },
+          "ja": {
+            "name": "義林池（ウィリムジ）",
+            "dist": "車で26分",
+            "tip": "湖畔の散策路と東屋がある歴史ある貯水池"
+          },
+          "ko": {
+            "name": "의림지",
+            "dist": "차량 26분",
+            "tip": "삼한시대 저수지 — 호수 산책로와 겨울 풍경"
+          }
+        }
+      },
+      {
+        "icon": "🚡",
+        "queryKo": "제천 청풍호반 케이블카",
+        "queryEn": "Cheongpung Lake Cable Car Jecheon",
+        "i18n": {
+          "en": {
+            "name": "Cheongpung Lake Cable Car",
+            "dist": "35 min drive",
+            "tip": "Cable car over Cheongpung Lake with panoramic winter views"
+          },
+          "zh": {
+            "name": "清风湖缆车",
+            "dist": "驾车35分钟",
+            "tip": "乘缆车俯瞰清风湖与山峦的冬日全景"
+          },
+          "ja": {
+            "name": "清風湖ケーブルカー",
+            "dist": "車で35分",
+            "tip": "清風湖と山並みを見下ろすケーブルカー"
+          },
+          "ko": {
+            "name": "청풍호반 케이블카",
+            "dist": "차량 35분",
+            "tip": "청풍호와 산세를 내려다보는 겨울 케이블카"
+          }
+        }
+      }
+    ],
+    "i18n": {
+      "en": {
+        "region": "Chungcheongbuk-do",
+        "title": "Snowy Mountain Infinity Pool & 6 Private Stone Spas",
+        "location": "Jecheon, Chungcheongbuk-do",
+        "distance": "About 2h from Seoul by car · KTX-Eum to Jecheon",
+        "highlights": [
+          "Year-round heated outdoor infinity pool facing the snowy forest",
+          "Six private stone spas carved from natural rock (on-site queue)",
+          "Have9 Wellness Spa: indoor bade pools, sauna & weekend night spa"
+        ],
+        "transit": {
+          "public": "Cheongnyangni Stn → KTX-Eum Jecheon Stn (about 1h 10m) → Taxi about 18–20 min",
+          "taxi": "About 18–20 min from Jecheon Stn · about 17–19 km · about ₩20,000–25,000",
+          "car": "About 2h from Seoul (about 125 km) · Free parking in the Restree tower"
+        }
+      },
+      "ko": {
+        "region": "충청",
+        "title": "눈 덮인 산속 온수 인피니티풀 & 프라이빗 스톤스파 6곳",
+        "location": "충북 제천시 백운면 (금봉로)",
+        "distance": "서울 차 2시간 · KTX-이음 제천역",
+        "highlights": [
+          "눈 덮인 숲을 마주한 사계절 온수 야외 인피니티풀",
+          "천연 바위를 깎아 만든 프라이빗 스톤스파 6개 (현장 대기기 선착순)",
+          "해브나인 웰니스 스파 — 실내 바데풀·사우나·주말 나이트 스파"
+        ],
+        "transit": {
+          "public": "청량리역 → KTX-이음 제천역(약 1시간 10분) → 택시 약 18~20분",
+          "taxi": "제천역에서 약 18~20분 · 약 17~19km · 약 2만~2.5만 원",
+          "car": "서울에서 약 2시간(약 125km) · 레스트리 지하 무료 주차"
+        }
+      },
+      "ja": {
+        "region": "忠清北道",
+        "title": "雪の山を望む温水インフィニティプール＆6つのストーンスパ",
+        "location": "忠清北道・堤川（チェチョン）市 白雲面",
+        "distance": "ソウルから車約2時間・KTXイウム堤川駅",
+        "highlights": [
+          "雪の森を望む四季を通じて温かい屋外インフィニティプール",
+          "自然の岩を削って造った個室ストーンスパ6基（現地順番待ち機・先着順）",
+          "ヘブナイン・ウェルネススパ — 屋内バデプール・サウナ・週末ナイトスパ"
+        ],
+        "transit": {
+          "public": "清凉里駅 → KTXイウム堤川駅(約1時間10分) → タクシー約18〜20分",
+          "taxi": "堤川駅から約18〜20分・約17〜19km・約20,000〜25,000ウォン",
+          "car": "ソウルから車約2時間(約125km)・レストリー地下無料駐車場"
+        }
+      },
+      "zh": {
+        "region": "忠清北道",
+        "title": "雪山温水无边泳池与6座私人石头水疗池",
+        "location": "忠清北道 堤川市 白云面",
+        "distance": "首尔驾车约2小时 · KTX-Eum 堤川站",
+        "highlights": [
+          "面向雪山森林的四季恒温室外无边泳池",
+          "天然岩石凿成的6座私人石头水疗池（现场排队机先到先得）",
+          "Have9 康养水疗：室内水疗池、桑拿与周末夜间水疗"
+        ],
+        "transit": {
+          "public": "清凉里站 → KTX-Eum 堤川站（约1小时10分）→ 出租车约18–20分钟",
+          "taxi": "堤川站出发约18–20分钟 · 约17–19公里 · 约20,000–25,000韩元",
+          "car": "首尔出发约2小时（约125公里）· Restree 地下免费停车"
+        }
+      }
+    }
   }
 ]

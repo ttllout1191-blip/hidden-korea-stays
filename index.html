@@ -598,7 +598,7 @@
         spotsEmpty: 'Nearby travel spots coming soon!',
         spotNaver: '📍 Naver ↗',
         spotGoogle: '🗺️ Google ↗',
-        regions: { seoul: 'Seoul', nearseoul: 'Gyeonggi · Incheon', gangwon: 'Gangwon-do', gyeongju: 'Gyeongsang-do', busan: 'Busan', jeolla: 'Jeolla-do', jeju: 'Jeju Island' }
+        regions: { seoul: 'Seoul', nearseoul: 'Gyeonggi · Incheon', gangwon: 'Gangwon-do', chungcheong: 'Chungcheong', gyeongju: 'Gyeongsang-do', busan: 'Busan', jeolla: 'Jeolla-do', jeju: 'Jeju Island' }
       },
       zh: {
         subtitle: '韩国本地人精选隐藏住宿 · 互动地图',
@@ -626,7 +626,7 @@
         spotsEmpty: '周边旅行攻略正在陆续更新中！',
         spotNaver: '📍 Naver ↗',
         spotGoogle: '🗺️ 谷歌 ↗',
-        regions: { seoul: '首尔', nearseoul: '京畿道·仁川', gangwon: '江原道', gyeongju: '庆尚道', busan: '釜山', jeolla: '全罗道', jeju: '济州岛' }
+        regions: { seoul: '首尔', nearseoul: '京畿道·仁川', gangwon: '江原道', chungcheong: '忠清', gyeongju: '庆尚道', busan: '釜山', jeolla: '全罗道', jeju: '济州岛' }
       },
       ja: {
         subtitle: '韓国ローカル厳選の隠れ家宿 · マップガイド',
@@ -654,7 +654,7 @@
         spotsEmpty: '周辺スポット情報は順次追加予定です！',
         spotNaver: '📍 Naver ↗',
         spotGoogle: '🗺️ Google ↗',
-        regions: { seoul: 'ソウル', nearseoul: '京畿道・仁川', gangwon: '江原道', gyeongju: '慶尚道', busan: '釜山', jeolla: '全羅道', jeju: '済州島' }
+        regions: { seoul: 'ソウル', nearseoul: '京畿道・仁川', gangwon: '江原道', chungcheong: '忠清', gyeongju: '慶尚道', busan: '釜山', jeolla: '全羅道', jeju: '済州島' }
       },
       ko: {
         subtitle: '한국 로컬이 엄선한 숨은 숙소 · 지도 가이드',
@@ -682,7 +682,7 @@
         spotsEmpty: '주변 추천 여행지가 곧 추가될 예정입니다!',
         spotNaver: '📍 네이버지도 ↗',
         spotGoogle: '🗺️ 구글맵 ↗',
-        regions: { seoul: '서울', nearseoul: '경기도·인천', gangwon: '강원도', gyeongju: '경상도', busan: '부산', jeolla: '전라도', jeju: '제주도' }
+        regions: { seoul: '서울', nearseoul: '경기도·인천', gangwon: '강원도', chungcheong: '충청', gyeongju: '경상도', busan: '부산', jeolla: '전라도', jeju: '제주도' }
       }
     };
 
@@ -1145,7 +1145,7 @@
 
       addChip('all', `${t.all} (${stays.length})`);
       addChip('saved', `${t.saved} (${savedIds.size})`, 'saved-chip');
-      const regionOrder = ['seoul', 'nearseoul', 'gangwon', 'jeju', 'busan', 'gyeongju', 'jeolla'];
+      const regionOrder = ['seoul', 'nearseoul', 'gangwon', 'chungcheong', 'jeju', 'busan', 'gyeongju', 'jeolla'];
       const present = [...new Set(stays.map(s => s.regionKey))];
       present.sort((a, b) => {
         const ia = regionOrder.indexOf(a);
