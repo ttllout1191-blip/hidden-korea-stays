@@ -2701,5 +2701,164 @@
         }
       }
     }
+  },
+  {
+    "id": "018",
+    "regionKey": "jeju",
+    "nearestAirport": "CJU",
+    "lat": 33.25488,
+    "lng": 126.40234,
+    "image": "images/stay_018.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/7DbqD0XlVRU",
+    "bookingUrl": "https://www.trip.com/hotels/seogwipo-hotel-detail-5227006/hidden-cliff-hotel-and-nature/?Allianceid=11713843&SID=338329916&trip_sub1=hks_018",
+    "nearbySpots": [
+      {
+        "icon": "🌺",
+        "queryKo": "중문 여미지식물원",
+        "queryEn": "Yeomiji Botanical Garden Jungmun",
+        "i18n": {
+          "en": {
+            "name": "Yeomiji Botanical Garden",
+            "dist": "1.2 km · 5 min drive",
+            "tip": "Huge indoor garden dome and outdoor themed gardens in the heart of Jungmun"
+          },
+          "zh": {
+            "name": "如美地植物园",
+            "dist": "1.2公里 · 驾车5分钟",
+            "tip": "大型室内植物园温室与户外主题花园"
+          },
+          "ja": {
+            "name": "ヨミジ植物園",
+            "dist": "1.2km・車で5分",
+            "tip": "巨大な屋内温室と屋外テーマガーデン"
+          },
+          "ko": {
+            "name": "여미지식물원",
+            "dist": "1.2km · 차량 5분",
+            "tip": "대형 실내 식물원 온실과 야외 테마정원"
+          }
+        }
+      },
+      {
+        "icon": "🏖️",
+        "queryKo": "중문 색달해수욕장",
+        "queryEn": "Jungmun Saekdal Beach",
+        "i18n": {
+          "en": {
+            "name": "Jungmun Saekdal Beach",
+            "dist": "1.4 km · 5 min drive",
+            "tip": "Sandy beach at the foot of the Jungmun cliffs — popular with surfers"
+          },
+          "zh": {
+            "name": "中文穑达海滩",
+            "dist": "1.4公里 · 驾车5分钟",
+            "tip": "位于中文海岸绝壁下的沙滩，冲浪爱好者聚集地"
+          },
+          "ja": {
+            "name": "中文・セクダルビーチ",
+            "dist": "1.4km・車で5分",
+            "tip": "中文の断崖のふもとに広がる砂浜、サーフィン人気スポット"
+          },
+          "ko": {
+            "name": "중문 색달해수욕장",
+            "dist": "1.4km · 차량 5분",
+            "tip": "중문 해안 절벽 아래 펼쳐진 모래사장 — 서핑 명소"
+          }
+        }
+      },
+      {
+        "icon": "💦",
+        "queryKo": "천제연폭포",
+        "queryEn": "Cheonjeyeon Falls Seogwipo",
+        "i18n": {
+          "en": {
+            "name": "Cheonjeyeon Falls",
+            "dist": "1.6 km · 5 min drive",
+            "tip": "Three-tier waterfall in a lush forest ravine — a classic Jungmun walk"
+          },
+          "zh": {
+            "name": "天帝渊瀑布",
+            "dist": "1.6公里 · 驾车5分钟",
+            "tip": "郁郁葱葱的森林峡谷中的三段瀑布，中文经典步道"
+          },
+          "ja": {
+            "name": "天帝淵の滝",
+            "dist": "1.6km・車で5分",
+            "tip": "深い森の渓谷に流れ落ちる三段の滝"
+          },
+          "ko": {
+            "name": "천제연폭포",
+            "dist": "1.6km · 차량 5분",
+            "tip": "울창한 숲 계곡의 3단 폭포 — 중문 산책 코스"
+          }
+        }
+      }
+    ],
+    "i18n": {
+      "en": {
+        "region": "Jeju Island",
+        "title": "47m Heated Forest Infinity Pool Hotel",
+        "location": "Jungmun, Seogwipo, Jeju",
+        "distance": "About 45–50 min from Jeju Airport",
+        "highlights": [
+          "Korea's longest 47m infinity pool — heated all year, guest-only",
+          "250 rooms with balcony & bathtub, surrounded by primeval forest",
+          "Beautere Spa by L'Occitane & a 4 km forest trekking trail"
+        ],
+        "transit": {
+          "public": "Jeju Airport Gate 5 → Bus 600 → Yerae Entrance → 10 min walk",
+          "taxi": "About 45–50 min from Jeju Airport (about 40 km)",
+          "car": "Free on-site parking · 5 min drive to Jungmun Tourist Complex"
+        }
+      },
+      "ko": {
+        "region": "제주",
+        "title": "47m 사계절 온수 숲속 인피니티풀 호텔",
+        "location": "제주 서귀포시 중문·예래 (예래해안로)",
+        "distance": "제주공항 차 45~50분",
+        "highlights": [
+          "국내 최장 47m 인피니티풀 — 사계절 온수, 투숙객 전용",
+          "발코니·욕조 완비 250실, 원시림에 둘러싸인 호텔",
+          "보떼에르 스파 바이 록시땅 · 4km 히든 트레킹 산책로"
+        ],
+        "transit": {
+          "public": "제주공항 5번 게이트 → 600번 버스 → 예래입구 하차 → 도보 10분",
+          "taxi": "제주공항에서 약 45~50분 (약 40km)",
+          "car": "무료 주차 · 중문관광단지 차량 5분"
+        }
+      },
+      "ja": {
+        "region": "済州島",
+        "title": "47m 四季を通じて温水の森インフィニティプールホテル",
+        "location": "済州 西帰浦市 中文・イェレ（イェレ海岸路）",
+        "distance": "済州空港から車約45〜50分",
+        "highlights": [
+          "韓国最長47mのインフィニティプール — 年中温水・宿泊者専用",
+          "バルコニー・浴槽付き250室、原生林に囲まれたホテル",
+          "ボテール スパ バイ ロクシタン＆往復4kmの森のトレッキングコース"
+        ],
+        "transit": {
+          "public": "済州空港5番ゲート → 600番バス → イェレ入口下車 → 徒歩10分",
+          "taxi": "済州空港から約45〜50分（約40km）",
+          "car": "無料駐車場・中文観光団地まで車で5分"
+        }
+      },
+      "zh": {
+        "region": "济州岛",
+        "title": "47米四季恒温森林无边泳池酒店",
+        "location": "济州 西归浦市 中文·猊来（猊来海岸路）",
+        "distance": "济州机场驾车约45–50分钟",
+        "highlights": [
+          "韩国最长47米无边泳池 — 四季恒温，仅住客使用",
+          "250间带阳台与浴缸的客房，被原始森林环绕",
+          "欧舒丹 Beautere 水疗与往返4公里森林徒步步道"
+        ],
+        "transit": {
+          "public": "济州机场5号门 → 600路巴士 → 猊来入口下车 → 步行10分钟",
+          "taxi": "济州机场出发约45–50分钟（约40公里）",
+          "car": "免费停车 · 距中文旅游区驾车5分钟"
+        }
+      }
+    }
   }
 ]
