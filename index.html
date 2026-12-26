@@ -353,6 +353,38 @@
       color: var(--muted); letter-spacing: -0.005em;
     }
 
+    /* Live Weather Box (Open-Meteo, keyless) — sits right above the booking CTA */
+    .wx-box {
+      flex-shrink: 0; padding: 9px 14px 8px;
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, #ecf3fa 0%, #f8f5ef 100%);
+    }
+    .wx-box[hidden] { display: none; }
+    .wx-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .wx-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .wx-icon { font-size: 24px; line-height: 1; flex-shrink: 0; }
+    .wx-main-text { min-width: 0; }
+    .wx-temp-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .wx-now-temp { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); line-height: 1.15; }
+    .wx-feels { font-size: 11px; font-weight: 700; color: #2f6ea5; }
+    .wx-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .wx-live {
+      font-size: 8.5px; font-weight: 800; letter-spacing: 0.05em; color: #1f7a4d;
+      background: rgba(31,122,77,0.09); border: 1px solid rgba(31,122,77,0.24);
+      border-radius: 999px; padding: 2px 6px; white-space: nowrap; flex-shrink: 0;
+    }
+    .wx-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 7px; }
+    .wx-day {
+      background: rgba(253,250,245,0.86); border: 1px solid var(--border); border-radius: 9px;
+      padding: 4px 1px 4px; text-align: center; min-width: 0;
+    }
+    .wx-day-lbl { font-size: 8.5px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wx-day-ico { font-size: 13px; line-height: 1.3; }
+    .wx-day-hl { font-size: 9.5px; font-weight: 700; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .wx-lo { color: #2f6ea5; font-weight: 600; }
+    .wx-tip { font-size: 11.5px; font-weight: 600; line-height: 1.35; color: var(--text); margin-bottom: 3px; }
+    .wx-note { font-size: 9px; line-height: 1.3; color: var(--muted); opacity: 0.92; }
+
     /* Share toast ("Copied!") */
     .toast {
       position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 6px);
@@ -446,6 +478,18 @@
       .ess-brand { font-size: 10px; }
       .ess-sub { font-size: 8.5px; }
       .affiliate-note { font-size: 9px; line-height: 1.25; }
+      .wx-box { padding: 7px 12px 6px; }
+      .wx-head { margin-bottom: 6px; }
+      .wx-icon { font-size: 21px; }
+      .wx-now-temp { font-size: 15.5px; }
+      .wx-feels { font-size: 10.5px; }
+      .wx-days { gap: 3px; margin-bottom: 6px; }
+      .wx-day { padding: 3px 0 3px; border-radius: 8px; }
+      .wx-day-lbl { font-size: 8px; }
+      .wx-day-ico { font-size: 12px; }
+      .wx-day-hl { font-size: 9px; }
+      .wx-tip { font-size: 11px; margin-bottom: 2px; }
+      .wx-note { font-size: 8.5px; }
       .toast { bottom: 18px; }
       .mobile-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
     }
@@ -569,6 +613,26 @@
       </div>
     </div>
 
+    <!-- Live Weather Box (rendered from Open-Meteo; hidden until loaded or on failure) -->
+    <div class="wx-box" id="wxBox" hidden>
+      <div class="wx-head">
+        <div class="wx-main">
+          <span class="wx-icon" id="wxIcon" aria-hidden="true">🌤️</span>
+          <div class="wx-main-text">
+            <div class="wx-temp-line">
+              <span class="wx-now-temp" id="wxNowTemp">Now</span>
+              <span class="wx-feels" id="wxFeels"></span>
+            </div>
+            <div class="wx-sub" id="wxSub"></div>
+          </div>
+        </div>
+        <span class="wx-live" id="wxLive"></span>
+      </div>
+      <div class="wx-days" id="wxDays"></div>
+      <div class="wx-tip" id="wxTip"></div>
+      <div class="wx-note" id="wxNote"></div>
+    </div>
+
     <div class="card-footer">
       <a id="cBook" class="btn btn-book" href="#" target="_blank" rel="noopener">Book Stay ↗</a>
       <a id="cYt" class="btn btn-yt" href="#" target="_blank" rel="noopener">▶ Watch Short</a>
@@ -641,6 +705,23 @@
         essAiraloSub: 'Travel eSIM',
         essSailySub: 'Travel eSIM',
         affNote: 'Affiliate links — we may earn a small commission at no extra cost to you.',
+        wxLive: 'Live',
+        wxNow: 'Now',
+        wxFeels: 'Feels',
+        wxToday: 'Today',
+        wxNote: 'Live & 5-day forecast (Seoul time) · Farther dates vary by season · Data: Open-Meteo',
+        wxWeekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        wxCond: { clear: 'Clear', partly: 'Partly cloudy', cloudy: 'Cloudy', fog: 'Fog', drizzle: 'Drizzle', rain: 'Rain', snow: 'Snow', thunder: 'Thunderstorm' },
+        wxTips: {
+          freezing: 'Freezing! Pack a heavy down jacket, thermals, hat & gloves.',
+          verycold: 'Very cold — padded coat, layers, gloves & scarf.',
+          chilly: 'Chilly — coat or thick jacket, and a scarf.',
+          mild: 'Mild — a light jacket or cardigan with long pants.',
+          warm: 'Warm — light clothes and sunscreen.',
+          hot: 'Hot — breathable summer wear, sunscreen & water.'
+        },
+        wxRainHint: '☔ Umbrella, too.',
+        wxSnowHint: '🥾 Waterproof boots & warm socks.',
         regions: { seoul: 'Seoul', nearseoul: 'Gyeonggi · Incheon', gangwon: 'Gangwon-do', chungcheong: 'Chungcheong', gyeongju: 'Gyeongsang-do', busan: 'Busan', jeolla: 'Jeolla-do', jeju: 'Jeju Island' }
       },
       zh: {
@@ -674,6 +755,23 @@
         essAiraloSub: '旅行eSIM',
         essSailySub: '旅行eSIM',
         affNote: '含推广链接——您无需支付额外费用，我们可能获得少量佣金。',
+        wxLive: '实时',
+        wxNow: '现在',
+        wxFeels: '体感',
+        wxToday: '今天',
+        wxNote: '实时及5日预报（首尔时间）· 较远日期随季节变化 · 数据：Open-Meteo',
+        wxWeekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+        wxCond: { clear: '晴', partly: '多云', cloudy: '阴', fog: '雾', drizzle: '毛毛雨', rain: '雨', snow: '雪', thunder: '雷阵雨' },
+        wxTips: {
+          freezing: '严寒！请带厚羽绒服、保暖内衣、帽子和手套。',
+          verycold: '很冷——带厚棉服，注意分层保暖。',
+          chilly: '偏凉——外套或厚夹克，配条围巾。',
+          mild: '温和——薄外套或开衫，长裤即可。',
+          warm: '温暖——轻便衣物，记得防晒。',
+          hot: '炎热——透气夏装、防晒霜和饮用水。'
+        },
+        wxRainHint: '☔ 记得带伞。',
+        wxSnowHint: '🥾 建议防水靴和厚袜子。',
         regions: { seoul: '首尔', nearseoul: '京畿道·仁川', gangwon: '江原道', chungcheong: '忠清', gyeongju: '庆尚道', busan: '釜山', jeolla: '全罗道', jeju: '济州岛' }
       },
       ja: {
@@ -707,6 +805,23 @@
         essAiraloSub: '旅行eSIM',
         essSailySub: '旅行eSIM',
         affNote: 'アフィリエイトリンクを含みます。追加料金なしで少額の手数料を受け取る場合があります。',
+        wxLive: 'ライブ',
+        wxNow: '現在',
+        wxFeels: '体感',
+        wxToday: '今日',
+        wxNote: 'リアルタイム・5日予報（ソウル時間）・先の日程は季節により変動 · データ：Open-Meteo',
+        wxWeekdays: ['日', '月', '火', '水', '木', '金', '土'],
+        wxCond: { clear: '晴れ', partly: '晴れ時々曇り', cloudy: '曇り', fog: '霧', drizzle: '霧雨', rain: '雨', snow: '雪', thunder: '雷雨' },
+        wxTips: {
+          freezing: '氷点下！ダウンコート・防寒インナー・帽子・手袋が必須。',
+          verycold: 'とても寒い——厚手のコートと重ね着を。',
+          chilly: '肌寒い——コートや厚手のジャケット、マフラーを。',
+          mild: '過ごしやすい——薄手のジャケットやカーディガン、長ズボンで。',
+          warm: '暖かい——薄手の服と日焼け止めを。',
+          hot: '暑い——通気性のよい夏服、日焼け止め、水分を。'
+        },
+        wxRainHint: '☔ 傘をお忘れなく。',
+        wxSnowHint: '🥾 防水ブーツと厚手の靴下を。',
         regions: { seoul: 'ソウル', nearseoul: '京畿道・仁川', gangwon: '江原道', chungcheong: '忠清', gyeongju: '慶尚道', busan: '釜山', jeolla: '全羅道', jeju: '済州島' }
       },
       ko: {
@@ -740,6 +855,23 @@
         essAiraloSub: '여행 eSIM',
         essSailySub: '여행 eSIM',
         affNote: '제휴 링크가 포함되어 있으며, 예약 시 추가 비용 없이 소정의 수수료를 받을 수 있습니다.',
+        wxLive: '실시간',
+        wxNow: '현재',
+        wxFeels: '체감',
+        wxToday: '오늘',
+        wxNote: '실시간·5일 예보(서울 시간 기준) · 먼 날짜는 계절에 따라 달라져요 · 데이터: Open-Meteo',
+        wxWeekdays: ['일', '월', '화', '수', '목', '금', '토'],
+        wxCond: { clear: '맑음', partly: '구름 조금', cloudy: '흐림', fog: '안개', drizzle: '이슬비', rain: '비', snow: '눈', thunder: '천둥번개' },
+        wxTips: {
+          freezing: '한파! 두꺼운 패딩과 방한 내의·모자·장갑을 챙기세요.',
+          verycold: '매우 추워요 — 패딩이나 두꺼운 코트로 껴입으세요.',
+          chilly: '쌀쌀해요 — 코트나 두꺼운 재킷에 머플러를 챙기세요.',
+          mild: '선선해요 — 얇은 재킷이나 가디건, 긴 바지가 좋아요.',
+          warm: '따뜻해요 — 가벼운 옷과 자외선 차단제를 챙기세요.',
+          hot: '더워요 — 통기성 좋은 여름 옷, 자외선 차단제, 물을 챙기세요.'
+        },
+        wxRainHint: '☔ 우산을 꼭 챙기세요.',
+        wxSnowHint: '🥾 방수 부츠와 두꺼운 양말을 추천해요.',
         regions: { seoul: '서울', nearseoul: '경기도·인천', gangwon: '강원도', chungcheong: '충청', gyeongju: '경상도', busan: '부산', jeolla: '전라도', jeju: '제주도' }
       }
     };
@@ -1095,6 +1227,163 @@
       }
     }
 
+    /* ============================================================
+       Live Weather (Open-Meteo, free & keyless) — shown above CTA
+       In-memory + sessionStorage cache, 15-min TTL, fail-silent.
+       ============================================================ */
+    const WX_TTL_MS = 15 * 60 * 1000;
+    const WX_TIMEOUT_MS = 5000;
+    const WX_STORE_PREFIX = 'hks_wx_v1_';
+    const WX_MEM = {};
+    const WX_TIP_EMOJI = { freezing: '🥶', verycold: '🧥', chilly: '🧣', mild: '👕', warm: '🕶️', hot: '🥵' };
+    let wxReqToken = 0;
+
+    function wxCondition(code) {
+      if (code === 0) return { icon: '☀️', key: 'clear' };
+      if (code === 1 || code === 2) return { icon: '🌤️', key: 'partly' };
+      if (code === 3) return { icon: '☁️', key: 'cloudy' };
+      if (code === 45 || code === 48) return { icon: '🌫️', key: 'fog' };
+      if (code >= 51 && code <= 57) return { icon: '🌦️', key: 'drizzle' };
+      if (code >= 71 && code <= 77) return { icon: '🌨️', key: 'snow' };
+      if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { icon: '🌧️', key: 'rain' };
+      if (code === 85 || code === 86) return { icon: '🌨️', key: 'snow' };
+      if (code >= 95) return { icon: '⛈️', key: 'thunder' };
+      return { icon: '🌤️', key: 'partly' };
+    }
+
+    function wxPrecipKind(code) {
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return 'rain';
+      return null;
+    }
+
+    function wxTipKey(feels) {
+      if (feels <= -5) return 'freezing';
+      if (feels <= 4) return 'verycold';
+      if (feels <= 12) return 'chilly';
+      if (feels <= 20) return 'mild';
+      if (feels <= 27) return 'warm';
+      return 'hot';
+    }
+
+    function wxDeg(v, withC = false) {
+      const n = Math.round(Number(v));
+      if (!isFinite(n)) return '–';
+      return (n < 0 ? '−' : '') + Math.abs(n) + '°' + (withC ? 'C' : '');
+    }
+
+    function wxCoordKey(st) {
+      return `${Number(st.lat).toFixed(2)},${Number(st.lng).toFixed(2)}`;
+    }
+
+    function wxReadCache(key) {
+      const now = Date.now();
+      const mem = WX_MEM[key];
+      if (mem && now - mem.t < WX_TTL_MS) return mem.data;
+      try {
+        const raw = sessionStorage.getItem(WX_STORE_PREFIX + key);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          if (obj && obj.t && obj.data && now - obj.t < WX_TTL_MS) {
+            WX_MEM[key] = obj;
+            return obj.data;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function wxWriteCache(key, data) {
+      const obj = { t: Date.now(), data };
+      WX_MEM[key] = obj;
+      try { sessionStorage.setItem(WX_STORE_PREFIX + key, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    async function wxFetch(st) {
+      const key = wxCoordKey(st);
+      const cached = wxReadCache(key);
+      if (cached) return cached;
+      const lat = Number(st.lat).toFixed(2);
+      const lng = Number(st.lng).toFixed(2);
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FSeoul&forecast_days=5`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), WX_TIMEOUT_MS);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error('weather HTTP ' + res.status);
+        const json = await res.json();
+        const cur = json && json.current;
+        const daily = json && json.daily;
+        if (!cur || typeof cur.temperature_2m !== 'number' || !daily || !Array.isArray(daily.time) || !daily.time.length) {
+          throw new Error('weather payload');
+        }
+        const slim = {
+          temp: cur.temperature_2m,
+          feels: typeof cur.apparent_temperature === 'number' ? cur.apparent_temperature : cur.temperature_2m,
+          code: typeof cur.weather_code === 'number' ? cur.weather_code : 0,
+          days: daily.time.slice(0, 5).map((date, i) => ({
+            date,
+            max: daily.temperature_2m_max ? daily.temperature_2m_max[i] : null,
+            min: daily.temperature_2m_min ? daily.temperature_2m_min[i] : null,
+            code: daily.weather_code ? daily.weather_code[i] : 0
+          }))
+        };
+        wxWriteCache(key, slim);
+        return slim;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function wxPlaceLabel(d) {
+      let loc = String(d.location || d.region || '').replace(/\s*[（(][^）)]*[）)]\s*/g, ' ').replace(/\s+/g, ' ').trim();
+      if (currentLang === 'en') loc = loc.split(',')[0].trim();
+      return loc || String(d.region || '');
+    }
+
+    function renderWeather(st, data) {
+      const t = UI_TEXT[currentLang] || UI_TEXT.en;
+      const d = st.i18n[currentLang] || st.i18n.en;
+      const cond = wxCondition(data.code);
+      const condLabel = (t.wxCond && t.wxCond[cond.key]) || '';
+      document.getElementById('wxIcon').textContent = cond.icon;
+      document.getElementById('wxNowTemp').textContent = `${t.wxNow} ${wxDeg(data.temp, true)}`;
+      document.getElementById('wxFeels').textContent = `${t.wxFeels} ${wxDeg(data.feels, true)}`;
+      document.getElementById('wxSub').textContent = `${wxPlaceLabel(d)} · ${condLabel}`;
+      document.getElementById('wxLive').textContent = `● ${t.wxLive}`;
+      document.getElementById('wxDays').innerHTML = data.days.map((day, i) => {
+        const c = wxCondition(day.code);
+        const dow = new Date(day.date + 'T00:00:00+09:00').getDay();
+        const label = i === 0 ? t.wxToday : t.wxWeekdays[dow];
+        return `<div class="wx-day"><div class="wx-day-lbl">${label}</div><div class="wx-day-ico">${c.icon}</div><div class="wx-day-hl">${wxDeg(day.max)}<span class="wx-lo">/${wxDeg(day.min)}</span></div></div>`;
+      }).join('');
+      const band = wxTipKey(data.feels);
+      let tip = `${WX_TIP_EMOJI[band]} ${t.wxTips[band]}`;
+      const pk = wxPrecipKind(data.code) || (data.days[0] ? wxPrecipKind(data.days[0].code) : null);
+      if (pk) tip += ' ' + (pk === 'snow' ? t.wxSnowHint : t.wxRainHint);
+      document.getElementById('wxTip').textContent = tip;
+      document.getElementById('wxNote').textContent = t.wxNote;
+      document.getElementById('wxBox').hidden = false;
+    }
+
+    function updateWeather(st) {
+      const box = document.getElementById('wxBox');
+      box.hidden = true;
+      const token = ++wxReqToken;
+      const key = wxCoordKey(st);
+      const cached = wxReadCache(key);
+      if (cached) { renderWeather(st, cached); return; }
+      wxFetch(st)
+        .then(data => {
+          if (token !== wxReqToken || activeId !== st.id) return;
+          renderWeather(st, data);
+        })
+        .catch(() => {
+          // Fail silently: keep the weather box hidden, never block booking.
+          if (token === wxReqToken && activeId === st.id) box.hidden = true;
+        });
+    }
+
     function setLang(lang) {
       currentLang = UI_TEXT[lang] ? lang : 'en';
       document.documentElement.lang = currentLang;
@@ -1254,6 +1543,7 @@
       document.querySelectorAll('.mini-item').forEach(el => el.classList.toggle('active', isCardOpen && el.dataset.id === id));
 
       updateRouteAndTransit(fly);
+      updateWeather(st);
     }
 
     function buildListItem(st) {
