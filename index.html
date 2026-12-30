@@ -150,7 +150,7 @@
 
     /* Map */
     #map {
-      position: fixed; top: 60px; left: 0; right: 0; bottom: 0; z-index: 1;
+      position: fixed; top: 60px; left: 0; right: 0; bottom: 30px; z-index: 1;
     }
     .leaflet-control-zoom { margin-top: 98px !important; }
     .leaflet-tile-pane { filter: sepia(0.24) saturate(0.75) brightness(1.02) contrast(0.97); }
@@ -330,6 +330,8 @@
     .btn:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-book { background: var(--accent); color: var(--accent-text); }
     .btn-yt { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-naver { grid-column: 1 / -1; background: #03a94d; color: #fff; border: 1px solid #03a94d; }
+    .btn-naver[hidden] { display: none; }
     /* Korea Travel Essentials (Secondary Affiliate Links) */
     .card-essentials {
       grid-column: 1 / -1; display: flex; flex-direction: column; gap: 5px;
@@ -352,6 +354,26 @@
       grid-column: 1 / -1; text-align: center; font-size: 10px; line-height: 1.3;
       color: var(--muted); letter-spacing: -0.005em;
     }
+    .affiliate-note.aff-naver { margin-top: -3px; font-size: 9.5px; opacity: 0.92; }
+
+    /* Footer: blog guide + brand inquiry badge */
+    .hks-footer {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 940;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 4px 10px; padding: 6px 10px;
+      background: rgba(253,250,245,0.94); border-top: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      font-size: 11px; line-height: 1.25;
+    }
+    .hks-footer a { text-decoration: none; white-space: nowrap; }
+    .hks-footer-blog { color: var(--accent); font-weight: 700; }
+    .hks-footer-blog:hover { text-decoration: underline; }
+    .hks-footer-sep { color: var(--border); font-weight: 700; }
+    .hks-footer-badge {
+      color: var(--muted); font-weight: 600; padding: 3px 10px;
+      border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+    }
+    .hks-footer-badge:hover { color: var(--text); border-color: var(--accent); }
 
     /* Live Weather Box (Open-Meteo, keyless) — sits right above the booking CTA */
     .wx-box {
@@ -387,7 +409,7 @@
 
     /* Share toast ("Copied!") */
     .toast {
-      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 6px);
+      position: fixed; left: 50%; bottom: 44px; transform: translate(-50%, 6px);
       background: rgba(44,36,27,0.92); color: #fdfaf5; padding: 8px 16px; border-radius: 999px;
       font-size: 12px; font-weight: 700; z-index: 2000; opacity: 0; pointer-events: none;
       transition: opacity .18s ease, transform .18s ease; white-space: nowrap;
@@ -397,7 +419,7 @@
 
     /* Left Collapsible Stay List (Desktop — closed by default, opens on click) */
     .side-list-panel {
-      position: fixed; top: 158px; left: 14px; bottom: 20px; width: 274px; z-index: 920;
+      position: fixed; top: 158px; left: 14px; bottom: 44px; width: 274px; z-index: 920;
       background: rgba(253, 250, 245, 0.94); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
       display: none; flex-direction: column; overflow: hidden;
@@ -493,7 +515,9 @@
       .wx-day-hl { font-size: 9px; line-height: 1.2; }
       .wx-tip { font-size: 10.5px; line-height: 1.3; margin-bottom: 1px; }
       .wx-note { font-size: 8px; line-height: 1.25; }
-      .toast { bottom: 18px; }
+      .toast { bottom: 44px; }
+      .hks-footer { font-size: 10px; gap: 3px 8px; padding: 5px 8px; }
+      .hks-footer-badge { padding: 2px 8px; }
       .mobile-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
     }
 
@@ -697,6 +721,7 @@
     <div class="card-footer">
       <a id="cBook" class="btn btn-book" href="#" target="_blank" rel="noopener">Book Stay ↗</a>
       <a id="cYt" class="btn btn-yt" href="#" target="_blank" rel="noopener">▶ Watch Short</a>
+      <a id="cNaverBook" class="btn btn-naver" href="#" target="_blank" rel="noopener noreferrer sponsored" hidden>네이버 예약 비교 (KR)</a>
       <div class="card-essentials" aria-label="Korea Travel Essentials">
         <div class="essentials-title" id="uiEssTitle">🧳 Korea Travel Essentials</div>
         <div class="essentials-links">
@@ -712,8 +737,15 @@
         </div>
       </div>
       <div class="affiliate-note" id="affNote">Affiliate links — we may earn a small commission at no extra cost to you.</div>
+      <div class="affiliate-note aff-naver" id="affNaverNote">* Some links are affiliate links (Naver Travel Connect / Trip.com).</div>
     </div>
   </div>
+
+  <footer class="hks-footer" id="hksFooter">
+    <a class="hks-footer-blog" id="hksBlogLink" href="https://blog.naver.com/ttllout119" target="_blank" rel="noopener">📝 Korea Stay Blog (KR)</a>
+    <span class="hks-footer-sep" aria-hidden="true">·</span>
+    <a class="hks-footer-badge" id="hksBrandBadge" href="https://kmong.com/@%EB%A7%B9%ED%98%B8%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener">For Stays &amp; Brands · AI Short-Form &amp; Page Setup →</a>
+  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1598,6 +1630,11 @@
       document.getElementById('cTitle').textContent = d.title;
       document.getElementById('cHighlights').innerHTML = d.highlights.map(h => `<li>${h}</li>`).join('');
       document.getElementById('cBook').href = st.bookingUrl;
+      const cNb = document.getElementById('cNaverBook');
+      if (cNb) {
+        if (st.naverUrl) { cNb.href = st.naverUrl; cNb.hidden = false; }
+        else { cNb.hidden = true; cNb.removeAttribute('href'); }
+      }
       const cYt = document.getElementById('cYt');
       cYt.href = st.youtubeUrl || '#';
       cYt.style.display = st.youtubeUrl ? '' : 'none';
@@ -1731,6 +1768,14 @@
     document.getElementById('cBook').addEventListener('click', () => trackEvent('click_booking', { stay_id: activeId || '', lang: currentLang }));
     document.getElementById('cYt').addEventListener('click', () => trackEvent('click_youtube', { stay_id: activeId || '', lang: currentLang }));
     document.getElementById('cNaverMap').addEventListener('click', () => trackEvent('click_map', { provider: 'naver', stay_id: activeId || '' }));
+    (function () {
+      var nb = document.getElementById('cNaverBook');
+      if (nb) nb.addEventListener('click', () => trackEvent('click_naver_book', { stay_id: activeId || '' }));
+      var bl = document.getElementById('hksBlogLink');
+      if (bl) bl.addEventListener('click', () => trackEvent('click_blog_guide', { stay_id: activeId || '' }));
+      var bb = document.getElementById('hksBrandBadge');
+      if (bb) bb.addEventListener('click', () => trackEvent('click_brand_badge', {}));
+    })();
     document.getElementById('cGoogleMap').addEventListener('click', () => trackEvent('click_map', { provider: 'google', stay_id: activeId || '' }));
     ['essKlook', 'essAiralo', 'essSaily'].forEach(id => {
       document.getElementById(id).addEventListener('click', (e) => trackEvent('click_essentials', { partner: e.currentTarget.dataset.partner, stay_id: activeId || '', lang: currentLang }));
