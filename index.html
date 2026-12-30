@@ -1810,7 +1810,7 @@
         if (!(Date.now() < EXPIRES_AT)) return;
         var qp = new URLSearchParams(window.location.search);
         if (qp.has('stay')) return;
-        var KEY = 'hks_ny2027_dismissed';
+        var KEY = 'hks_ny2027_dismissed_v2'; // v2: video greeting replaced the static image
         try { if (localStorage.getItem(KEY)) return; } catch (e) {}
         var backdrop = document.getElementById('ny27Backdrop');
         var card = document.getElementById('ny27Card');
