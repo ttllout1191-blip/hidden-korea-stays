@@ -496,6 +496,47 @@
       .toast { bottom: 18px; }
       .mobile-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
     }
+
+    /* ── 2027 New Year greeting modal (auto-expires 2027-01-03 23:59:59 KST) ── */
+    .ny27-backdrop {
+      position: fixed; inset: 0; z-index: 3000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; background: rgba(22,15,8,0.78);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      overflow-y: auto; overscroll-behavior: contain;
+    }
+    .ny27-backdrop[hidden] { display: none; }
+    .ny27-card {
+      display: flex; flex-direction: column; align-items: center;
+      margin: auto; max-width: 100%; outline: none;
+    }
+    .ny27-imgwrap { position: relative; display: block; line-height: 0; }
+    .ny27-img {
+      display: block; width: auto; height: auto;
+      max-width: min(92vw, 460px);
+      max-height: calc(100vh - 150px);
+      max-height: calc(100dvh - 150px);
+      border-radius: 18px; background: #2a1d12;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+    }
+    .ny27-close {
+      position: absolute; top: 8px; right: 8px;
+      width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+      border-radius: 50%; border: 2px solid rgba(44,36,27,0.18);
+      background: #fffdf8; color: #2c241b;
+      font-size: 30px; font-weight: 700; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      touch-action: manipulation;
+    }
+    .ny27-close:active { transform: scale(0.94); }
+    .ny27-caption {
+      margin-top: 10px; max-width: min(92vw, 460px);
+      font-size: 12px; line-height: 1.45; text-align: center;
+      color: #f4e9d6; text-shadow: 0 1px 3px rgba(0,0,0,0.55);
+    }
+    .ny27-caption span { display: block; opacity: 0.82; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -658,6 +699,17 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 2027 New Year greeting modal (auto-expires 2027-01-03 23:59:59 KST, hidden for ?stay= deep links) -->
+  <div class="ny27-backdrop" id="ny27Backdrop" hidden>
+    <div class="ny27-card" id="ny27Card" role="dialog" aria-modal="true" aria-labelledby="ny27Caption" tabindex="-1">
+      <div class="ny27-imgwrap">
+        <img class="ny27-img" id="ny27Img" src="images/newyear_2027_en.jpg" width="1080" height="1920" alt="A Korean family of six in hanbok bowing in a hanok for New Year 2027" decoding="async" />
+        <button class="ny27-close" id="ny27Close" type="button" aria-label="Close New Year greeting">×</button>
+      </div>
+      <p class="ny27-caption" id="ny27Caption">Wishing you a wonderful 2027 from Korea! <span>(AI-generated greeting inspired by our family)</span></p>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
@@ -1686,6 +1738,36 @@
           closeCard();
         }
       });
+
+    // ── 2027 New Year greeting modal ──
+    // Auto-expires 2027-01-03 23:59:59 KST, skipped for ?stay= deep links, remembers close in localStorage.
+    (function initNewYear2027() {
+      try {
+        var EXPIRES_AT = Date.parse('2027-01-03T23:59:59+09:00');
+        if (!(Date.now() < EXPIRES_AT)) return;
+        var qp = new URLSearchParams(window.location.search);
+        if (qp.has('stay')) return;
+        var KEY = 'hks_ny2027_dismissed';
+        try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+        var backdrop = document.getElementById('ny27Backdrop');
+        var card = document.getElementById('ny27Card');
+        var closeBtn = document.getElementById('ny27Close');
+        if (!backdrop || !closeBtn) return;
+        function close() {
+          try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+          backdrop.hidden = true;
+          document.removeEventListener('keydown', onKey);
+          if (typeof trackEvent === 'function') trackEvent('newyear2027_close');
+        }
+        function onKey(e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); } }
+        backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
+        closeBtn.addEventListener('click', close);
+        backdrop.hidden = false;
+        document.addEventListener('keydown', onKey);
+        try { if (card) card.focus({ preventScroll: true }); } catch (e) {}
+        if (typeof trackEvent === 'function') trackEvent('newyear2027_view');
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
