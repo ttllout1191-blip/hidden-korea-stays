@@ -962,6 +962,7 @@
     "image": "images/stay_07.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/QMUBVZijMc0",
     "bookingUrl": "https://www.trip.com/hotels/yeosu-hotel-detail-26439768/la-terrace-resort/?Allianceid=11713843&SID=338329916&trip_sub1=hks_007",
+    "naverUrl": "https://naver.me/FnsOyUKC",
     "i18n": {
       "en": {
         "region": "Yeosu",
@@ -1121,6 +1122,7 @@
     "image": "images/stay_08.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/li0JOv1taTM",
     "bookingUrl": "https://www.trip.com/hotels/jeju-hotel-detail-100386385/amber-pure-hill-hotel-resort/?Allianceid=11713843&SID=338329916&trip_sub1=hks_008",
+    "naverUrl": "https://naver.me/G9UMGyB2",
     "i18n": {
       "en": {
         "region": "Jeju",
@@ -1280,6 +1282,7 @@
     "image": "images/stay_09.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/l09NrTxwvxo",
     "bookingUrl": "https://www.trip.com/hotels/gangneung-si-hotel-detail-15677672/skybay-gyeongpo-hotel/?Allianceid=11713843&SID=338329916&trip_sub1=hks_009",
+    "naverUrl": "https://naver.me/5PWX4jgX",
     "i18n": {
       "en": {
         "region": "Gangneung",
@@ -1439,6 +1442,7 @@
     "image": "images/stay_10.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/jUMOUcggJtI",
     "bookingUrl": "https://www.trip.com/hotels/suwon-hotel-detail-100437539/four-points-by-sheraton-suwon/?Allianceid=11713843&SID=338329916&trip_sub1=hks_010",
+    "naverUrl": "https://naver.me/FtoJpczN",
     "i18n": {
       "en": {
         "region": "Suwon (Near Seoul)",
@@ -1598,6 +1602,7 @@
     "image": "images/stay_11.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/VbGtWZOiXTs",
     "bookingUrl": "https://www.trip.com/hotels/seoul-hotel-detail-45422158/nine-tree-by-parnas-seoul-insadong/?Allianceid=11713843&SID=338329916&trip_sub1=hks_011",
+    "naverUrl": "https://naver.me/xm0A6R2g",
     "i18n": {
       "en": {
         "region": "Seoul",
@@ -1757,6 +1762,7 @@
     "image": "images/stay_12.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/wWtBUXZgjhw",
     "bookingUrl": "https://www.trip.com/hotels/incheon-hotel-detail-113752459/inspire-entertainment-resort/?Allianceid=11713843&SID=338329916&trip_sub1=hks_012",
+    "naverUrl": "https://naver.me/59lr7uh2",
     "i18n": {
       "en": {
         "region": "Incheon",
@@ -1916,6 +1922,7 @@
     "image": "images/stay_013.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/4exOBJcjwyM",
     "bookingUrl": "https://www.trip.com/hotels/busan-hotel-detail-689014/paradise-hotel-busan/?Allianceid=11713843&SID=338329916&trip_sub1=hks_013",
+    "naverUrl": "https://naver.me/GbyZVp3g",
     "nearbySpots": [
       {
         "icon": "🚋",
@@ -2075,6 +2082,7 @@
     "image": "images/stay_014.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/q6b5CnAF2W8",
     "bookingUrl": "https://www.trip.com/hotels/goseong-gun-hotel-detail-80329879/sono-felice-delpino-goseong/?Allianceid=11713843&SID=338329916&trip_sub1=hks_014",
+    "naverUrl": "https://naver.me/xVRr5yaw",
     "nearbySpots": [
       {
         "icon": "🏔️",
@@ -2234,6 +2242,7 @@
     "image": "images/stay_15.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/tRAMbZaWhlk",
     "bookingUrl": "https://www.trip.com/hotels/gyeongju-hotel-detail-1586942/hyundai-hotel-gyeongju/?Allianceid=11713843&SID=338329916&trip_sub1=hks_015",
+    "naverUrl": "https://naver.me/5su1KaRf",
     "nearbySpots": [
       {
         "icon": "🏯",
@@ -2393,6 +2402,7 @@
     "image": "images/stay_016.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/BmaK8woDFUA",
     "bookingUrl": "https://www.trip.com/hotels/jeongseon-gun-hotel-detail-15309493/park-roche-resortandwellness/?Allianceid=11713843&SID=338329916&trip_sub1=hks_016",
+    "naverUrl": "https://naver.me/FlBi4Q5w",
     "nearbySpots": [
       {
         "icon": "🚡",
@@ -2711,6 +2721,7 @@
     "image": "images/stay_018.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/7DbqD0XlVRU",
     "bookingUrl": "https://www.trip.com/hotels/seogwipo-hotel-detail-5227006/hidden-cliff-hotel-and-nature/?Allianceid=11713843&SID=338329916&trip_sub1=hks_018",
+    "naverUrl": "https://naver.me/FWTMZ7zU",
     "nearbySpots": [
       {
         "icon": "🌺",
@@ -2870,6 +2881,7 @@
     "image": "images/stay_019.jpg",
     "youtubeUrl": "https://www.youtube.com/shorts/OBMm76nMP_M",
     "bookingUrl": "https://www.trip.com/hotels/busan-hotel-detail-112336199/ije-busan/?Allianceid=11713843&SID=338329916&trip_sub1=hks_019",
+    "naverUrl": "https://naver.me/GWWXuMHf",
     "nearbySpots": [
       {
         "icon": "⚓",
