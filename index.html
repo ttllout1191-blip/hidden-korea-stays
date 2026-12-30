@@ -1783,7 +1783,7 @@
 
     window.addEventListener('resize', updateMobileFabVisibility);
 
-    fetch('stays.json')
+    fetch('stays.json', { cache: 'no-cache' })
       .then(r => r.json())
       .then(data => {
         stays = data;
