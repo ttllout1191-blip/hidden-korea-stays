@@ -3023,5 +3023,168 @@
         }
       }
     }
+  },
+  {
+    "id": "020",
+    "regionKey": "seoul",
+    "nearestAirport": "ICN",
+    "lat": 37.5394318,
+    "lng": 126.997519,
+    "image": "images/stay_020.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/MOYiID8eQ6U",
+    "bookingUrl": "https://seoul.grand.hyatt.com/en/hotel/activities/hotel-activities/iceskating.html",
+    "i18n": {
+      "en": {
+        "region": "Seoul",
+        "title": "Seoul Hotel With an Outdoor Winter Ice Rink",
+        "location": "Namsan hillside, Yongsan-gu, Seoul",
+        "distance": "On the Namsan slope, near Itaewon",
+        "highlights": [
+          "Outdoor ice rink: Dec 4, 2026 – Feb 28, 2027 (paid separately — hotel guests pay too)",
+          "Namsan & Seoul skyline night view",
+          "Indoor pool 06:30–22:00 (free) · no outdoor pool in winter",
+          "AI-generated visuals, not actual footage · Rates vary"
+        ],
+        "transit": {
+          "public": "Line 6 Itaewon Station (about 0.6 km straight line)",
+          "taxi": "Hotel +82 2-797-1234",
+          "car": "322 Sowol-ro, Yongsan-gu · Namsan hillside"
+        }
+      },
+      "ko": {
+        "region": "서울",
+        "title": "남산 위 겨울 야외 아이스링크 호텔",
+        "location": "서울 용산구 소월로 322 · 남산 중턱",
+        "distance": "남산 중턱 · 이태원 인근",
+        "highlights": [
+          "야외 아이스링크 2026-12-04~2027-02-28 (별도 유료 · 투숙객도 유료)",
+          "남산·서울 야경",
+          "실내 수영장 06:30~22:00 무료 · 겨울엔 야외 수영장 없음",
+          "AI 생성 영상(실제 촬영 아님) · 요금 변동 가능"
+        ],
+        "transit": {
+          "public": "6호선 이태원역 약 0.6km(직선) · 녹사평역 약 1.4km",
+          "taxi": "호텔 대표 02-797-1234",
+          "car": "용산구 소월로 322 · 남산 중턱"
+        }
+      },
+      "ja": {
+        "region": "ソウル",
+        "title": "南山の上・冬の屋外アイスリンク付きホテル",
+        "location": "ソウル 龍山区 ソウォル路322・南山の中腹",
+        "distance": "南山の中腹・梨泰院（イテウォン）近く",
+        "highlights": [
+          "屋外アイスリンク 2026-12-04〜2027-02-28（別料金・宿泊客も有料）",
+          "南山とソウル市街の夜景",
+          "屋内プール 06:30〜22:00（無料）・冬は屋外プールなし",
+          "AI生成ビジュアル（実際の映像ではありません）・料金は変動します"
+        ],
+        "transit": {
+          "public": "6号線 梨泰院駅 約0.6km（直線）・緑莎坪駅 約1.4km",
+          "taxi": "ホテル代表 +82 2-797-1234",
+          "car": "龍山区 ソウォル路322・南山の中腹"
+        }
+      },
+      "zh": {
+        "region": "首尔",
+        "title": "南山之上的冬季户外滑冰场酒店",
+        "location": "首尔 龙山区 素月路322 · 南山半山腰",
+        "distance": "南山半山腰 · 梨泰院附近",
+        "highlights": [
+          "户外滑冰场 2026-12-04~2027-02-28（另行付费 · 住客也需付费）",
+          "南山与首尔夜景",
+          "室内泳池 06:30–22:00（免费）· 冬季无户外泳池",
+          "AI生成画面（非实拍）· 价格会变动"
+        ],
+        "transit": {
+          "public": "6号线 梨泰院站 约0.6公里（直线）· 绿莎坪站 约1.4公里",
+          "taxi": "酒店总机 +82 2-797-1234",
+          "car": "龙山区素月路322 · 南山半山腰"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🗼",
+        "queryKo": "남산서울타워",
+        "queryEn": "Namsan Seoul Tower",
+        "i18n": {
+          "en": {
+            "name": "Namsan Seoul Tower",
+            "dist": "≈1.5 km (straight line)",
+            "tip": "Seoul's landmark tower on Namsan — night skyline views"
+          },
+          "zh": {
+            "name": "南山首尔塔",
+            "dist": "约1.5公里（直线）",
+            "tip": "南山上的首尔地标塔 — 首尔夜景一览"
+          },
+          "ja": {
+            "name": "南山ソウルタワー",
+            "dist": "約1.5km（直線）",
+            "tip": "南山のシンボルタワー・ソウルの夜景スポット"
+          },
+          "ko": {
+            "name": "남산서울타워",
+            "dist": "약 1.5km (직선)",
+            "tip": "남산 위 서울의 랜드마크 — 서울 야경 명소"
+          }
+        }
+      },
+      {
+        "icon": "🎨",
+        "queryKo": "리움미술관",
+        "queryEn": "Leeum Museum of Art Seoul",
+        "i18n": {
+          "en": {
+            "name": "Leeum Museum of Art",
+            "dist": "≈0.2 km (straight line)",
+            "tip": "Samsung Foundation's art museum — Korean & international art"
+          },
+          "zh": {
+            "name": "三星美术馆 Leeum",
+            "dist": "约0.2公里（直线）",
+            "tip": "三星文化财团美术馆 — 韩国与国际艺术"
+          },
+          "ja": {
+            "name": "リーウム美術館",
+            "dist": "約0.2km（直線）",
+            "tip": "三星文化財団の美術館・韓国美術と現代アート"
+          },
+          "ko": {
+            "name": "리움미술관",
+            "dist": "약 0.2km (직선)",
+            "tip": "삼성문화재단 미술관 — 한국 미술과 현대미술"
+          }
+        }
+      },
+      {
+        "icon": "🚉",
+        "queryKo": "이태원역",
+        "queryEn": "Itaewon Station Seoul",
+        "i18n": {
+          "en": {
+            "name": "Itaewon Station",
+            "dist": "≈0.6 km (straight line)",
+            "tip": "Line 6 · Itaewon's global dining & nightlife street"
+          },
+          "zh": {
+            "name": "梨泰院站",
+            "dist": "约0.6公里（直线）",
+            "tip": "6号线 · 梨泰院环球美食与夜生活街"
+          },
+          "ja": {
+            "name": "梨泰院駅",
+            "dist": "約0.6km（直線）",
+            "tip": "6号線・梨泰院の世界の料理とナイトライフの街"
+          },
+          "ko": {
+            "name": "이태원역",
+            "dist": "약 0.6km (직선)",
+            "tip": "6호선 · 이태원 세계 음식·야경 거리"
+          }
+        }
+      }
+    ]
   }
 ]
