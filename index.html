@@ -607,6 +607,12 @@
       .search-box { padding: 5px 6px; }
       .search-box input { font-size: 10.5px; }
     }
+    /* 361–430px: keep all 4 pills on one line even with the longer EN labels (Hide Stays / Show Stays):
+       the search box may shrink to 60px and the EN pills use 5px side padding (KO/JA/ZH unchanged) */
+    @media (min-width: 361px) and (max-width: 430px) {
+      .controls-wrap > .controls-row:first-child .search-box { flex: 1 1 60px; min-width: 60px; }
+      html[lang="en"] .toggle-btn { padding-left: 5px; padding-right: 5px; }
+    }
 
     /* ── 2027 New Year greeting modal (auto-expires 2027-01-03 23:59:59 KST) ── */
     .ny27-backdrop {
@@ -700,7 +706,7 @@
       </div>
       <button class="toggle-btn active" id="btnToggleAirports">✈️ Airports ON</button>
       <button class="toggle-btn landmark" id="btnToggleLandmarks" aria-pressed="false">🏛️ Landmarks OFF</button>
-      <button class="toggle-btn list-toggle active" id="btnToggleList" aria-controls="sideListPanel mobileDrawer" aria-expanded="true">📋 Hide list</button>
+      <button class="toggle-btn list-toggle active" id="btnToggleList" aria-controls="sideListPanel mobileDrawer" aria-expanded="true">📋 Hide Stays</button>
     </div>
     <div class="controls-row" id="filterBar"></div>
   </div>
@@ -904,8 +910,8 @@
         landmarksOff: '🏛️ Landmarks OFF',
         viewStays: '📋 View Stays',
         hideStays: '📋 Hide Stays',
-        listHide: '📋 Hide list',
-        listShow: '📋 Show list',
+        listHide: '📋 Hide Stays',
+        listShow: '📋 Show Stays',
         hideStaysShort: 'Hide',
         drawerTitle: 'Hidden Korea Stays',
         book: 'Book Stay ↗',
@@ -966,8 +972,8 @@
         landmarksOff: '🏛️ 景点隐藏',
         viewStays: '📋 查看住宿列表',
         hideStays: '📋 隐藏住宿列表',
-        listHide: '📋 隐藏列表',
-        listShow: '📋 显示列表',
+        listHide: '📋 隐藏住宿',
+        listShow: '📋 显示住宿',
         hideStaysShort: '隐藏',
         drawerTitle: '韩国隐藏宝藏住宿',
         book: '预订住宿 ↗',
@@ -1028,8 +1034,8 @@
         landmarksOff: '🏛️ 名所 OFF',
         viewStays: '📋 宿一覧を見る',
         hideStays: '📋 宿一覧を隠す',
-        listHide: '📋 一覧隠す',
-        listShow: '📋 一覧表示',
+        listHide: '📋 宿を隠す',
+        listShow: '📋 宿を表示',
         hideStaysShort: '隠す',
         drawerTitle: '韓国の隠れ家宿リスト',
         book: '宿を予約 ↗',
@@ -1090,8 +1096,8 @@
         landmarksOff: '🏛️ 명소 숨김',
         viewStays: '📋 숙소 목록 보기',
         hideStays: '📋 숙소 목록 숨기기',
-        listHide: '📋 목록 숨김',
-        listShow: '📋 목록 보기',
+        listHide: '📋 숙소 숨김',
+        listShow: '📋 숙소 표시',
         hideStaysShort: '숨기기',
         drawerTitle: '한국 숨은 감성 숙소',
         book: '숙소 예약 ↗',
@@ -1832,10 +1838,23 @@
       return list;
     }
 
-    // ── Stay list show/hide (desktop: left panel · mobile: bottom sheet) ──
-    // Shown by default. Hiding removes the whole bottom area (list + bottom bar) so the map fills the screen;
-    // a compact "View Stays (N)" pill and the top bar stay on screen to bring it back.
+    // ── Stay list + stay pins show/hide (desktop: left panel · mobile: bottom sheet · map: #001~#020 pins) ──
+    // Shown by default. Hiding removes the whole bottom area (list + bottom bar) AND every stay pin on the map
+    // so the map fills the screen; the top toggle (숙소 표시) stays on screen to bring them all back —
+    // same behavior as the airport / landmark toggles.
     let isListVisible = true;
+
+    // Stay pins (#001~#020) follow the same state as the list: hidden state = 0 stay markers on the map.
+    function syncStayPinVisibility() {
+      Object.values(markers).forEach(m => {
+        const onMap = map.hasLayer(m);
+        if (isListVisible && !onMap) m.addTo(map);
+        else if (!isListVisible && onMap) map.removeLayer(m);
+      });
+      if (isListVisible) {
+        document.querySelectorAll('.stay-pin').forEach(el => el.classList.toggle('active', isCardOpen && el.dataset.id === activeId));
+      }
+    }
 
     function syncListUI() {
       const mobile = isMobile();
@@ -1845,6 +1864,7 @@
       const drawer = document.getElementById('mobileDrawer');
       if (panel) panel.classList.toggle('open', isListVisible && !mobile);
       if (drawer) drawer.classList.toggle('open', isListVisible && mobile && !isCardOpen);
+      syncStayPinVisibility();
       updateListToggleBtn();
     }
 
@@ -2046,8 +2066,9 @@
           iconSize: [0, 0],
           iconAnchor: [44, 16]
         });
-        const m = L.marker([st.lat, st.lng], { icon, zIndexOffset: st.id === activeId ? 600 : 300 }).addTo(map);
+        const m = L.marker([st.lat, st.lng], { icon, zIndexOffset: st.id === activeId ? 600 : 300 });
         m.on('click', (ev) => { L.DomEvent.stopPropagation(ev); selectStay(st.id, true, true); });
+        if (isListVisible) m.addTo(map); // 숙소 숨김 state: keep the pin ready but off the map
         markers[st.id] = m;
 
         sideList.appendChild(buildListItem(st));
