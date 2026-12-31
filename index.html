@@ -904,7 +904,7 @@
         landmarksOff: '🏛️ Landmarks OFF',
         viewStays: '📋 View Stays',
         hideStays: '📋 Hide Stays',
-        hideStaysShort: 'Hide list',
+        hideStaysShort: 'Hide',
         drawerTitle: 'Hidden Korea Stays',
         book: 'Book Stay ↗',
         watch: '▶ Watch Short',
@@ -964,7 +964,7 @@
         landmarksOff: '🏛️ 景点隐藏',
         viewStays: '📋 查看住宿列表',
         hideStays: '📋 隐藏住宿列表',
-        hideStaysShort: '隐藏列表',
+        hideStaysShort: '隐藏',
         drawerTitle: '韩国隐藏宝藏住宿',
         book: '预订住宿 ↗',
         watch: '▶ 观看短视频',
@@ -1024,7 +1024,7 @@
         landmarksOff: '🏛️ 名所 OFF',
         viewStays: '📋 宿一覧を見る',
         hideStays: '📋 宿一覧を隠す',
-        hideStaysShort: '宿一覧を隠す',
+        hideStaysShort: '隠す',
         drawerTitle: '韓国の隠れ家宿リスト',
         book: '宿を予約 ↗',
         watch: '▶ ショートを見る',
@@ -1084,7 +1084,7 @@
         landmarksOff: '🏛️ 명소 숨김',
         viewStays: '📋 숙소 목록 보기',
         hideStays: '📋 숙소 목록 숨기기',
-        hideStaysShort: '숙소 목록 숨기기',
+        hideStaysShort: '숨기기',
         drawerTitle: '한국 숨은 감성 숙소',
         book: '숙소 예약 ↗',
         watch: '▶ 쇼츠 보기',
@@ -1862,7 +1862,11 @@
       if (dHead) dHead.textContent = `${t.drawerTitle} (${cnt})`;
       ['btnCloseDrawer', 'btnCloseSideList'].forEach(id => {
         const b = document.getElementById(id);
-        if (b) { b.textContent = `${t.hideStaysShort} ▾`; b.setAttribute('aria-label', t.hideStaysShort); }
+        if (!b) return;
+        // drawer header (full-width sheet) shows the full label; the narrow desktop panel uses the short one
+        const label = id === 'btnCloseDrawer' ? t.hideStays.replace(/^📋\s*/, '') : t.hideStaysShort;
+        b.textContent = `${label} ▾`;
+        b.setAttribute('aria-label', t.hideStays.replace(/^📋\s*/, ''));
       });
       const fab = document.getElementById('mobileFab');
       if (fab) fab.textContent = `${t.viewStays} (${cnt})`;
