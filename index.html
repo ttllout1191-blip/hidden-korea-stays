@@ -174,10 +174,12 @@
     .filter-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
     .filter-chip.saved-chip.active { background: var(--heart); border-color: var(--heart); color: #fff; }
 
-    /* Map */
+    /* Map — sits beside the stay list panel while the list is shown; fills the whole screen when the list is hidden */
     #map {
-      position: fixed; top: 60px; left: 0; right: 0; bottom: 30px; z-index: 1;
+      position: fixed; top: 60px; left: 302px; right: 0; bottom: 30px; z-index: 1;
     }
+    body.hks-list-hidden #map { left: 0; bottom: 0; }
+    body.hks-list-hidden .hks-footer { display: none; }
     .leaflet-control-zoom { margin-top: 98px !important; }
     .leaflet-tile-pane { filter: sepia(0.24) saturate(0.75) brightness(1.02) contrast(0.97); }
 
@@ -519,7 +521,7 @@
     }
     .mobile-drawer {
       display: none;
-      position: fixed; left: 12px; right: 12px; bottom: 76px; max-height: 58vh; z-index: 1040;
+      position: fixed; left: 12px; right: 12px; bottom: 76px; max-height: 44vh; z-index: 1040;
       background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
       box-shadow: var(--shadow); flex-direction: column; overflow: hidden;
     }
@@ -529,9 +531,13 @@
       padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px;
     }
     .drawer-close {
-      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer;
+      height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
+      font-family: inherit;
     }
+    .drawer-close:hover { border-color: var(--accent); }
+    .drawer-head > span, .side-list-head > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .drawer-list {
       padding: 10px 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
     }
@@ -540,7 +546,9 @@
       .side-list-panel, #btnToggleList { display: none !important; }
       .brand-text-wrap, .yt-header-btn { display: none; }
       header { padding: 0 10px; gap: 6px; height: 56px; }
-      #map { top: 56px; bottom: calc(28px + env(safe-area-inset-bottom)); }
+      #map { top: 56px; left: 0; bottom: calc(28px + env(safe-area-inset-bottom)); }
+      body.hks-list-hidden #map { bottom: 0; }
+      body.hks-list-hidden .stay-card { bottom: calc(10px + env(safe-area-inset-bottom)); }
       .controls-wrap { top: 64px; left: 10px; right: 10px; gap: 6px; }
       body.hks-card-open .controls-wrap { display: none; }
       .controls-row { -webkit-overflow-scrolling: touch; padding-right: 6px; }
@@ -549,7 +557,7 @@
       .leaflet-control-zoom { margin-top: 94px !important; }
       .lang-btn { padding: 5px 7px; font-size: 11px; }
       .pill-link { padding: 8px 10px; font-size: 11px; }
-      .drawer-close { width: 36px; height: 36px; }
+      .drawer-close { height: 36px; padding: 0 13px; font-size: 12px; }
       .stay-card {
         left: 10px; right: 10px; width: auto;
         bottom: calc(34px + env(safe-area-inset-bottom));
@@ -591,7 +599,7 @@
       .hks-footer-ny { font-size: 10px; padding: 2px 8px; }
       .ft-long { display: none; }
       .ft-short { display: inline; }
-      .mobile-fab { bottom: calc(40px + env(safe-area-inset-bottom)); }
+      .mobile-fab { bottom: calc(12px + env(safe-area-inset-bottom)); }
       .mobile-drawer { bottom: calc(34px + env(safe-area-inset-bottom)); }
       .mobile-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
     }
@@ -658,7 +666,7 @@
   <script type="application/ld+json" id="ldWebsite">{"@context":"https://schema.org","@type":"WebSite","name":"Hidden Korea Stays","alternateName":"HiddenKoreaStays (HKS)","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/","description":"Curated hidden hanoks, ocean villas, and forest stays across South Korea — interactive map with airport transit, nearby spots, weather and booking links.","inLanguage":["en","ko","ja","zh-Hans"]}</script>
   <script type="application/ld+json" id="ldItemList">{"@context":"https://schema.org","@type":"ItemList","name":"Hidden Korea Stays — curated stays in South Korea","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/","numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":1,"name":"Private Stone Jacuzzi Hanok","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=001"},{"@type":"ListItem","position":2,"name":"Forest Cedar Hinoki Retreat","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=002"},{"@type":"ListItem","position":3,"name":"Heated Ocean Pool Villa","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=003"},{"@type":"ListItem","position":4,"name":"Sunlit Private Jacuzzi Hanok","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=004"},{"@type":"ListItem","position":5,"name":"Gwangan Bridge Hinoki Stay","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=005"},{"@type":"ListItem","position":6,"name":"Forest Sauna & Firepit Villa","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=006"},{"@type":"ListItem","position":7,"name":"Ocean Infinity Pool & Winter Market Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=007"},{"@type":"ListItem","position":8,"name":"520m Hallasan Glass Infinity Pool Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=008"},{"@type":"ListItem","position":9,"name":"Twin-Tower Oceanfront Hotel Near Goblin & BTS Spots","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=009"},{"@type":"ListItem","position":10,"name":"Rooftop Pool Hotel Near K-Drama Filming Spots","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=010"},{"@type":"ListItem","position":11,"name":"5-Min Walk to Gyeongbokgung & Insadong Hotel","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=011"},{"@type":"ListItem","position":12,"name":"15-Min from ICN 5-Star Entertainment Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=012"},{"@type":"ListItem","position":13,"name":"Haeundae Outdoor Ocean Spa 5-Star Hotel","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=013"},{"@type":"ListItem","position":14,"name":"Ulsanbawi Mountain View Thermal Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=014"},{"@type":"ListItem","position":15,"name":"5-Star Lakeside Book-Cafe Hotel","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=015"},{"@type":"ListItem","position":16,"name":"Snowy Mountain Outdoor Jacuzzi Wellness Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=016"},{"@type":"ListItem","position":17,"name":"Snowy Mountain Infinity Pool & 6 Private Stone Spas","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=017"},{"@type":"ListItem","position":18,"name":"47m Heated Forest Infinity Pool Hotel","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=018"},{"@type":"ListItem","position":19,"name":"21-Room Seaside Ryokan · Hinoki Bath in Every Room","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=019"},{"@type":"ListItem","position":20,"name":"Seoul Hotel With an Outdoor Winter Ice Rink","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=020"}]}</script>
 </head>
-<body>
+<body class="hks-list-shown">
   <header>
     <div class="brand">
       <div class="brand-mark"><img src="branding/profile_02_hk_monogram.png" alt="HiddenKoreaStays" /></div>
@@ -688,7 +696,7 @@
       </div>
       <button class="toggle-btn active" id="btnToggleAirports">✈️ Airports ON</button>
       <button class="toggle-btn landmark" id="btnToggleLandmarks" aria-pressed="false">🏛️ Landmarks OFF</button>
-      <button class="toggle-btn" id="btnToggleList">📋 Stays (0) ▾</button>
+      <button class="toggle-btn" id="btnToggleList" aria-controls="sideListPanel" aria-expanded="true">📋 Hide Stays ▴</button>
     </div>
     <div class="controls-row" id="filterBar"></div>
   </div>
@@ -696,7 +704,7 @@
   <div class="side-list-panel" id="sideListPanel">
     <div class="side-list-head">
       <span id="uiSideListTitle">Korea Stays</span>
-      <button class="drawer-close" id="btnCloseSideList" aria-label="Close list">✕</button>
+      <button class="drawer-close" id="btnCloseSideList" aria-label="Hide stay list">Hide list ▾</button>
     </div>
     <div class="side-list" id="sideList"></div>
   </div>
@@ -709,7 +717,7 @@
   <div class="mobile-drawer" id="mobileDrawer">
     <div class="drawer-head">
       <span id="uiDrawerTitle">Korea Stays</span>
-      <button class="drawer-close" id="btnCloseDrawer" aria-label="Close list">✕</button>
+      <button class="drawer-close" id="btnCloseDrawer" aria-label="Hide stay list">Hide list ▾</button>
     </div>
     <div class="drawer-list" id="mobileDrawerList"></div>
   </div>
@@ -895,6 +903,8 @@
         landmarksOn: '🏛️ Landmarks ON',
         landmarksOff: '🏛️ Landmarks OFF',
         viewStays: '📋 View Stays',
+        hideStays: '📋 Hide Stays',
+        hideStaysShort: 'Hide list',
         drawerTitle: 'Hidden Korea Stays',
         book: 'Book Stay ↗',
         watch: '▶ Watch Short',
@@ -953,6 +963,8 @@
         landmarksOn: '🏛️ 景点显示',
         landmarksOff: '🏛️ 景点隐藏',
         viewStays: '📋 查看住宿列表',
+        hideStays: '📋 隐藏住宿列表',
+        hideStaysShort: '隐藏列表',
         drawerTitle: '韩国隐藏宝藏住宿',
         book: '预订住宿 ↗',
         watch: '▶ 观看短视频',
@@ -1011,6 +1023,8 @@
         landmarksOn: '🏛️ 名所 ON',
         landmarksOff: '🏛️ 名所 OFF',
         viewStays: '📋 宿一覧を見る',
+        hideStays: '📋 宿一覧を隠す',
+        hideStaysShort: '宿一覧を隠す',
         drawerTitle: '韓国の隠れ家宿リスト',
         book: '宿を予約 ↗',
         watch: '▶ ショートを見る',
@@ -1069,6 +1083,8 @@
         landmarksOn: '🏛️ 명소 표시',
         landmarksOff: '🏛️ 명소 숨김',
         viewStays: '📋 숙소 목록 보기',
+        hideStays: '📋 숙소 목록 숨기기',
+        hideStaysShort: '숙소 목록 숨기기',
         drawerTitle: '한국 숨은 감성 숙소',
         book: '숙소 예약 ↗',
         watch: '▶ 쇼츠 보기',
@@ -1253,16 +1269,14 @@
 
     function updateMobileFabVisibility() {
       const fab = document.getElementById('mobileFab');
-      const drawerOpen = document.getElementById('mobileDrawer').classList.contains('open');
-      fab.classList.toggle('visible', isMobile() && !isCardOpen && !drawerOpen);
+      fab.classList.toggle('visible', isMobile() && !isCardOpen && !isListVisible);
     }
 
     function openCard() {
       isCardOpen = true;
       document.body.classList.add('hks-card-open');
-      document.getElementById('mobileDrawer').classList.remove('open');
       document.getElementById('stayCard').classList.remove('hidden');
-      updateMobileFabVisibility();
+      syncListUI();
     }
 
     function closeCard() {
@@ -1272,24 +1286,19 @@
       if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
       document.querySelectorAll('.stay-pin').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.mini-item').forEach(el => el.classList.remove('active'));
-      updateMobileFabVisibility();
+      syncListUI();
+      if (isMobile() && isListVisible) requestAnimationFrame(fitMapToVisibleBand);
     }
 
     document.getElementById('btnCloseCard').addEventListener('click', closeCard);
     map.on('click', () => {
-      if (isMobile() && isCardOpen) closeCard();
-      document.getElementById('mobileDrawer').classList.remove('open');
-      updateMobileFabVisibility();
+      if (!isMobile()) return;
+      if (isCardOpen) closeCard();
+      if (isListVisible) setListVisible(false, { silent: true });
     });
 
-    document.getElementById('mobileFab').addEventListener('click', () => {
-      document.getElementById('mobileDrawer').classList.add('open');
-      updateMobileFabVisibility();
-    });
-    document.getElementById('btnCloseDrawer').addEventListener('click', () => {
-      document.getElementById('mobileDrawer').classList.remove('open');
-      updateMobileFabVisibility();
-    });
+    document.getElementById('mobileFab').addEventListener('click', () => setListVisible(true));
+    document.getElementById('btnCloseDrawer').addEventListener('click', () => setListVisible(false));
 
     const SITE_BASE_URL = 'https://ttllout1191-blip.github.io/hidden-korea-stays/';
     let toastTimer = null;
@@ -1560,7 +1569,7 @@
       }
 
       if (fly) {
-        const padTL = isMobile() ? [30, 150] : [290, 150];
+        const padTL = [30, 150];
         const padBR = isMobile() ? [30, 320] : [430, 80];
         map.fitBounds(L.latLngBounds([[ap.lat, ap.lng], [st.lat, st.lng]]), {
           paddingTopLeft: padTL,
@@ -1821,30 +1830,81 @@
       return list;
     }
 
-    let isListOpen = false;
-    function setSideListOpen(open) {
-      isListOpen = !!open;
+    // ── Stay list show/hide (desktop: left panel · mobile: bottom sheet) ──
+    // Shown by default. Hiding removes the whole bottom area (list + bottom bar) so the map fills the screen;
+    // a compact "View Stays (N)" pill and the top bar stay on screen to bring it back.
+    let isListVisible = true;
+
+    function syncListUI() {
+      const mobile = isMobile();
+      document.body.classList.toggle('hks-list-shown', isListVisible);
+      document.body.classList.toggle('hks-list-hidden', !isListVisible);
       const panel = document.getElementById('sideListPanel');
-      if (panel) panel.classList.toggle('open', isListOpen);
+      const drawer = document.getElementById('mobileDrawer');
+      if (panel) panel.classList.toggle('open', isListVisible && !mobile);
+      if (drawer) drawer.classList.toggle('open', isListVisible && mobile && !isCardOpen);
       updateListToggleBtn();
+      updateMobileFabVisibility();
     }
+
     function updateListToggleBtn() {
       const t = UI_TEXT[currentLang];
       const cnt = getFilteredStays().length;
       const btn = document.getElementById('btnToggleList');
       if (btn) {
-        btn.textContent = `${t.viewStays} (${cnt}) ${isListOpen ? '▴' : '▾'}`;
-        btn.classList.toggle('active', isListOpen);
+        btn.textContent = isListVisible ? `${t.hideStays} ▴` : `${t.viewStays} (${cnt}) ▾`;
+        btn.classList.toggle('active', isListVisible);
+        btn.setAttribute('aria-expanded', isListVisible ? 'true' : 'false');
       }
       const head = document.getElementById('uiSideListTitle');
       if (head) head.textContent = `${t.drawerTitle} (${cnt})`;
+      const dHead = document.getElementById('uiDrawerTitle');
+      if (dHead) dHead.textContent = `${t.drawerTitle} (${cnt})`;
+      ['btnCloseDrawer', 'btnCloseSideList'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) { b.textContent = `${t.hideStaysShort} ▾`; b.setAttribute('aria-label', t.hideStaysShort); }
+      });
+      const fab = document.getElementById('mobileFab');
+      if (fab) fab.textContent = `${t.viewStays} (${cnt})`;
     }
-    document.getElementById('btnToggleList').addEventListener('click', () => setSideListOpen(!isListOpen));
-    document.getElementById('btnCloseSideList').addEventListener('click', () => setSideListOpen(false));
+
+    // Mobile: keep the pins inside the map band visible above the open bottom sheet
+    function fitMapToVisibleBand() {
+      if (!isMobile()) return;
+      const drawer = document.getElementById('mobileDrawer');
+      if (!drawer || !drawer.classList.contains('open')) return;
+      const filtered = getFilteredStays();
+      if (!filtered.length) return;
+      const mr = document.getElementById('map').getBoundingClientRect();
+      const dr = drawer.getBoundingClientRect();
+      const bottomPad = Math.max(60, Math.round(mr.bottom - dr.top) + 10);
+      map.fitBounds(L.latLngBounds(filtered.map(s => [s.lat, s.lng])), {
+        paddingTopLeft: [10, 86], paddingBottomRight: [10, bottomPad], animate: false, maxZoom: 7
+      });
+    }
+
+    function setListVisible(visible, opts) {
+      opts = opts || {};
+      const next = !!visible;
+      const changed = next !== isListVisible;
+      isListVisible = next;
+      syncListUI();
+      map.invalidateSize();
+      requestAnimationFrame(() => {
+        map.invalidateSize();
+        if (!isMobile()) return;
+        if (isListVisible && !isCardOpen) { if (changed) fitMapToVisibleBand(); }
+        else if (!isListVisible && changed) map.setView([35.85, 127.85], 6, { animate: true });
+      });
+      if (changed && !opts.silent) trackEvent('toggle_stay_list', { visible: isListVisible, lang: currentLang });
+    }
+
+    document.getElementById('btnToggleList').addEventListener('click', () => setListVisible(!isListVisible));
+    document.getElementById('btnCloseSideList').addEventListener('click', () => setListVisible(false));
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value;
-      if (searchQuery.trim() && !isMobile()) setSideListOpen(true);
+      if (searchQuery.trim() && !isMobile() && !isListVisible) setListVisible(true, { silent: true });
       renderMapAndList(false);
       const filtered = getFilteredStays();
       if (filtered.length === 1) {
@@ -1866,15 +1926,21 @@
           currentRegion = key;
           renderFilters();
           if (isMobile()) {
-            // Mobile: only open the drawer (never auto-open the card behind it), so the card no longer covers the drawer
-            renderMapAndList(key === 'all');
+            // Mobile: reveal the bottom list sheet (or hide it with its 숨기기 button), never auto-open the card behind it
+            renderMapAndList(false);
             if (key !== 'all') {
-              document.getElementById('mobileDrawer').classList.add('open');
-              updateMobileFabVisibility();
+              isListVisible = true;
+              syncListUI();
+              map.invalidateSize();
+              requestAnimationFrame(fitMapToVisibleBand);
+            } else if (isListVisible) {
+              requestAnimationFrame(fitMapToVisibleBand);
+            } else {
+              map.flyTo([35.85, 127.85], 6, { duration: 0.6 });
             }
           } else {
             renderMapAndList(true);
-            setSideListOpen(sameKey ? !isListOpen : true);
+            setListVisible(true, { silent: true });
           }
         });
         bar.appendChild(btn);
@@ -2066,7 +2132,19 @@
       document.getElementById(id).addEventListener('click', (e) => trackEvent('click_essentials', { partner: e.currentTarget.dataset.partner, stay_id: activeId || '', lang: currentLang }));
     });
 
-    window.addEventListener('resize', updateMobileFabVisibility);
+    let lastMobileLayout = isMobile();
+    window.addEventListener('resize', () => {
+      const m = isMobile();
+      updateMobileFabVisibility();
+      if (m !== lastMobileLayout) {
+        lastMobileLayout = m;
+        syncListUI();
+        requestAnimationFrame(() => {
+          map.invalidateSize();
+          if (m && isListVisible && !isCardOpen) fitMapToVisibleBand();
+        });
+      }
+    });
 
     let staysRetryUsed = false;
     function updateCanonical(query) {
@@ -2085,14 +2163,18 @@
           const matched = stays.find(s => s.id === paramStay);
 
           setLang(detectInitialLang());
+          isListVisible = true; // stay list starts visible; "숨기기" collapses the whole bottom area
           if (matched) {
             updateCanonical(`?stay=${matched.id}`);
             selectStay(matched.id, true, true);
+            syncListUI();
           } else {
-            // Keep both the stay list and detail card closed by default so the Korea map is clean & uncluttered!
-            setSideListOpen(false);
             closeCard();
           }
+          requestAnimationFrame(() => {
+            map.invalidateSize();
+            if (isMobile() && isListVisible && !isCardOpen) fitMapToVisibleBand();
+          });
         })
         .catch(() => {
           // One retry (handles a transient fetch stall), then a clear message instead of an empty map.
