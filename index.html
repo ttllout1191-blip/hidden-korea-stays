@@ -38,6 +38,19 @@
       try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
     }
   </script>
+  <script>
+    // Lightweight in-page error counter (QA / diagnostics only — nothing is sent anywhere)
+    window.__hksErrors = [];
+    window.addEventListener('error', function (e) {
+      try {
+        var msg = (e && e.message) ? e.message : (e && e.target && (e.target.src || e.target.href)) ? ('resource: ' + (e.target.src || e.target.href)) : 'script error';
+        window.__hksErrors.push(String(msg));
+      } catch (_) {}
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      try { window.__hksErrors.push('unhandledrejection: ' + String(e && e.reason)); } catch (_) {}
+    });
+  </script>
   <link rel="icon" type="image/png" href="branding/profile_02_hk_monogram.png" />
   <link rel="apple-touch-icon" href="branding/profile_02_hk_monogram.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
