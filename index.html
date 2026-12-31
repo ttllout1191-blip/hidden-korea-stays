@@ -2,15 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
-  <title>HiddenKoreaStays — Interactive Korea Stay Map</title>
-  <meta name="description" content="Curated hidden hanoks, ocean villas, and forest stays across South Korea with airport transit &amp; nearby spots." />
+  <meta name="theme-color" content="#f6f1e9" />
+  <title>Hidden Korea Stays — Hanok, Ocean &amp; Forest Stay Map of Korea</title>
+  <meta name="description" content="Curated hidden hanoks, ocean villas, and forest stays across South Korea — interactive map with airport transit, nearby spots, weather and booking links." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ttllout1191-blip.github.io/hidden-korea-stays/" />
   <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Hidden Korea Stays" />
-  <meta property="og:title" content="Hidden Korea Stays — Interactive Korea Stay Map" />
-  <meta property="og:description" content="Curated hidden hanoks, ocean villas, and forest stays across South Korea with airport transit &amp; nearby spots." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:title" content="Hidden Korea Stays — Hanok, Ocean &amp; Forest Stay Map of Korea" />
+  <meta property="og:description" content="Curated hidden hanoks, ocean villas, and forest stays across South Korea — interactive map with airport transit, nearby spots, weather and booking links." />
   <meta property="og:url" content="https://ttllout1191-blip.github.io/hidden-korea-stays/" />
   <meta property="og:image" content="https://ttllout1191-blip.github.io/hidden-korea-stays/images/stay_015.jpg" />
   <meta property="og:image:alt" content="Hidden Korea Stays — lakeside hotel on Bomun Lake, Gyeongju at sunset" />
@@ -35,7 +42,9 @@
   <link rel="apple-touch-icon" href="branding/profile_02_hk_monogram.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <!-- Latin fonts only (CJK uses fast system fonts — saves ~253KB of render-blocking CSS) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
@@ -57,13 +66,16 @@
       --airport-active: #0284c7;
       --heart: #e11d48;
       --shadow: 0 14px 36px rgba(44,36,27,0.18);
-      --brand-font: 'Cormorant Garamond', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', serif;
+      --brand-font: 'Cormorant Garamond', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Yu Gothic', 'PingFang SC', 'Microsoft YaHei', serif;
+      --landmark-bg: #0f766e;
+      --landmark-text: #f0fdfa;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    :focus-visible { outline: 2px solid var(--airport-active); outline-offset: 2px; }
     html, body {
       height: 100%;
-      font-family: 'Inter', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Yu Gothic', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK KR', sans-serif;
       background: var(--bg);
       color: var(--text);
       overflow: hidden;
@@ -138,6 +150,7 @@
       transition: all .18s; flex-shrink: 0;
     }
     .toggle-btn.active { background: var(--airport-bg); color: #fff; border-color: var(--airport-bg); }
+    .toggle-btn.landmark.active { background: var(--landmark-bg); color: #fff; border-color: var(--landmark-bg); }
 
     .filter-chip {
       pointer-events: auto; border: 1px solid var(--border); background: var(--surface);
@@ -183,6 +196,27 @@
       box-shadow: 0 6px 18px rgba(2,132,199,0.5);
     }
 
+    /* Clickable Landmark Map Pins (toggle — default OFF) */
+    .landmark-pin {
+      background: rgba(15,118,110,0.94); color: var(--landmark-text); border: 1.5px solid #ffffff;
+      border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15,118,110,0.32); white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px; opacity: 0.94; cursor: pointer;
+      transition: transform .18s, opacity .18s, background .18s;
+    }
+    .landmark-pin:hover { opacity: 1; transform: scale(1.07); }
+    .landmark-pin .lm-ico { font-size: 11px; line-height: 1; }
+    .landmark-pin.icon-only { padding: 4px 5px; }
+    .landmark-pin.icon-only .lm-name { display: none; }
+    .lm-popup-name { font-weight: 800; font-size: 13px; margin-bottom: 4px; color: var(--text); }
+    .lm-popup-sub { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .lm-popup-stay {
+      display: block; width: 100%; text-align: left; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 6px 8px;
+      margin-top: 4px; font-size: 11.5px; font-weight: 700; line-height: 1.3; cursor: pointer; font-family: inherit;
+    }
+    .lm-popup-stay:hover { border-color: var(--accent); background: var(--surface); }
+
     /* Stay Detail Card (Collapsible with Top-Right X + Sticky Bottom Action Buttons) */
     .stay-card {
       position: fixed; z-index: 1050; right: 20px; bottom: 78px; width: 404px; max-width: calc(100vw - 24px);
@@ -190,12 +224,15 @@
       display: flex; flex-direction: column;
       background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
       box-shadow: var(--shadow); overflow: hidden;
-      transition: transform .24s ease, opacity .22s ease;
+      visibility: visible;
+      transition: transform .24s ease, opacity .22s ease, visibility 0s linear 0s;
     }
     .stay-card.hidden {
       transform: translateY(28px) scale(0.97);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
+      transition: transform .24s ease, opacity .22s ease, visibility 0s linear .24s;
     }
     .card-scroll { overflow-y: auto; flex: 1; min-height: 0; }
     .card-scroll::-webkit-scrollbar { width: 5px; }
@@ -273,7 +310,7 @@
       background: var(--surface); color: var(--text); transition: all .15s;
     }
     .map-app-btn:hover { border-color: var(--accent); background: var(--surface-2); }
-    .map-app-btn.naver { color: #03a94d; }
+    .map-app-btn.naver { color: #027a37; }
     .map-app-btn.google { color: #1a73e8; }
 
     /* Stay Info / Nearby Travel Info Tabs */
@@ -313,7 +350,7 @@
       padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface); transition: all .15s;
     }
-    .spot-link.naver { color: #03a94d; }
+    .spot-link.naver { color: #027a37; }
     .spot-link.google { color: #1a73e8; }
     .spot-link:hover { border-color: var(--accent); }
     .spots-empty { font-size: 12px; color: var(--muted); text-align: center; padding: 18px 8px; }
@@ -330,12 +367,13 @@
     .btn:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-book { background: var(--accent); color: var(--accent-text); }
     .btn-yt { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-naver { grid-column: 1 / -1; background: #03a94d; color: #fff; border: 1px solid #03a94d; }
+    .btn-naver { grid-column: 1 / -1; background: #027a37; color: #fff; border: 1px solid #027a37; }
+    .btn-naver.secondary { background: var(--surface-2); color: #027a37; border-color: var(--border); }
     .btn-naver[hidden] { display: none; }
-    /* Korea Travel Essentials (Secondary Affiliate Links) */
+    /* Korea Travel Essentials (Secondary Affiliate Links) — inside .card-scroll */
     .card-essentials {
-      grid-column: 1 / -1; display: flex; flex-direction: column; gap: 5px;
-      padding-top: 6px; margin-top: 1px; border-top: 1px dashed var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 10px 16px 8px; border-top: 1px dashed var(--border);
     }
     .essentials-title {
       text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
@@ -351,10 +389,13 @@
     .ess-brand { font-size: 11px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
     .ess-sub { font-size: 9.5px; font-weight: 600; color: var(--muted); line-height: 1.2; white-space: nowrap; }
     .affiliate-note {
-      grid-column: 1 / -1; text-align: center; font-size: 10px; line-height: 1.3;
-      color: var(--muted); letter-spacing: -0.005em;
+      grid-column: 1 / -1; text-align: center; font-size: 11.5px; font-weight: 600; line-height: 1.4;
+      color: #5f5142; letter-spacing: -0.005em; opacity: 1;
     }
-    .affiliate-note.aff-naver { margin-top: -3px; font-size: 9.5px; opacity: 0.92; }
+    .affiliate-note.aff-naver {
+      grid-column: auto; margin: 0; padding: 0 16px 12px; font-size: 10.5px; font-weight: 500;
+      color: var(--muted); opacity: 1; text-align: left;
+    }
 
     /* Footer: blog guide + brand inquiry badge */
     .hks-footer {
@@ -374,6 +415,14 @@
       border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
     }
     .hks-footer-badge:hover { color: var(--text); border-color: var(--accent); }
+    .hks-footer-ny {
+      border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+      color: var(--accent); font-weight: 700; font-size: 11px; padding: 3px 10px;
+      cursor: pointer; font-family: inherit; white-space: nowrap; line-height: 1.2;
+    }
+    .hks-footer-ny:hover { border-color: var(--accent); }
+    .hks-footer-ny[hidden] { display: none; }
+    .ft-short { display: none; }
 
     /* Live Weather Box (Open-Meteo, keyless) — sits right above the booking CTA */
     .wx-box {
@@ -478,46 +527,59 @@
       .side-list-panel, #btnToggleList { display: none !important; }
       .brand-text-wrap, .yt-header-btn { display: none; }
       header { padding: 0 10px; gap: 6px; height: 56px; }
-      #map { top: 56px; bottom: 42px; }
+      #map { top: 56px; bottom: calc(28px + env(safe-area-inset-bottom)); }
       .controls-wrap { top: 64px; left: 10px; right: 10px; gap: 6px; }
+      body.hks-card-open .controls-wrap { display: none; }
+      .controls-row { -webkit-overflow-scrolling: touch; padding-right: 6px; }
+      .search-box { padding: 5px 9px; }
+      .search-box input { width: 76px; }
       .leaflet-control-zoom { margin-top: 94px !important; }
-      .lang-btn { padding: 4px 6.5px; font-size: 11px; }
-      .pill-link { padding: 7px 10px; font-size: 11px; }
+      .lang-btn { padding: 5px 7px; font-size: 11px; }
+      .pill-link { padding: 8px 10px; font-size: 11px; }
+      .drawer-close { width: 36px; height: 36px; }
       .stay-card {
-        left: 10px; right: 10px; bottom: 76px; width: auto;
-        max-height: calc(100vh - 196px);
+        left: 10px; right: 10px; width: auto;
+        bottom: calc(34px + env(safe-area-inset-bottom));
+        max-height: calc(100vh - 100px - env(safe-area-inset-bottom));
+        max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
       }
       .card-img-wrap { height: 136px; }
       .stay-card.has-wx .card-img-wrap { height: 104px; }
       .card-body { padding: 11px 14px 10px; }
       .card-top-actions { top: 8px; right: 8px; gap: 6px; }
-      .icon-circle-btn { width: 32px; height: 32px; font-size: 15px; }
+      .icon-circle-btn { width: 38px; height: 38px; font-size: 16px; }
       .card-footer { padding: 8px 10px 8px; column-gap: 7px; row-gap: 5px; }
-      .card-footer .btn { padding: 9px 8px; font-size: 12.5px; border-radius: 11px; }
-      .card-essentials { gap: 4px; padding-top: 5px; }
-      .essentials-title { font-size: 9px; }
+      .card-footer .btn { padding: 10px 8px; font-size: 12.5px; border-radius: 11px; }
+      .card-essentials { gap: 5px; padding: 9px 14px 6px; }
+      .essentials-title { font-size: 11px; }
       .essentials-links { gap: 5px; }
-      .essentials-btn { padding: 5px 3px; border-radius: 9px; }
-      .ess-brand { font-size: 10px; }
-      .ess-sub { font-size: 8.5px; }
-      .affiliate-note { font-size: 9px; line-height: 1.25; }
-      .wx-box { padding: 5px 11px 5px; }
+      .essentials-btn { padding: 7px 3px; border-radius: 9px; }
+      .ess-brand { font-size: 11px; }
+      .ess-sub { font-size: 10px; }
+      .affiliate-note { font-size: 11px; line-height: 1.35; }
+      .affiliate-note.aff-naver { padding: 0 14px 10px; font-size: 10px; }
+      .wx-box { padding: 7px 11px 6px; }
       .wx-head { margin-bottom: 5px; }
       .wx-icon { font-size: 19px; }
       .wx-now-temp { font-size: 15px; }
-      .wx-feels { font-size: 10px; }
-      .wx-sub { font-size: 10px; }
-      .wx-live { font-size: 8px; padding: 1px 5px; }
+      .wx-feels { font-size: 10.5px; }
+      .wx-sub { font-size: 10.5px; }
+      .wx-live { font-size: 9px; padding: 1px 5px; }
       .wx-days { gap: 3px; margin-bottom: 5px; }
-      .wx-day { padding: 2px 0 2px; border-radius: 8px; }
-      .wx-day-lbl { font-size: 8px; line-height: 1.25; }
+      .wx-day { padding: 3px 0 3px; border-radius: 8px; }
+      .wx-day-lbl { font-size: 9px; line-height: 1.25; }
       .wx-day-ico { font-size: 12px; line-height: 1.2; }
-      .wx-day-hl { font-size: 9px; line-height: 1.2; }
-      .wx-tip { font-size: 10.5px; line-height: 1.3; margin-bottom: 1px; }
-      .wx-note { font-size: 8px; line-height: 1.25; }
-      .toast { bottom: 44px; }
-      .hks-footer { font-size: 10px; gap: 3px 8px; padding: 5px 8px; }
+      .wx-day-hl { font-size: 10px; line-height: 1.2; }
+      .wx-tip { font-size: 11px; line-height: 1.3; margin-bottom: 2px; }
+      .wx-note { font-size: 9.5px; line-height: 1.3; }
+      .toast { bottom: calc(40px + env(safe-area-inset-bottom)); }
+      .hks-footer { font-size: 10px; gap: 3px 8px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); }
       .hks-footer-badge { padding: 2px 8px; }
+      .hks-footer-ny { font-size: 10px; padding: 2px 8px; }
+      .ft-long { display: none; }
+      .ft-short { display: inline; }
+      .mobile-fab { bottom: calc(40px + env(safe-area-inset-bottom)); }
+      .mobile-drawer { bottom: calc(34px + env(safe-area-inset-bottom)); }
       .mobile-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
     }
 
@@ -579,13 +641,16 @@
     }
     .ny27-caption span { display: block; opacity: 0.82; font-size: 11px; }
   </style>
+  <!-- Structured data (JSON-LD): WebSite + ItemList of the 20 stays -->
+  <script type="application/ld+json" id="ldWebsite">{"@context":"https://schema.org","@type":"WebSite","name":"Hidden Korea Stays","alternateName":"HiddenKoreaStays (HKS)","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/","description":"Curated hidden hanoks, ocean villas, and forest stays across South Korea — interactive map with airport transit, nearby spots, weather and booking links.","inLanguage":["en","ko","ja","zh-Hans"]}</script>
+  <script type="application/ld+json" id="ldItemList">{"@context":"https://schema.org","@type":"ItemList","name":"Hidden Korea Stays — curated stays in South Korea","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/","numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":1,"name":"Private Stone Jacuzzi Hanok","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=001"},{"@type":"ListItem","position":2,"name":"Forest Cedar Hinoki Retreat","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=002"},{"@type":"ListItem","position":3,"name":"Heated Ocean Pool Villa","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=003"},{"@type":"ListItem","position":4,"name":"Sunlit Private Jacuzzi Hanok","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=004"},{"@type":"ListItem","position":5,"name":"Gwangan Bridge Hinoki Stay","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=005"},{"@type":"ListItem","position":6,"name":"Forest Sauna & Firepit Villa","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=006"},{"@type":"ListItem","position":7,"name":"Ocean Infinity Pool & Winter Market Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=007"},{"@type":"ListItem","position":8,"name":"520m Hallasan Glass Infinity Pool Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=008"},{"@type":"ListItem","position":9,"name":"Twin-Tower Oceanfront Hotel Near Goblin & BTS Spots","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=009"},{"@type":"ListItem","position":10,"name":"Rooftop Pool Hotel Near K-Drama Filming Spots","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=010"},{"@type":"ListItem","position":11,"name":"5-Min Walk to Gyeongbokgung & Insadong Hotel","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=011"},{"@type":"ListItem","position":12,"name":"15-Min from ICN 5-Star Entertainment Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=012"},{"@type":"ListItem","position":13,"name":"Haeundae Outdoor Ocean Spa 5-Star Hotel","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=013"},{"@type":"ListItem","position":14,"name":"Ulsanbawi Mountain View Thermal Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=014"},{"@type":"ListItem","position":15,"name":"5-Star Lakeside Book-Cafe Hotel","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=015"},{"@type":"ListItem","position":16,"name":"Snowy Mountain Outdoor Jacuzzi Wellness Resort","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=016"},{"@type":"ListItem","position":17,"name":"Snowy Mountain Infinity Pool & 6 Private Stone Spas","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=017"},{"@type":"ListItem","position":18,"name":"47m Heated Forest Infinity Pool Hotel","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=018"},{"@type":"ListItem","position":19,"name":"21-Room Seaside Ryokan · Hinoki Bath in Every Room","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=019"},{"@type":"ListItem","position":20,"name":"Seoul Hotel With an Outdoor Winter Ice Rink","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/?stay=020"}]}</script>
 </head>
 <body>
   <header>
     <div class="brand">
       <div class="brand-mark"><img src="branding/profile_02_hk_monogram.png" alt="HiddenKoreaStays" /></div>
       <div class="brand-text-wrap">
-        <div class="brand-title">HiddenKoreaStays</div>
+        <h1 class="brand-title">HiddenKoreaStays</h1>
         <span class="brand-sub" id="uiSubtitle">Curated by a Korean Local · Interactive Stay Map</span>
       </div>
     </div>
@@ -609,6 +674,7 @@
         <input id="searchInput" type="text" placeholder="#004, Busan..." autocomplete="off" />
       </div>
       <button class="toggle-btn active" id="btnToggleAirports">✈️ Airports ON</button>
+      <button class="toggle-btn landmark" id="btnToggleLandmarks" aria-pressed="false">🏛️ Landmarks OFF</button>
       <button class="toggle-btn" id="btnToggleList">📋 Stays (0) ▾</button>
     </div>
     <div class="controls-row" id="filterBar"></div>
@@ -639,7 +705,7 @@
   <div class="stay-card hidden" id="stayCard">
     <div class="card-scroll">
       <div class="card-img-wrap">
-        <img id="cImg" src="" alt="Stay photo" />
+        <img id="cImg" alt="Stay photo" loading="lazy" decoding="async" />
         <div class="card-badge" id="cBadge">#001</div>
         <div class="card-dist" id="cDist">Central Seoul</div>
         <div class="card-top-actions">
@@ -653,8 +719,8 @@
         <div class="card-title" id="cTitle">Stay Title</div>
 
         <div class="card-tabs" role="tablist">
-          <button class="card-tab-btn active" id="tabStayBtn" data-tab="stay" role="tab">🏠 Stay Info</button>
-          <button class="card-tab-btn" id="tabTravelBtn" data-tab="travel" role="tab">🧭 Nearby Spots</button>
+          <button class="card-tab-btn active" id="tabStayBtn" data-tab="stay" role="tab" aria-selected="true" aria-controls="panelStay">🏠 Stay Info</button>
+          <button class="card-tab-btn" id="tabTravelBtn" data-tab="travel" role="tab" aria-selected="false" aria-controls="panelTravel">🧭 Nearby Spots</button>
         </div>
 
         <div class="tab-panel active" id="panelStay">
@@ -696,32 +762,28 @@
           <div class="spots-list" id="cSpotsList"></div>
         </div>
       </div>
-    </div>
 
-    <!-- Live Weather Box (rendered from Open-Meteo; hidden until loaded or on failure) -->
-    <div class="wx-box" id="wxBox" hidden>
-      <div class="wx-head">
-        <div class="wx-main">
-          <span class="wx-icon" id="wxIcon" aria-hidden="true">🌤️</span>
-          <div class="wx-main-text">
-            <div class="wx-temp-line">
-              <span class="wx-now-temp" id="wxNowTemp">Now</span>
-              <span class="wx-feels" id="wxFeels"></span>
+      <!-- Live Weather Box (inside .card-scroll so it scrolls with the body — keeps mobile card readable) -->
+      <div class="wx-box" id="wxBox" hidden>
+        <div class="wx-head">
+          <div class="wx-main">
+            <span class="wx-icon" id="wxIcon" aria-hidden="true">🌤️</span>
+            <div class="wx-main-text">
+              <div class="wx-temp-line">
+                <span class="wx-now-temp" id="wxNowTemp">Now</span>
+                <span class="wx-feels" id="wxFeels"></span>
+              </div>
+              <div class="wx-sub" id="wxSub"></div>
             </div>
-            <div class="wx-sub" id="wxSub"></div>
           </div>
+          <span class="wx-live" id="wxLive"></span>
         </div>
-        <span class="wx-live" id="wxLive"></span>
+        <div class="wx-days" id="wxDays"></div>
+        <div class="wx-tip" id="wxTip"></div>
+        <div class="wx-note" id="wxNote"></div>
       </div>
-      <div class="wx-days" id="wxDays"></div>
-      <div class="wx-tip" id="wxTip"></div>
-      <div class="wx-note" id="wxNote"></div>
-    </div>
 
-    <div class="card-footer">
-      <a id="cBook" class="btn btn-book" href="#" target="_blank" rel="noopener">Book Stay ↗</a>
-      <a id="cYt" class="btn btn-yt" href="#" target="_blank" rel="noopener">▶ Watch Short</a>
-      <a id="cNaverBook" class="btn btn-naver" href="#" target="_blank" rel="noopener noreferrer sponsored" hidden>네이버 예약 비교 (KR)</a>
+      <!-- Korea Travel Essentials (Secondary Affiliate Links) — scrolls with the card body -->
       <div class="card-essentials" aria-label="Korea Travel Essentials">
         <div class="essentials-title" id="uiEssTitle">🧳 Korea Travel Essentials</div>
         <div class="essentials-links">
@@ -736,15 +798,23 @@
           </a>
         </div>
       </div>
-      <div class="affiliate-note" id="affNote">Affiliate links — we may earn a small commission at no extra cost to you.</div>
-      <div class="affiliate-note aff-naver" id="affNaverNote">* Some links are affiliate links (Naver Travel Connect / Trip.com).</div>
+      <div class="affiliate-note aff-naver" id="affNaverNote">Affiliate partners: Trip.com · Naver Travel Connect · Klook · Airalo · Saily</div>
+    </div>
+
+    <!-- Sticky footer: affiliate disclosure directly above the booking CTAs -->
+    <div class="card-footer">
+      <div class="affiliate-note" id="affNote">Ad · We earn a commission when you book through our links — at no extra cost to you.</div>
+      <a id="cBook" class="btn btn-book" href="#" target="_blank" rel="noopener noreferrer">Book Stay ↗</a>
+      <a id="cYt" class="btn btn-yt" href="#" target="_blank" rel="noopener">▶ Watch Short</a>
+      <a id="cNaverBook" class="btn btn-naver secondary" href="#" target="_blank" rel="noopener noreferrer sponsored" hidden>Compare on Naver (Korean site) ↗</a>
     </div>
   </div>
 
   <footer class="hks-footer" id="hksFooter">
-    <a class="hks-footer-blog" id="hksBlogLink" href="https://blog.naver.com/ttllout119" target="_blank" rel="noopener">📝 Korea Stay Blog (KR)</a>
+    <a class="hks-footer-blog" id="hksBlogLink" href="https://blog.naver.com/ttllout119" target="_blank" rel="noopener"><span class="ft-long">📝 Korea Stay Blog (KR)</span><span class="ft-short">📝 Blog (KR)</span></a>
     <span class="hks-footer-sep" aria-hidden="true">·</span>
-    <a class="hks-footer-badge" id="hksBrandBadge" href="https://kmong.com/@%EB%A7%B9%ED%98%B8%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener">For Stays &amp; Brands · AI Short-Form &amp; Page Setup →</a>
+    <a class="hks-footer-badge" id="hksBrandBadge" href="https://kmong.com/@%EB%A7%B9%ED%98%B8%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener"><span class="ft-long">For Stays &amp; Brands · AI Short-Form &amp; Page Setup →</span><span class="ft-short">For Brands →</span></a>
+    <button class="hks-footer-ny" id="btnNewYearVideo" type="button" hidden>🎉 New Year Video</button>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -753,7 +823,7 @@
   <div class="ny27-backdrop" id="ny27Backdrop" hidden>
     <div class="ny27-card" id="ny27Card" role="dialog" aria-modal="true" aria-labelledby="ny27Caption" tabindex="-1">
       <div class="ny27-imgwrap">
-        <video class="ny27-img" id="ny27Video" poster="images/newyear_2027_en.jpg" src="images/newyear_2027_en.mp4" width="720" height="1280" autoplay muted loop playsinline preload="auto" aria-label="A Korean family of six in hanbok bowing in a hanok for New Year 2027"></video>
+        <video class="ny27-img" id="ny27Video" data-poster="images/newyear_2027_en.jpg" data-src="images/newyear_2027_en.mp4" width="720" height="1280" muted loop playsinline aria-label="A Korean family of six in hanbok bowing in a hanok for New Year 2027"></video>
         <button class="ny27-sound" id="ny27Sound" type="button" aria-pressed="false" aria-label="Turn sound on">🔊 Sound On</button>
         <button class="ny27-close" id="ny27Close" type="button" aria-label="Close New Year greeting">×</button>
       </div>
@@ -778,6 +848,29 @@
       { code: 'HIN', type: 'dom',  lat: 35.0885, lng: 128.0703, names: { en: 'Sacheon (Jinju)', zh: '泗川(晋州)', ja: '泗川(晋州)', ko: '사천(진주)' } }
     ];
 
+    // 18 representative landmarks (toggle — default OFF).
+    // Coordinates were verified against OpenStreetMap / Nominatim on 2026-12-31 (not estimated).
+    const LANDMARKS = [
+      { id: 'gyeongbokgung', lat: 37.579754, lng: 126.976682, icon: '🏯', names: { en: 'Gyeongbokgung Palace', zh: '景福宫', ja: '景福宮', ko: '경복궁' }, queryKo: '경복궁', queryEn: 'Gyeongbokgung Palace Seoul' },
+      { id: 'myeongdong', lat: 37.560917, lng: 126.986290, icon: '🛍️', names: { en: 'Myeongdong', zh: '明洞', ja: '明洞', ko: '명동' }, queryKo: '명동', queryEn: 'Myeongdong Seoul' },
+      { id: 'nseoultower', lat: 37.551269, lng: 126.988296, icon: '🗼', names: { en: 'N Seoul Tower', zh: 'N首尔塔', ja: 'Nソウルタワー', ko: '남산서울타워' }, queryKo: '남산서울타워', queryEn: 'N Seoul Tower' },
+      { id: 'seongsu', lat: 37.543178, lng: 127.052920, icon: '☕', names: { en: 'Seongsu Cafe Street', zh: '圣水洞咖啡街', ja: '聖水洞カフェ通り', ko: '성수동 카페거리' }, queryKo: '성수동 카페거리', queryEn: 'Seongsu-dong Cafe Street Seoul' },
+      { id: 'lotteworld', lat: 37.511077, lng: 127.098190, icon: '🎢', names: { en: 'Lotte World', zh: '乐天世界', ja: 'ロッテワールド', ko: '롯데월드' }, queryKo: '롯데월드 어드벤처', queryEn: 'Lotte World Seoul' },
+      { id: 'everland', lat: 37.291974, lng: 127.202617, icon: '🎡', names: { en: 'Everland', zh: '爱宝乐园', ja: 'エバーランド', ko: '에버랜드' }, queryKo: '에버랜드', queryEn: 'Everland Yongin' },
+      { id: 'hwaseong', lat: 37.286788, lng: 127.011437, icon: '🏰', names: { en: 'Suwon Hwaseong Fortress', zh: '水原华城', ja: '水原華城', ko: '수원화성' }, queryKo: '수원화성', queryEn: 'Suwon Hwaseong Fortress' },
+      { id: 'seoraksan', lat: 38.119173, lng: 128.465308, icon: '⛰️', names: { en: 'Seoraksan Mountain', zh: '雪岳山', ja: '雪嶽山', ko: '설악산' }, queryKo: '설악산 대청봉', queryEn: 'Seoraksan Daecheongbong' },
+      { id: 'anmok', lat: 37.772757, lng: 128.947583, icon: '🏖️', names: { en: 'Anmok Beach, Gangneung', zh: '江陵安木海边', ja: '江陵・安木海辺', ko: '강릉 안목해변' }, queryKo: '안목해변', queryEn: 'Anmok Beach Gangneung' },
+      { id: 'cheongpung', lat: 37.003100, lng: 128.172500, icon: '🌊', names: { en: 'Cheongpung Lake, Jecheon', zh: '堤川清风湖', ja: '堤川・清風湖', ko: '제천 청풍호반' }, queryKo: '청풍문화재단지', queryEn: 'Cheongpung Lake Jecheon' },
+      { id: 'bulguksa', lat: 35.788995, lng: 129.330890, icon: '🛕', names: { en: 'Bulguksa Temple', zh: '佛国寺', ja: '仏国寺', ko: '불국사' }, queryKo: '불국사', queryEn: 'Bulguksa Temple Gyeongju' },
+      { id: 'cheomseongdae', lat: 35.834704, lng: 129.218985, icon: '🔭', names: { en: 'Cheomseongdae Observatory', zh: '瞻星台', ja: '瞻星台', ko: '첨성대' }, queryKo: '첨성대', queryEn: 'Cheomseongdae Gyeongju' },
+      { id: 'haeundae', lat: 35.157781, lng: 129.158132, icon: '🏖️', names: { en: 'Haeundae Beach', zh: '海云台海水浴场', ja: '海雲台海水浴場', ko: '해운대해수욕장' }, queryKo: '해운대해수욕장', queryEn: 'Haeundae Beach Busan' },
+      { id: 'gamcheon', lat: 35.096337, lng: 129.008790, icon: '🎨', names: { en: 'Gamcheon Culture Village', zh: '甘川文化村', ja: '甘川文化村', ko: '감천문화마을' }, queryKo: '감천문화마을', queryEn: 'Gamcheon Culture Village Busan' },
+      { id: 'jeonju', lat: 35.815179, lng: 127.153889, icon: '🏮', names: { en: 'Jeonju Hanok Village', zh: '全州韩屋村', ja: '全州韓屋村', ko: '전주한옥마을' }, queryKo: '전주한옥마을', queryEn: 'Jeonju Hanok Village' },
+      { id: 'yeosu', lat: 34.740334, lng: 127.752952, icon: '🚡', names: { en: 'Yeosu Marine Cable Car', zh: '丽水海上缆车', ja: '麗水海上ロープウェイ', ko: '여수 해상케이블카' }, queryKo: '여수 해상케이블카', queryEn: 'Yeosu Marine Cable Car' },
+      { id: 'seongsan', lat: 33.458889, lng: 126.940818, icon: '🌅', names: { en: 'Seongsan Ilchulbong Peak', zh: '城山日出峰', ja: '城山日出峰', ko: '성산일출봉' }, queryKo: '성산일출봉', queryEn: 'Seongsan Ilchulbong Jeju' },
+      { id: 'hallasan1100', lat: 33.357931, lng: 126.462369, icon: '🌲', names: { en: 'Hallasan 1100 Highland', zh: '汉拿山1100高地', ja: '漢拏山1100高地', ko: '한라산 1100고지' }, queryKo: '한라산 1100고지', queryEn: 'Hallasan 1100 Highland Jeju' }
+    ];
+
     const UI_TEXT = {
       en: {
         subtitle: 'Curated by a Korean Local · Interactive Stay Map',
@@ -786,6 +879,8 @@
         searchPh: '#004, Busan...',
         airportsOn: '✈️ Airports ON',
         airportsOff: '✈️ Airports OFF',
+        landmarksOn: '🏛️ Landmarks ON',
+        landmarksOff: '🏛️ Landmarks OFF',
         viewStays: '📋 View Stays',
         drawerTitle: 'Hidden Korea Stays',
         book: 'Book Stay ↗',
@@ -809,7 +904,13 @@
         essKlookSub: 'Tours & Transit',
         essAiraloSub: 'Travel eSIM',
         essSailySub: 'Travel eSIM',
-        affNote: 'Affiliate links — we may earn a small commission at no extra cost to you.',
+        affNote: 'Ad · We earn a commission when you book through our links — at no extra cost to you.',
+        affNaverNote: 'Affiliate partners: Trip.com · Naver Travel Connect · Klook · Airalo · Saily',
+        naverBook: 'Compare on Naver (Korean site) ↗',
+        copied: 'Copied!',
+        newYearBtn: '🎉 New Year Video',
+        lmNearby: 'Nearest Hidden Korea Stays',
+        loadError: 'Could not load stays. Please refresh the page.',
         wxLive: 'Live',
         wxNow: 'Now',
         wxFeels: 'Feels',
@@ -836,6 +937,8 @@
         searchPh: '#004, 釜山...',
         airportsOn: '✈️ 机场显示',
         airportsOff: '✈️ 机场隐藏',
+        landmarksOn: '🏛️ 景点显示',
+        landmarksOff: '🏛️ 景点隐藏',
         viewStays: '📋 查看住宿列表',
         drawerTitle: '韩国隐藏宝藏住宿',
         book: '预订住宿 ↗',
@@ -859,7 +962,13 @@
         essKlookSub: '门票·交通',
         essAiraloSub: '旅行eSIM',
         essSailySub: '旅行eSIM',
-        affNote: '含推广链接——您无需支付额外费用，我们可能获得少量佣金。',
+        affNote: '广告·推广 · 您通过下方链接预订或购买时，运营者会获得佣金，您无需支付额外费用。',
+        affNaverNote: '合作方：Trip.com · Naver Travel Connect · Klook · Airalo · Saily',
+        naverBook: '在 Naver 比价（韩文站） ↗',
+        copied: '已复制！',
+        newYearBtn: '🎉 新年祝福视频',
+        lmNearby: '最近的 Hidden Korea Stays 住宿',
+        loadError: '无法加载住宿列表，请刷新页面。',
         wxLive: '实时',
         wxNow: '现在',
         wxFeels: '体感',
@@ -886,6 +995,8 @@
         searchPh: '#004, 釜山...',
         airportsOn: '✈️ 空港 ON',
         airportsOff: '✈️ 空港 OFF',
+        landmarksOn: '🏛️ 名所 ON',
+        landmarksOff: '🏛️ 名所 OFF',
         viewStays: '📋 宿一覧を見る',
         drawerTitle: '韓国の隠れ家宿リスト',
         book: '宿を予約 ↗',
@@ -909,7 +1020,13 @@
         essKlookSub: 'ツアー・交通',
         essAiraloSub: '旅行eSIM',
         essSailySub: '旅行eSIM',
-        affNote: 'アフィリエイトリンクを含みます。追加料金なしで少額の手数料を受け取る場合があります。',
+        affNote: '広告・アフィリエイト · 下記リンクからのご予約・ご購入で当方が手数料を受け取ります（追加料金なし）。',
+        affNaverNote: '提携先：Trip.com · Naver Travel Connect · Klook · Airalo · Saily',
+        naverBook: 'Naver で比較（韓国語サイト） ↗',
+        copied: 'コピーしました',
+        newYearBtn: '🎉 新年のご挨拶',
+        lmNearby: '近くの Hidden Korea Stays 宿',
+        loadError: '宿リストを読み込めませんでした。再読み込みしてください。',
         wxLive: 'ライブ',
         wxNow: '現在',
         wxFeels: '体感',
@@ -936,6 +1053,8 @@
         searchPh: '#004, 부산...',
         airportsOn: '✈️ 공항 표시',
         airportsOff: '✈️ 공항 숨김',
+        landmarksOn: '🏛️ 명소 표시',
+        landmarksOff: '🏛️ 명소 숨김',
         viewStays: '📋 숙소 목록 보기',
         drawerTitle: '한국 숨은 감성 숙소',
         book: '숙소 예약 ↗',
@@ -959,7 +1078,13 @@
         essKlookSub: '투어·교통',
         essAiraloSub: '여행 eSIM',
         essSailySub: '여행 eSIM',
-        affNote: '제휴 링크가 포함되어 있으며, 예약 시 추가 비용 없이 소정의 수수료를 받을 수 있습니다.',
+        affNote: '광고·제휴 · 아래 링크로 예약·구매하시면 운영자가 수수료를 받습니다. (이용자 추가 비용 없음)',
+        affNaverNote: '제휴 파트너: 트립닷컴 · 네이버 트래블커넥트 · 클룩 · 에어알로 · 세일리',
+        naverBook: '네이버 예약 비교 (KR) ↗',
+        copied: '복사됨!',
+        newYearBtn: '🎉 새해 인사 다시보기',
+        lmNearby: '가까운 Hidden Korea Stays 숙소',
+        loadError: '숙소 목록을 불러오지 못했어요. 새로고침해 주세요.',
         wxLive: '실시간',
         wxNow: '현재',
         wxFeels: '체감',
@@ -995,18 +1120,33 @@
     let stays = [];
     let markers = {};
     let airportMarkers = {};
+    let landmarkMarkers = {};
     let routeLine = null;
     let activeId = null;
     let isCardOpen = false;
     let showAirports = true;
+    let showLandmarks = false; // landmark pins start OFF so the first map view stays clean
     let selectedAirport = 'ICN';
     let currentRegion = 'all';
     let currentLang = 'en';
     let searchQuery = '';
-    let savedIds = new Set(JSON.parse(localStorage.getItem('hks_saved_stays') || '[]'));
+
+    // Safe localStorage helpers — private mode, quota or corrupted JSON must never break the page
+    const LS = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+    };
+    const LANG_KEY = 'hks_lang_v1';
+    function loadSavedIds() {
+      try {
+        const arr = JSON.parse(LS.get('hks_saved_stays') || '[]');
+        return Array.isArray(arr) ? arr.filter(x => typeof x === 'string') : [];
+      } catch (e) { return []; }
+    }
+    let savedIds = new Set(loadSavedIds());
 
     function persistSaved() {
-      localStorage.setItem('hks_saved_stays', JSON.stringify([...savedIds]));
+      LS.set('hks_saved_stays', JSON.stringify([...savedIds]));
     }
 
     function haversineKm(lat1, lng1, lat2, lng2) {
@@ -1106,6 +1246,7 @@
 
     function openCard() {
       isCardOpen = true;
+      document.body.classList.add('hks-card-open');
       document.getElementById('mobileDrawer').classList.remove('open');
       document.getElementById('stayCard').classList.remove('hidden');
       updateMobileFabVisibility();
@@ -1113,6 +1254,7 @@
 
     function closeCard() {
       isCardOpen = false;
+      document.body.classList.remove('hks-card-open');
       document.getElementById('stayCard').classList.add('hidden');
       if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
       document.querySelectorAll('.stay-pin').forEach(el => el.classList.remove('active'));
@@ -1139,12 +1281,12 @@
     const SITE_BASE_URL = 'https://ttllout1191-blip.github.io/hidden-korea-stays/';
     let toastTimer = null;
 
-    function showToast(msg) {
+    function showToast(msg, ms) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      toastTimer = setTimeout(() => el.classList.remove('show'), ms || 1800);
     }
 
     async function copyTextFallback(text) {
@@ -1189,7 +1331,7 @@
       const ok = await copyTextFallback(url);
       if (ok) {
         trackEvent('share_stay', { stay_id: st.id, method: 'clipboard' });
-        showToast('Copied!');
+        showToast((UI_TEXT[currentLang] || UI_TEXT.en).copied);
         const btn = document.getElementById('btnShare');
         if (btn) {
           btn.textContent = '✓';
@@ -1261,6 +1403,91 @@
         airportMarkers[ap.code] = m;
       });
     }
+
+    /* ============================================================
+       Representative Landmark Pins (18) — toggle in the top bar, default OFF
+       Clicking a landmark shows its nearest Hidden Korea Stays.
+       ============================================================ */
+    document.getElementById('btnToggleLandmarks').addEventListener('click', () => {
+      showLandmarks = !showLandmarks;
+      updateLandmarkToggleUI();
+      renderLandmarks();
+      if (!showLandmarks) map.closePopup();
+      trackEvent('toggle_landmarks', { on: showLandmarks, lang: currentLang });
+    });
+
+    function updateLandmarkToggleUI() {
+      const t = UI_TEXT[currentLang] || UI_TEXT.en;
+      const btn = document.getElementById('btnToggleLandmarks');
+      if (!btn) return;
+      btn.textContent = showLandmarks ? t.landmarksOn : t.landmarksOff;
+      btn.classList.toggle('active', showLandmarks);
+      btn.setAttribute('aria-pressed', showLandmarks ? 'true' : 'false');
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function landmarkName(lm) { return lm.names[currentLang] || lm.names.en; }
+    function landmarkZoomLabeled() { return map.getZoom() >= 9; }
+
+    function updateLandmarkZoom() {
+      const labeled = landmarkZoomLabeled();
+      document.querySelectorAll('.landmark-pin').forEach(el => el.classList.toggle('icon-only', !labeled));
+    }
+
+    function renderLandmarks() {
+      Object.values(landmarkMarkers).forEach(m => map.removeLayer(m));
+      landmarkMarkers = {};
+      if (!showLandmarks) return;
+      const labeled = landmarkZoomLabeled();
+      LANDMARKS.forEach(lm => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="landmark-pin ${labeled ? '' : 'icon-only'}" data-lm="${lm.id}"><span class="lm-ico">${lm.icon}</span><span class="lm-name">${escHtml(landmarkName(lm))}</span></div>`,
+          iconSize: [0, 0],
+          iconAnchor: [14, 14]
+        });
+        const m = L.marker([lm.lat, lm.lng], { icon, zIndexOffset: 40 }).addTo(map);
+        m.on('click', (ev) => { L.DomEvent.stopPropagation(ev); openLandmarkPopup(lm); });
+        landmarkMarkers[lm.id] = m;
+      });
+    }
+
+    function nearestStaysTo(lm, n) {
+      return stays
+        .map(st => ({ st, km: haversineKm(lm.lat, lm.lng, st.lat, st.lng) }))
+        .sort((a, b) => a.km - b.km)
+        .slice(0, n);
+    }
+
+    function openLandmarkPopup(lm) {
+      const t = UI_TEXT[currentLang] || UI_TEXT.en;
+      const box = document.createElement('div');
+      box.className = 'lm-popup';
+      const nameEl = document.createElement('div');
+      nameEl.className = 'lm-popup-name';
+      nameEl.textContent = `${lm.icon} ${landmarkName(lm)}`;
+      const subEl = document.createElement('div');
+      subEl.className = 'lm-popup-sub';
+      subEl.textContent = t.lmNearby;
+      box.appendChild(nameEl);
+      box.appendChild(subEl);
+      nearestStaysTo(lm, 3).forEach(({ st, km }) => {
+        const d = st.i18n[currentLang] || st.i18n.en;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lm-popup-stay';
+        b.textContent = `#${st.id} ${d.title} · ~${km} km`;
+        b.addEventListener('click', () => { map.closePopup(); selectStay(st.id, true, true); });
+        box.appendChild(b);
+      });
+      L.popup({ maxWidth: 260, autoPanPadding: [24, 90] }).setLatLng([lm.lat, lm.lng]).setContent(box).openOn(map);
+      trackEvent('click_landmark', { landmark_id: lm.id, lang: currentLang });
+    }
+
+    map.on('zoomend', updateLandmarkZoom);
 
     function renderAirportControls(st) {
       const t = UI_TEXT[currentLang];
@@ -1491,10 +1718,27 @@
         });
     }
 
+    function detectInitialLang() {
+      try {
+        const q = new URLSearchParams(window.location.search).get('lang');
+        if (q && UI_TEXT[q]) return q;
+      } catch (e) {}
+      const saved = LS.get(LANG_KEY);
+      if (saved && UI_TEXT[saved]) return saved;
+      const nav = String(navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      if (nav.indexOf('ko') === 0) return 'ko';
+      if (nav.indexOf('zh') === 0) return 'zh';
+      if (nav.indexOf('ja') === 0) return 'ja';
+      return 'en';
+    }
+
     function setLang(lang) {
       currentLang = UI_TEXT[lang] ? lang : 'en';
-      document.documentElement.lang = currentLang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-Hans' : currentLang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === currentLang);
+        b.setAttribute('aria-pressed', b.dataset.lang === currentLang ? 'true' : 'false');
+      });
       const t = UI_TEXT[currentLang];
       document.getElementById('uiSubtitle').textContent = t.subtitle;
       document.getElementById('uiLinktree').textContent = t.linktree;
@@ -1513,17 +1757,34 @@
       document.getElementById('essAiraloSub').textContent = t.essAiraloSub;
       document.getElementById('essSailySub').textContent = t.essSailySub;
       document.getElementById('affNote').textContent = t.affNote;
+      document.getElementById('affNaverNote').textContent = t.affNaverNote;
+      const cNbLang = document.getElementById('cNaverBook');
+      if (cNbLang) {
+        cNbLang.textContent = t.naverBook;
+        cNbLang.classList.toggle('secondary', currentLang !== 'ko');
+      }
+      const nyBtn = document.getElementById('btnNewYearVideo');
+      if (nyBtn) nyBtn.textContent = t.newYearBtn;
       document.getElementById('tabStayBtn').textContent = t.tabStay;
       updateTravelTabLabel();
       updateAirportToggleUI();
+      updateLandmarkToggleUI();
       renderFilters();
       renderAirports();
+      renderLandmarks();
       renderMapAndList(false);
       if (activeId) selectStay(activeId, false, isCardOpen);
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+      btn.addEventListener('click', () => {
+        const prev = currentLang;
+        setLang(btn.dataset.lang);
+        if (currentLang !== prev) {
+          LS.set(LANG_KEY, currentLang);
+          trackEvent('language_change', { from: prev, to: currentLang });
+        }
+      });
     });
 
     function getFilteredStays() {
@@ -1591,12 +1852,16 @@
           const sameKey = (currentRegion === key);
           currentRegion = key;
           renderFilters();
-          renderMapAndList(true);
-          if (!isMobile()) {
+          if (isMobile()) {
+            // Mobile: only open the drawer (never auto-open the card behind it), so the card no longer covers the drawer
+            renderMapAndList(key === 'all');
+            if (key !== 'all') {
+              document.getElementById('mobileDrawer').classList.add('open');
+              updateMobileFabVisibility();
+            }
+          } else {
+            renderMapAndList(true);
             setSideListOpen(sameKey ? !isListOpen : true);
-          } else if (key !== 'all') {
-            document.getElementById('mobileDrawer').classList.add('open');
-            updateMobileFabVisibility();
           }
         });
         bar.appendChild(btn);
@@ -1623,13 +1888,18 @@
       activeId = id;
       const d = st.i18n[currentLang] || st.i18n.en;
 
-      document.getElementById('cImg').src = st.image;
+      const cImg = document.getElementById('cImg');
+      cImg.src = st.image;
+      cImg.alt = d.title;
       document.getElementById('cBadge').textContent = `#${st.id} · ${d.region}`;
       document.getElementById('cDist').textContent = d.distance;
       document.getElementById('cLoc').textContent = `📍 ${d.location}`;
       document.getElementById('cTitle').textContent = d.title;
       document.getElementById('cHighlights').innerHTML = d.highlights.map(h => `<li>${h}</li>`).join('');
-      document.getElementById('cBook').href = st.bookingUrl;
+      const cBook = document.getElementById('cBook');
+      cBook.href = st.bookingUrl;
+      // Trip.com links are affiliate links → disclose with rel="sponsored" (Naver/Klook/Airalo/Saily already carry it)
+      cBook.rel = /(^|\.)trip\.com\//i.test(st.bookingUrl || '') ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
       const cNb = document.getElementById('cNaverBook');
       if (cNb) {
         if (st.naverUrl) { cNb.href = st.naverUrl; cNb.hidden = false; }
@@ -1665,7 +1935,7 @@
       item.dataset.id = st.id;
       const heartMark = savedIds.has(st.id) ? ' ❤️' : '';
       item.innerHTML = `
-        <img src="${st.image}" alt="${d.title}" />
+        <img src="${st.image}" alt="${d.title}" loading="lazy" decoding="async" width="48" height="48" />
         <div class="mini-meta">
           <div class="mini-id">#${st.id} · ${d.region}${heartMark}</div>
           <div class="mini-name">${d.title}</div>
@@ -1722,6 +1992,8 @@
       activeTab = tab;
       document.getElementById('tabStayBtn').classList.toggle('active', tab === 'stay');
       document.getElementById('tabTravelBtn').classList.toggle('active', tab === 'travel');
+      document.getElementById('tabStayBtn').setAttribute('aria-selected', tab === 'stay' ? 'true' : 'false');
+      document.getElementById('tabTravelBtn').setAttribute('aria-selected', tab === 'travel' ? 'true' : 'false');
       document.getElementById('panelStay').classList.toggle('active', tab === 'stay');
       document.getElementById('panelTravel').classList.toggle('active', tab === 'travel');
       trackEvent('switch_tab', { tab, stay_id: activeId || '' });
@@ -1770,7 +2042,7 @@
     document.getElementById('cNaverMap').addEventListener('click', () => trackEvent('click_map', { provider: 'naver', stay_id: activeId || '' }));
     (function () {
       var nb = document.getElementById('cNaverBook');
-      if (nb) nb.addEventListener('click', () => trackEvent('click_naver_book', { stay_id: activeId || '' }));
+      if (nb) nb.addEventListener('click', () => trackEvent('click_naver_book', { stay_id: activeId || '', lang: currentLang }));
       var bl = document.getElementById('hksBlogLink');
       if (bl) bl.addEventListener('click', () => trackEvent('click_blog_guide', { stay_id: activeId || '' }));
       var bb = document.getElementById('hksBrandBadge');
@@ -1783,46 +2055,76 @@
 
     window.addEventListener('resize', updateMobileFabVisibility);
 
-    fetch('stays.json')
-      .then(r => r.json())
-      .then(data => {
-        stays = data;
-        // Support deep-link ?stay=004 (or ?stay=4)
-        const params = new URLSearchParams(window.location.search);
-        const paramStay = (params.get('stay') || '').replace(/^#/, '').padStart(3, '0');
-        const matched = stays.find(s => s.id === paramStay);
+    let staysRetryUsed = false;
+    function updateCanonical(query) {
+      const link = document.querySelector('link[rel="canonical"]');
+      if (link) link.href = SITE_BASE_URL + (query || '');
+    }
+    function loadStays() {
+      fetch('stays.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => {
+          if (!Array.isArray(data)) throw new Error('bad stays.json');
+          stays = data;
+          // Support deep-link ?stay=004 (or ?stay=4) and remember the chosen language
+          const params = new URLSearchParams(window.location.search);
+          const paramStay = (params.get('stay') || '').replace(/^#/, '').padStart(3, '0');
+          const matched = stays.find(s => s.id === paramStay);
 
-        setLang('en');
-        if (matched) {
-          selectStay(matched.id, true, true);
-        } else {
-          // Keep both the stay list and detail card closed by default so the Korea map is clean & uncluttered!
-          setSideListOpen(false);
-          closeCard();
-        }
-      });
+          setLang(detectInitialLang());
+          if (matched) {
+            updateCanonical(`?stay=${matched.id}`);
+            selectStay(matched.id, true, true);
+          } else {
+            // Keep both the stay list and detail card closed by default so the Korea map is clean & uncluttered!
+            setSideListOpen(false);
+            closeCard();
+          }
+        })
+        .catch(() => {
+          // One retry (handles a transient fetch stall), then a clear message instead of an empty map.
+          if (!staysRetryUsed) { staysRetryUsed = true; setTimeout(loadStays, 1200); return; }
+          showToast((UI_TEXT[currentLang] || UI_TEXT.en).loadError, 4000);
+        });
+    }
+    loadStays();
 
-    // ── 2027 New Year greeting modal ──
-    // Auto-expires 2027-01-03 23:59:59 KST, skipped for ?stay= deep links, remembers close in localStorage.
+    // ── 2027 New Year greeting modal + 🎉 replay button (footer) ──
+    // Auto-expires 2027-01-03 23:59:59 KST; auto-shows only on first visit (not on ?stay= deep links).
+    // The 1.58MB video + poster are injected only when the modal is actually opened (no initial download).
     (function initNewYear2027() {
       try {
         var EXPIRES_AT = Date.parse('2027-01-03T23:59:59+09:00');
-        if (!(Date.now() < EXPIRES_AT)) return;
-        var qp = new URLSearchParams(window.location.search);
-        if (qp.has('stay')) return;
         var KEY = 'hks_ny2027_dismissed_v2'; // v2: video greeting replaced the static image
-        try { if (localStorage.getItem(KEY)) return; } catch (e) {}
         var backdrop = document.getElementById('ny27Backdrop');
         var card = document.getElementById('ny27Card');
         var closeBtn = document.getElementById('ny27Close');
         var video = document.getElementById('ny27Video');
         var soundBtn = document.getElementById('ny27Sound');
+        var replayBtn = document.getElementById('btnNewYearVideo');
         if (!backdrop || !closeBtn) return;
+        if (!(Date.now() < EXPIRES_AT)) {
+          // Expired: hide the replay button too and never load the video.
+          if (replayBtn) replayBtn.hidden = true;
+          return;
+        }
+        if (replayBtn) replayBtn.hidden = false;
         function setSoundUI(on) {
           if (!soundBtn) return;
           soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
           soundBtn.setAttribute('aria-label', on ? 'Mute sound' : 'Turn sound on');
           soundBtn.textContent = on ? '🔇 Mute' : '🔊 Sound On';
+        }
+        function ensureVideoLoaded() {
+          if (!video) return;
+          if (video.getAttribute('data-loaded') === '1') return;
+          if (video.dataset.poster) video.poster = video.dataset.poster;
+          if (video.dataset.src) {
+            video.preload = 'auto';
+            video.src = video.dataset.src;
+            try { video.load(); } catch (e) {}
+          }
+          video.setAttribute('data-loaded', '1');
         }
         function playMuted() {
           if (!video) return;
@@ -1830,7 +2132,7 @@
           try { var p = video.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
         }
         function close() {
-          try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+          LS.set(KEY, String(Date.now()));
           backdrop.hidden = true;
           if (video) { try { video.pause(); video.muted = true; } catch (e) {} }
           setSoundUI(false);
@@ -1838,8 +2140,17 @@
           if (typeof trackEvent === 'function') trackEvent('newyear2027_close');
         }
         function onKey(e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); } }
+        function open(reason) {
+          ensureVideoLoaded();
+          backdrop.hidden = false;
+          playMuted();
+          document.addEventListener('keydown', onKey);
+          try { if (card) card.focus({ preventScroll: true }); } catch (e) {}
+          if (typeof trackEvent === 'function') trackEvent(reason === 'replay' ? 'newyear2027_replay' : 'newyear2027_view');
+        }
         backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
         closeBtn.addEventListener('click', close);
+        if (replayBtn) replayBtn.addEventListener('click', function () { open('replay'); });
         if (soundBtn && video) {
           soundBtn.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -1858,11 +2169,14 @@
             if (soundBtn) soundBtn.style.display = 'none';
           });
         }
-        backdrop.hidden = false;
-        playMuted();
-        document.addEventListener('keydown', onKey);
-        try { if (card) card.focus({ preventScroll: true }); } catch (e) {}
-        if (typeof trackEvent === 'function') trackEvent('newyear2027_view');
+        // Auto-show rules: skip ?stay= deep links and anyone who already closed it.
+        var qp = new URLSearchParams(window.location.search);
+        var dismissed = !!LS.get(KEY);
+        if (!qp.has('stay') && !dismissed) {
+          open('auto');
+        } else {
+          setSoundUI(false);
+        }
       } catch (e) {}
     })();
   </script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ttllout1191-blip.github.io/hidden-korea-stays/sitemap.xml
