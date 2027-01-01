@@ -253,6 +253,9 @@
     .card-scroll { overflow-y: auto; flex: 1; min-height: 0; }
     .card-scroll::-webkit-scrollbar { width: 5px; }
     .card-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    /* Mobile route mini bar (B): hidden on desktop and on the normal full card */
+    .card-mini-bar { display: none; }
+    #btnShowRouteMap { display: none; }
 
     .card-img-wrap { position: relative; height: 170px; overflow: hidden; flex-shrink: 0; }
     .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -564,6 +567,34 @@
         max-height: calc(100vh - 100px - env(safe-area-inset-bottom));
         max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
       }
+      /* B안: '지도에서 동선 보기' → 카드가 하단 한 줄 미니바로 접히고 지도·동선이 화면을 채움 */
+      #btnShowRouteMap {
+        display: inline-flex; width: 100%; margin-top: 0; justify-content: center; align-items: center; gap: 5px;
+        border: 1px solid var(--border); background: var(--surface); color: var(--airport-active);
+        border-radius: 9px; padding: 7px 8px; font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+      }
+      #btnShowRouteMap:active { background: var(--surface-2); }
+      body.hks-card-mini .stay-card {
+        max-height: none; border-radius: 16px;
+        background: #2c241b; border-color: #3a2e23;
+      }
+      body.hks-card-mini .stay-card .card-scroll,
+      body.hks-card-mini .stay-card .card-footer { display: none; }
+      body.hks-card-mini .card-mini-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 9px 10px 9px 14px; min-height: 54px; background: #2c241b; color: #fdfaf5;
+      }
+      .card-mini-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .card-mini-top { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 10.5px; font-weight: 700; line-height: 1.2; }
+      #cMiniId { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f4c777; }
+      #cMiniKm { flex: 0 0 auto; white-space: nowrap; color: #cfe3f5; }
+      #cMiniTitle { font-size: 13px; font-weight: 700; line-height: 1.25; color: #fdfaf5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #btnExpandCard {
+        flex-shrink: 0; white-space: nowrap; min-height: 36px; padding: 8px 12px; border-radius: 999px;
+        border: 1px solid rgba(253,250,245,0.4); background: rgba(253,250,245,0.12); color: #fdfaf5;
+        font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+      }
+      #btnExpandCard:active { background: rgba(253,250,245,0.22); }
       .card-img-wrap { height: 136px; }
       .stay-card.has-wx .card-img-wrap { height: 104px; }
       .card-body { padding: 11px 14px 10px; }
@@ -730,6 +761,17 @@
 
   <!-- Stay Detail Card -->
   <div class="stay-card hidden" id="stayCard">
+    <!-- Mobile-only one-line mini bar (shown when body.hks-card-mini) -->
+    <div class="card-mini-bar" id="cardMiniBar">
+      <div class="card-mini-info">
+        <div class="card-mini-top">
+          <span id="cMiniId">#001 · Seoul</span>
+          <span id="cMiniKm">ICN → ~48 km</span>
+        </div>
+        <div id="cMiniTitle">Stay Title</div>
+      </div>
+      <button id="btnExpandCard" type="button">▲ Details</button>
+    </div>
     <div class="card-scroll">
       <div class="card-img-wrap">
         <img id="cImg" alt="Stay photo" loading="lazy" decoding="async" />
@@ -763,6 +805,7 @@
               <button class="ap-quick" id="btnQuickICN">ICN</button>
               <button class="ap-quick" id="btnQuickNearest">Nearest</button>
             </div>
+            <button id="btnShowRouteMap" type="button">🗺️ View Route on Map</button>
             <div class="transit-rows">
               <div class="transit-row">
                 <span class="transit-label" id="uiLblPublic">🚇 Transit</span>
@@ -919,6 +962,8 @@
         linktree: '🔗 Linktree ↗',
         naverMap: '📍 Naver Map ↗',
         googleMap: '🗺️ Google Maps ↗',
+        routeMapBtn: '🗺️ View Route on Map',
+        expandCard: '▲ Details',
         transitTitle: '✈️ Arrival Airport',
         grpIntl: 'International Hubs',
         grpDom: 'Domestic / Regional Airports',
@@ -981,6 +1026,8 @@
         linktree: '🔗 Linktree ↗',
         naverMap: '📍 Naver 地图 ↗',
         googleMap: '🗺️ 谷歌地图 ↗',
+        routeMapBtn: '🗺️ 在地图上看路线',
+        expandCard: '▲ 展开卡片',
         transitTitle: '✈️ 选择抵达机场',
         grpIntl: '主要国际机场',
         grpDom: '韩国国内/地方机场',
@@ -1043,6 +1090,8 @@
         linktree: '🔗 Linktree ↗',
         naverMap: '📍 Naver Map ↗',
         googleMap: '🗺️ Google Map ↗',
+        routeMapBtn: '🗺️ 地図でルートを見る',
+        expandCard: '▲ カードを開く',
         transitTitle: '✈️ 到着空港を選択',
         grpIntl: '主要国際空港',
         grpDom: '韓国国内・地方空港',
@@ -1105,6 +1154,8 @@
         linktree: '🔗 Linktree ↗',
         naverMap: '📍 네이버지도 ↗',
         googleMap: '🗺️ 구글맵 ↗',
+        routeMapBtn: '🗺️ 지도에서 동선 보기',
+        expandCard: '▲ 카드 펼치기',
         transitTitle: '✈️ 출발 공항 선택',
         grpIntl: '주요 국제공항',
         grpDom: '국내선·지방 공항',
@@ -1167,6 +1218,7 @@
     let routeLine = null;
     let activeId = null;
     let isCardOpen = false;
+    let isCardMini = false; // mobile only: detail card collapsed into the bottom one-line route bar
     let showAirports = true;
     let showLandmarks = false; // landmark pins start OFF so the first map view stays clean
     let selectedAirport = 'ICN';
@@ -1281,6 +1333,15 @@
       };
     }
 
+    // Mobile B: collapse the card to the one-line mini bar so the airport→stay route stays visible on the map
+    function setCardMini(mini) {
+      const next = !!mini && isMobile();
+      const changed = next !== isCardMini;
+      isCardMini = next;
+      document.body.classList.toggle('hks-card-mini', isCardMini);
+      if (changed && isCardOpen && activeId) updateRouteAndTransit(true);
+    }
+
     function openCard() {
       isCardOpen = true;
       document.body.classList.add('hks-card-open');
@@ -1291,6 +1352,7 @@
     function closeCard() {
       isCardOpen = false;
       document.body.classList.remove('hks-card-open');
+      setCardMini(false); // isCardOpen is already false → no refit here
       document.getElementById('stayCard').classList.add('hidden');
       if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
       document.querySelectorAll('.stay-pin').forEach(el => el.classList.remove('active'));
@@ -1300,8 +1362,15 @@
     }
 
     document.getElementById('btnCloseCard').addEventListener('click', closeCard);
+    document.getElementById('btnShowRouteMap').addEventListener('click', () => {
+      if (!isMobile()) return;
+      setCardMini(true);
+      trackEvent('show_route_map', { stay_id: activeId || '', lang: currentLang });
+    });
+    document.getElementById('btnExpandCard').addEventListener('click', () => setCardMini(false));
     map.on('click', () => {
       if (!isMobile()) return;
+      if (isCardOpen && isCardMini) return; // mini bar: tapping the map keeps the route on screen
       if (isCardOpen) closeCard();
       if (isListVisible) setListVisible(false, { silent: true });
     });
@@ -1560,6 +1629,7 @@
 
       const km = haversineKm(ap.lat, ap.lng, st.lat, st.lng);
       document.getElementById('cRouteKm').textContent = `${ap.code} → #${st.id} · ~${km} km`;
+      document.getElementById('cMiniKm').textContent = `${ap.code} → ~${km} km`;
 
       const tr = buildDynamicTransit(ap, st, currentLang);
       document.getElementById('cPublic').textContent = tr.public;
@@ -1577,16 +1647,28 @@
       }
 
       if (fly) {
-        const padTL = [30, 150];
-        const padBR = isMobile() ? [30, 320] : [430, 80];
+        const p = routeFitPadding();
         map.fitBounds(L.latLngBounds([[ap.lat, ap.lng], [st.lat, st.lng]]), {
-          paddingTopLeft: padTL,
-          paddingBottomRight: padBR,
+          paddingTopLeft: p.tl,
+          paddingBottomRight: p.br,
           maxZoom: 10,
           animate: true,
           duration: 0.7
         });
       }
+    }
+
+    // Mobile fit padding follows whatever actually covers the map (header, full card or mini bar).
+    // Desktop padding is unchanged. The clamp keeps a positive inner box for Leaflet when the
+    // full card is open (not mini) and covers almost the whole map.
+    function routeFitPadding() {
+      if (!isMobile()) return { tl: [30, 150], br: [430, 80] };
+      const mr = document.getElementById('map').getBoundingClientRect();
+      const top = Math.max(10, Math.round(66 - mr.top) + 8); // below the 56px header
+      const el = isCardMini ? document.getElementById('cardMiniBar') : document.getElementById('stayCard');
+      const bottomRaw = Math.max(70, Math.round(mr.bottom - el.getBoundingClientRect().top) + 10);
+      const maxBottom = Math.max(70, Math.round(mr.height) - top - 120);
+      return { tl: [24, top], br: [24, Math.min(bottomRaw, maxBottom)] };
     }
 
     /* ============================================================
@@ -1780,6 +1862,8 @@
       document.getElementById('uiLblCar').textContent = t.lblCar;
       document.getElementById('cNaverMap').textContent = t.naverMap;
       document.getElementById('cGoogleMap').textContent = t.googleMap;
+      document.getElementById('btnShowRouteMap').textContent = t.routeMapBtn;
+      document.getElementById('btnExpandCard').textContent = t.expandCard;
       document.getElementById('cBook').textContent = t.book;
       document.getElementById('cYt').textContent = t.watch;
       document.getElementById('uiEssTitle').textContent = t.essTitle;
@@ -1991,6 +2075,8 @@
       cImg.src = st.image;
       cImg.alt = d.title;
       document.getElementById('cBadge').textContent = `#${st.id} · ${d.region}`;
+      document.getElementById('cMiniId').textContent = `#${st.id} · ${d.region}`;
+      document.getElementById('cMiniTitle').textContent = d.title;
       document.getElementById('cDist').textContent = d.distance;
       document.getElementById('cLoc').textContent = `📍 ${d.location}`;
       document.getElementById('cTitle').textContent = d.title;
@@ -2159,6 +2245,7 @@
         syncListUI();
         requestAnimationFrame(() => {
           map.invalidateSize();
+          if (!m && isCardMini) setCardMini(false); // back on desktop: drop the mobile mini bar
           if (m && isListVisible && !isCardOpen) fitMapToVisibleBand();
         });
       }
