@@ -3199,5 +3199,168 @@
         }
       }
     ]
+  },
+  {
+    "id": "021",
+    "regionKey": "nearseoul",
+    "nearestAirport": "ICN",
+    "lat": 37.4285441,
+    "lng": 126.434345,
+    "image": "images/stay_021.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/e95M9DEAR9E",
+    "bookingUrl": "https://www.trip.com/hotels/incheon-hotel-detail-1460411/nest-hotel-a-member-of-design-hotels/?Allianceid=11713843&SID=338329916&trip_sub1=hks_021",
+    "i18n": {
+      "en": {
+        "region": "Incheon (Near Seoul)",
+        "title": "Heated Infinity Pool 15 Minutes From the Airport",
+        "location": "Yeongjongdo, Incheon",
+        "distance": "10–15 min by free shuttle from ICN Terminal 1",
+        "highlights": [
+          "The Strand: 25m outdoor infinity pool — heated, open 365 days",
+          "Pool costs extra (paid on site) · kids pool closed in winter",
+          "370 rooms, all with a balcony · Korea's first Design Hotels member",
+          "AI-generated visuals, not actual footage · Rates vary · Pool costs extra"
+        ],
+        "transit": {
+          "public": "Free ICN T1 shuttle (1F, 14C) — about 10–15 min",
+          "taxi": "About 17 min by car from ICN T1 (8.4 km)",
+          "car": "19-5 Yeongjonghaeannam-ro, Jung-gu, Incheon"
+        }
+      },
+      "ko": {
+        "region": "인천(공항권)",
+        "title": "인천공항 15분, 365일 야외 인피니티 온수풀",
+        "location": "인천 중구 영종해안남로 19-5 (영종도 남쪽 해안)",
+        "distance": "인천공항 T1 무료셔틀 10~15분",
+        "highlights": [
+          "25m 야외 인피니티 온수풀 연중 365일 운영",
+          "수영장은 별도 유료(현장결제) · 키즈풀 동절기 미운영",
+          "370실 전 객실 발코니 · Design Hotels 멤버",
+          "AI 생성 영상(실제 촬영 아님) · 요금 변동 가능 · 수영장 별도 유료"
+        ],
+        "transit": {
+          "public": "인천공항 T1 무료셔틀(1F 14C) 약 10~15분",
+          "taxi": "인천공항 T1에서 차로 약 17분(8.4km)",
+          "car": "인천 중구 영종해안남로 19-5"
+        }
+      },
+      "ja": {
+        "region": "仁川（空港エリア）",
+        "title": "仁川空港から15分・365日営業の屋外インフィニティ温水プール",
+        "location": "仁川 中区 永宗海岸南路19-5（永宗島の南海岸）",
+        "distance": "仁川空港第1ターミナルから無料シャトルで10〜15分",
+        "highlights": [
+          "The Strand：25mの屋外インフィニティ温水プール・365日営業",
+          "プールは別料金（現地払い）・キッズプールは冬季休業",
+          "全370室バルコニー付き・韓国初のDesign Hotelsメンバー",
+          "AI生成ビジュアル（実際の映像ではありません）・料金は変動します・プールは別料金"
+        ],
+        "transit": {
+          "public": "仁川空港第1ターミナル無料シャトル（1F・14C）約10〜15分",
+          "taxi": "仁川空港第1ターミナルから車で約17分（8.4km）",
+          "car": "仁川 中区 永宗海岸南路19-5"
+        }
+      },
+      "zh": {
+        "region": "仁川（机场圈）",
+        "title": "距仁川机场15分钟 · 全年365天开放的户外无边温水泳池",
+        "location": "仁川 中区 永宗海岸南路19-5（永宗岛南海岸）",
+        "distance": "仁川机场T1免费班车10–15分钟",
+        "highlights": [
+          "The Strand：25米户外无边温水泳池 · 全年365天开放",
+          "泳池需另付费（现场支付）· 儿童池冬季停用",
+          "370间客房全部带阳台 · 韩国首家Design Hotels成员",
+          "AI生成画面（非实拍）· 价格会变动 · 泳池需另付费"
+        ],
+        "transit": {
+          "public": "仁川机场T1免费班车（1F 14C）约10–15分钟",
+          "taxi": "距仁川机场T1驾车约17分钟（8.4公里）",
+          "car": "仁川中区永宗海岸南路19-5"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "✈️",
+        "queryKo": "인천공항 제1여객터미널",
+        "queryEn": "Incheon International Airport Terminal 1",
+        "i18n": {
+          "en": {
+            "name": "ICN Terminal 1",
+            "dist": "≈2.6 km (straight line) · shuttle 10–15 min",
+            "tip": "Free hotel shuttle from 1F, stop 14C — Incheon Airport Terminal 1"
+          },
+          "zh": {
+            "name": "仁川机场T1航站楼",
+            "dist": "约2.6公里（直线）· 班车10–15分钟",
+            "tip": "T1 1层14C乘车 — 酒店免费班车10–15分钟"
+          },
+          "ja": {
+            "name": "仁川空港 第1ターミナル",
+            "dist": "約2.6km（直線）・シャトル10〜15分",
+            "tip": "第1ターミナル1F・14C乗り場から無料シャトルで10〜15分"
+          },
+          "ko": {
+            "name": "인천공항 제1여객터미널",
+            "dist": "약 2.6km (직선) · 셔틀 10~15분",
+            "tip": "1터미널 1F 14C 승차 — 호텔 무료 셔틀 10~15분"
+          }
+        }
+      },
+      {
+        "icon": "🏖️",
+        "queryKo": "을왕리해수욕장",
+        "queryEn": "Eulwangri Beach Incheon",
+        "i18n": {
+          "en": {
+            "name": "Eulwangri Beach",
+            "dist": "≈5.7 km (straight line)",
+            "tip": "Yeongjongdo's west-coast beach — sunset sea views"
+          },
+          "zh": {
+            "name": "乙旺里海水浴场",
+            "dist": "约5.7公里（直线）",
+            "tip": "永宗岛西海岸海滩 — 日落海景"
+          },
+          "ja": {
+            "name": "乙旺里海水浴場（ウルワンリ）",
+            "dist": "約5.7km（直線）",
+            "tip": "永宗島の西海岸ビーチ — 夕日の海景色"
+          },
+          "ko": {
+            "name": "을왕리해수욕장",
+            "dist": "약 5.7km (직선)",
+            "tip": "영종도 서해 해변 — 노을 바다"
+          }
+        }
+      },
+      {
+        "icon": "🛫",
+        "queryKo": "인천공항 제2여객터미널",
+        "queryEn": "Incheon International Airport Terminal 2",
+        "i18n": {
+          "en": {
+            "name": "ICN Terminal 2",
+            "dist": "About 20 min by shuttle",
+            "tip": "Incheon Airport Terminal 2 — check the hotel's T2 shuttle timetable"
+          },
+          "zh": {
+            "name": "仁川机场T2航站楼",
+            "dist": "班车约20分钟",
+            "tip": "仁川机场第二航站楼 — 请查看酒店T2班车时刻表"
+          },
+          "ja": {
+            "name": "仁川空港 第2ターミナル",
+            "dist": "シャトル約20分",
+            "tip": "第2ターミナル — ホテルのT2シャトル時刻表をご確認ください"
+          },
+          "ko": {
+            "name": "인천공항 제2여객터미널",
+            "dist": "셔틀 약 20분",
+            "tip": "2터미널 — 호텔 T2 셔틀 시간표 확인"
+          }
+        }
+      }
+    ]
   }
 ]
