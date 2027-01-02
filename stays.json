@@ -3362,5 +3362,168 @@
         }
       }
     ]
+  },
+  {
+    "id": "022",
+    "regionKey": "gyeongju",
+    "nearestAirport": "ICN",
+    "lat": 37.0788401,
+    "lng": 129.2833157,
+    "image": "images/stay_022.jpg",
+    "youtubeUrl": "https://www.youtube.com/shorts/hF0in4rPGXk",
+    "bookingUrl": "https://www.trip.com/hotels/uljin-gun-hotel-detail-9832865/dukgu-oncheon-hotel/?Allianceid=11713843&SID=338329916&trip_sub1=hks_022",
+    "i18n": {
+      "en": {
+        "region": "Gyeongsangbuk-do",
+        "title": "Snowy Valley Hot Spring · Indoor Bathhouse Until 22:00",
+        "location": "Deokgu Valley, Buk-myeon, Uljin, Gyeongsangbuk-do",
+        "distance": "About 4h by car from Seoul · about 3h 40m from Busan",
+        "highlights": [
+          "Indoor main bathhouse (dae-oncheonjang): 06:00–22:00",
+          "Spa World with the outdoor bath: 10:00–19:00 weekdays · 10:00–20:00 weekends & public holidays — hours can change in January, check the hotel's notice",
+          "Deokgu Valley stream right beside the resort — snowy mountains and rooftops in winter",
+          "AI-generated visuals, not actual footage · Rates vary"
+        ],
+        "transit": {
+          "public": "ICN Airport → Cheongnyangni Stn → KTX to Mukho → Donghae Line to Heungbu → bus to Deokgu Oncheon (about 7h 20m)",
+          "taxi": "About 4h 15m by car from ICN (about 367 km) · about 15 min from Heungbu Stn (about 9 km)",
+          "car": "About 4h 15m from ICN (about 367 km) · about 4h from Seoul (about 320 km) · about 3h 40m from Busan (about 266 km) · free parking for 2,000+ cars"
+        }
+      },
+      "ko": {
+        "region": "경북",
+        "title": "눈 덮인 계곡 속 온천 호텔 · 실내 대온천장 밤 10시까지",
+        "location": "경북 울진군 북면 덕구온천로 924 (덕구계곡)",
+        "distance": "서울 차 4시간 · 부산 차 3시간 40분",
+        "highlights": [
+          "실내 대온천장 06:00~22:00",
+          "스파월드(노천온천 포함) 10:00~19:00 평일 · 10:00~20:00 주말·공휴일 — 1월 운영시간은 변동될 수 있어 호텔 공지 확인",
+          "덕구계곡이 리조트 바로 옆 — 겨울엔 산과 지붕이 눈으로 덮여요",
+          "AI 생성 영상(실제 촬영 아님) · 요금 변동 가능"
+        ],
+        "transit": {
+          "public": "인천공항 → 청량리역 → KTX 묵호 → 동해선 흥부역 → 덕구온천행 버스 (약 7시간 20분)",
+          "taxi": "인천공항에서 차로 약 4시간 15분(약 367km) · 흥부역에서 약 15분(약 9km)",
+          "car": "인천공항에서 약 4시간 15분(약 367km) · 서울에서 약 4시간(약 320km) · 부산에서 약 3시간 40분(약 266km) · 무료 주차 2,000여 대"
+        }
+      },
+      "ja": {
+        "region": "慶尚北道",
+        "title": "雪の渓谷に湧く温泉ホテル・屋内大温泉場は22時まで",
+        "location": "慶尚北道 蔚珍（ウルチン）郡 北面 徳求温泉路 924（徳求渓谷）",
+        "distance": "ソウルから車約4時間・釜山から車約3時間40分",
+        "highlights": [
+          "屋内大温泉場（テオンチョンジャン）06:00〜22:00",
+          "スパワールド（露天風呂含む）平日10:00〜19:00・週末と祝日10:00〜20:00 — 1月は変更の場合あり、ホテルの案内を確認",
+          "徳求渓谷がリゾートのすぐ隣 — 冬は山も屋根も雪化粧",
+          "AI生成ビジュアル（実際の映像ではありません）・料金は変動します"
+        ],
+        "transit": {
+          "public": "仁川空港 → 清凉里駅 → KTXで墨湖（ムクホ） → 東海線で興富（フンブ） → 徳求温泉行きバス（約7時間20分）",
+          "taxi": "仁川空港から車で約4時間15分（約367km）・興富駅から約15分（約9km）",
+          "car": "仁川空港から約4時間15分（約367km）・ソウルから約4時間（約320km）・釜山から約3時間40分（約266km）・無料駐車場2,000台以上"
+        }
+      },
+      "zh": {
+        "region": "庆尚北道",
+        "title": "雪谷温泉酒店 · 室内大温泉场营业至22点",
+        "location": "庆尚北道 蔚珍郡 北面 德求温泉路 924（德求溪谷）",
+        "distance": "首尔驾车约4小时 · 釜山驾车约3小时40分",
+        "highlights": [
+          "室内大温泉场 06:00–22:00",
+          "Spa World（含露天温泉）平日 10:00–19:00 · 周末及公休日 10:00–20:00 — 1月营业时间可能调整，请查看酒店公告",
+          "德求溪谷就在度假村旁 — 冬季群山与屋顶银装素裹",
+          "AI生成画面（非实拍）· 价格会变动"
+        ],
+        "transit": {
+          "public": "仁川机场 → 清凉里站 → KTX至墨湖 → 东海线至兴富 → 德求温泉巴士（约7小时20分）",
+          "taxi": "仁川机场驾车约4小时15分（约367公里）· 兴富站出发约15分钟（约9公里）",
+          "car": "仁川机场出发约4小时15分（约367公里）· 首尔出发约4小时（约320公里）· 釜山出发约3小时40分（约266公里）· 免费停车2,000余辆"
+        }
+      }
+    },
+    "nearbySpots": [
+      {
+        "icon": "🏞️",
+        "queryKo": "덕구계곡",
+        "queryEn": "Deokgu Valley Uljin",
+        "i18n": {
+          "en": {
+            "name": "Deokgu Valley",
+            "dist": "≈0.2 km (straight line)",
+            "tip": "Snowy valley stream right beside the resort — a quiet winter walk"
+          },
+          "zh": {
+            "name": "德求溪谷",
+            "dist": "约0.2公里（直线）",
+            "tip": "度假村旁的雪谷溪流 — 冬日静谧散步道"
+          },
+          "ja": {
+            "name": "徳求渓谷（トックケゴク）",
+            "dist": "約0.2km（直線）",
+            "tip": "リゾートすぐ隣の雪の渓谷 — 静かな冬の散歩道"
+          },
+          "ko": {
+            "name": "덕구계곡",
+            "dist": "약 0.2km (직선)",
+            "tip": "리조트 바로 옆 눈 덮인 계곡 — 조용한 겨울 산책로"
+          }
+        }
+      },
+      {
+        "icon": "🏯",
+        "queryKo": "불영사",
+        "queryEn": "Bulyeongsa Temple Uljin",
+        "i18n": {
+          "en": {
+            "name": "Bulyeongsa Temple",
+            "dist": "≈15 km (straight line)",
+            "tip": "Historic temple at the foot of Bulyeongsa Valley"
+          },
+          "zh": {
+            "name": "佛影寺",
+            "dist": "约15公里（直线）",
+            "tip": "佛影寺溪谷入口处的古刹"
+          },
+          "ja": {
+            "name": "仏影寺（プルリョンサ）",
+            "dist": "約15km（直線）",
+            "tip": "仏影寺渓谷の麓に佇む古刹"
+          },
+          "ko": {
+            "name": "불영사",
+            "dist": "약 15km (직선)",
+            "tip": "불영사계곡 입구의 고찰"
+          }
+        }
+      },
+      {
+        "icon": "🕳️",
+        "queryKo": "성류굴",
+        "queryEn": "Seongnyugul Cave Uljin",
+        "i18n": {
+          "en": {
+            "name": "Seongnyugul Cave",
+            "dist": "≈16 km (straight line)",
+            "tip": "Natural limestone cave with an underground lake"
+          },
+          "zh": {
+            "name": "圣留窟",
+            "dist": "约16公里（直线）",
+            "tip": "拥有地下湖的天然石灰岩溶洞"
+          },
+          "ja": {
+            "name": "聖留窟（ソンニュグル）",
+            "dist": "約16km（直線）",
+            "tip": "地下湖を抱える天然の石灰岩洞窟"
+          },
+          "ko": {
+            "name": "성류굴",
+            "dist": "약 16km (직선)",
+            "tip": "지하호가 있는 천연 석회암 동굴"
+          }
+        }
+      }
+    ]
   }
 ]
