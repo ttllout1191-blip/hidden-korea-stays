@@ -851,16 +851,16 @@
             <button type="button" class="v3d-entry" id="v3dEntry" aria-expanded="false" aria-controls="v3dViewer">
               <span class="v3d-entry-ico" aria-hidden="true">🧊</span>
               <span class="v3d-entry-txt">
-                <span class="v3d-entry-title" id="v3dEntryTitle">3D 배치 예시 둘러보기 · 공식 평면도 아님</span>
+                <span class="v3d-entry-title" id="v3dEntryTitle">공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)</span>
                 <span class="v3d-entry-sub"><span id="v3dEntrySub">눌러서 활성화</span><span class="v3d-entry-meta" id="v3dEntryMeta"> · 기본 0KB · 누른 뒤에만 로드</span></span>
               </span>
               <span class="v3d-entry-chev" aria-hidden="true">›</span>
             </button>
             <div class="v3d-viewer" id="v3dViewer" hidden>
-              <div class="v3d-stage" id="v3dStage" role="img" aria-label="3D 배치 예시 · 공식 평면도 아님">
+              <div class="v3d-stage" id="v3dStage" role="img" aria-label="공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)">
                 <div class="v3d-canvas-host"></div>
                 <div class="v3d-top">
-                  <div class="v3d-chip"><b id="v3dChipTitle">3D 배치 예시 · 공식 평면도 아님</b><span id="v3dHint">드래그 회전 · 핀치/휠 확대</span></div>
+                  <div class="v3d-chip"><b id="v3dChipTitle">공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)</b><span id="v3dHint">드래그 회전 · 핀치/휠 확대</span></div>
                   <button type="button" class="v3d-close" id="v3dClose">✕&nbsp;<span id="v3dCloseTxt">닫기 / 절전</span></button>
                 </div>
                 <div class="v3d-loading" id="v3dLoading"><span class="v3d-spin" aria-hidden="true"></span><span id="v3dLoadingTxt">3D 불러오는 중…</span></div>
@@ -2328,10 +2328,10 @@
     const V3D_SCRIPT_SRC = 'assets/room3d/viewer3d.js';
     const V3D_FALLBACK_SVG = 'assets/room3d/room3d_019_v2.svg';
     const V3D_UI = {
-      ko: { entryTitle: '3D 배치 예시 둘러보기 · 공식 평면도 아님', entrySub: '눌러서 활성화', entryMeta: ' · 기본 0KB · 누른 뒤에만 로드', chip: '3D 배치 예시 · 공식 평면도 아님', hint: '드래그로 좌우 회전', close: '닫기 / 절전', loading: '3D 불러오는 중…', presets: { overview: '전체', room: '객실', tub: '히노끼탕' }, fallback: '이 기기에서는 3D를 표시할 수 없어요. 2D 배치 예시로 보여드릴게요.', fallbackLink: '2D 배치 예시 보기', fallbackAlt: '#019 이제 부산 2D 배치 예시 · 공식 평면도 아님' },
-      en: { entryTitle: 'Explore 3D layout example · not an official floor plan', entrySub: 'Tap to activate', entryMeta: ' · 0KB by default · loads only after tap', chip: '3D layout example · not an official floor plan', hint: 'Drag to rotate', close: 'Close / Sleep', loading: 'Loading 3D…', presets: { overview: 'Overview', room: 'Room', tub: 'Hinoki tub' }, fallback: '3D cannot be shown on this device. Here is the 2D layout example instead.', fallbackLink: 'View 2D layout example', fallbackAlt: '#019 Ije Busan 2D layout example · not an official floor plan' },
-      ja: { entryTitle: '3Dレイアウト例を見る · 公式図面ではありません', entrySub: 'タップして起動', entryMeta: ' · 通常0KB · タップ後のみ読込', chip: '3Dレイアウト例 · 公式図面ではありません', hint: 'ドラッグで左右回転', close: '閉じる / スリープ', loading: '3Dを読み込み中…', presets: { overview: '全体', room: '客室', tub: 'ヒノキ風呂' }, fallback: 'この端末では3Dを表示できません。2Dレイアウト例をご覧ください。', fallbackLink: '2Dレイアウト例を見る', fallbackAlt: '#019 イジェ釜山 2Dレイアウト例 · 公式図面ではありません' },
-      zh: { entryTitle: '查看 3D 布局示例 · 非官方平面图', entrySub: '点击激活', entryMeta: ' · 默认 0KB · 点击后才加载', chip: '3D 布局示例 · 非官方平面图', hint: '拖动左右旋转', close: '关闭 / 休眠', loading: '正在加载 3D…', presets: { overview: '全景', room: '客房', tub: '桧木浴池' }, fallback: '此设备无法显示 3D。请查看 2D 布局示例。', fallbackLink: '查看 2D 布局示例', fallbackAlt: '#019 伊济釜山 2D 布局示例 · 非官方平面图' },
+      ko: { entryTitle: '공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)', entrySub: '눌러서 활성화', entryMeta: ' · 기본 0KB · 누른 뒤에만 로드', chip: '공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)', hint: '드래그로 좌우 회전', close: '닫기 / 절전', loading: '3D 불러오는 중…', presets: { overview: '전체', room: '객실', tub: '히노끼탕' }, fallback: '이 기기에서는 3D를 표시할 수 없어요. 2D 배치 예시로 보여드릴게요.', fallbackLink: '2D 배치 예시 보기', fallbackAlt: '공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)' },
+      en: { entryTitle: 'Layout illustration based on official room photos (not an official floor plan)', entrySub: 'Tap to activate', entryMeta: ' · 0KB by default · loads only after tap', chip: 'Layout illustration based on official room photos (not an official floor plan)', hint: 'Drag to rotate', close: 'Close / Sleep', loading: 'Loading 3D…', presets: { overview: 'Overview', room: 'Room', tub: 'Hinoki tub' }, fallback: '3D cannot be shown on this device. Here is the 2D layout example instead.', fallbackLink: 'View 2D layout example', fallbackAlt: 'Layout illustration based on official room photos (not an official floor plan)' },
+      ja: { entryTitle: '公式客室写真を参考に作成した配置イメージです（公式間取り図ではありません）', entrySub: 'タップして起動', entryMeta: ' · 通常0KB · タップ後のみ読込', chip: '公式客室写真を参考に作成した配置イメージです（公式間取り図ではありません）', hint: 'ドラッグで左右回転', close: '閉じる / スリープ', loading: '3Dを読み込み中…', presets: { overview: '全体', room: '客室', tub: 'ヒノキ風呂' }, fallback: 'この端末では3Dを表示できません。2Dレイアウト例をご覧ください。', fallbackLink: '2Dレイアウト例を見る', fallbackAlt: '公式客室写真を参考に作成した配置イメージです（公式間取り図ではありません）' },
+      zh: { entryTitle: '参考官方客房照片制作的布局示例（非官方平面图）', entrySub: '点击激活', entryMeta: ' · 默认 0KB · 点击后才加载', chip: '参考官方客房照片制作的布局示例（非官方平面图）', hint: '拖动左右旋转', close: '关闭 / 休眠', loading: '正在加载 3D…', presets: { overview: '全景', room: '客房', tub: '桧木浴池' }, fallback: '此设备无法显示 3D。请查看 2D 布局示例。', fallbackLink: '查看 2D 布局示例', fallbackAlt: '参考官方客房照片制作的布局示例（非官方平面图）' },
     };
     let v3dViewer = null;
     let v3dState = 'idle'; // idle | loading | active | closed | error

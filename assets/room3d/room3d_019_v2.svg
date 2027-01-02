@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 356" role="img" aria-label="부산 바다 앞 료칸 배치 예시 — 침대, 야외 히노끼탕, 유리문과 테라스, 바다. 공식 평면도가 아닙니다."><title>부산 바다 앞 료칸 배치 예시 (공식 평면도 아님)</title><style>.bg{fill:url(#bgG)}.bgL{fill:url(#bgL)}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 356" role="img" aria-label="부산 바다 앞 료칸 — 공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님). 침대, 야외 히노끼탕, 유리문과 테라스, 바다."><title>부산 바다 앞 료칸 — 공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)</title><style>.bg{fill:url(#bgG)}.bgL{fill:url(#bgL)}
 .sea{fill:url(#seaG)}.haze{fill:url(#hazeG)}.hor{fill:url(#horG)}
 .shim{fill:none;stroke:#e9f1f6;stroke-width:.8;stroke-linecap:round;opacity:.3}
 .gsh{fill:url(#shR)}.gsh2{fill:url(#shR);opacity:.85}
@@ -180,6 +180,6 @@ text{font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Hiragino S
 <path class="ld" d="M265 155L297 116H302"/>
 <text class="lb" data-r3d="tub" x="305" y="120" text-anchor="start">야외 히노끼탕</text>
 <text class="lbs" data-r3d="sea" x="349" y="324" text-anchor="middle">바다 앞</text>
-<text class="cp" data-r3d="note" x="18" y="341" text-anchor="start">배치 예시 보기 · 공식 평면도 아님</text>
+<text class="cp" data-r3d="note" x="18" y="341" text-anchor="start">공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)</text>
 </g>
 <rect class="cardEdge" x="1" y="1" width="398" height="354" rx="20"/></svg>

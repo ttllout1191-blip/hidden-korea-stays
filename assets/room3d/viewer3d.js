@@ -8,9 +8,9 @@
  *   내부에서 three.module.min.js + OrbitControls 를 로컬 vendor 에서 동적 import → 실패 시 CDN 폴백.
  * · 조작: 좌우 회전(azimuth) 자유 · 수직(polar 0.15~0.95) 제한 · 확대/축소 고정 · 패닝 없음.
  * · stays.json #019 사실 + 공식 객실 안내/공개 후기에서 확인한 구성(현관·클로젯, 세면대·욕실·샤워부스, 다다미+침대,
- *   소파/티테이블, 스탠바이미(TV), 야외 히노끼탕, 테라스)을 바탕으로 한 "대표 배치 예시".
+ *   소파/티테이블, 스탠바이미(TV), 야외 히노끼탕, 테라스)을 바탕으로 한 "공식 객실 사진을 참고해 구성한 배치 예시".
  *   침대 1 · 슬라이딩 유리문/테라스 · 야외 히노끼탕(수증기·잔물결) · 바다 방향 + 욕실/현관/티테이블/TV/테라스 소품.
- *   치수·면적·평수 표기 없음 · 공식 평면도 아님. "배치 예시 · 공식 평면도 아님" 문구는 UI에서 4개 언어로 표시.
+ *   치수·면적·평수 표기 없음. "공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)" 문구는 UI에서 4개 언어로 표시.
  * · 씬 데이터는 ROOM3D_SCENES 레지스트리(variants) → 호텔 등급/펜션 층별 탭으로 그대로 확장 가능.
  */
 
@@ -183,7 +183,7 @@ async function mountViewer3D(stageEl, opts = {}) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.domElement.className = 'v3d-canvas';
-  renderer.domElement.setAttribute('aria-label', '3D 배치 예시 · 공식 평면도 아님');
+  renderer.domElement.setAttribute('aria-label', '공식 객실 사진을 참고해 구성한 배치 예시예요 (공식 평면도 아님)');
   canvasHost.appendChild(renderer.domElement);
 
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
