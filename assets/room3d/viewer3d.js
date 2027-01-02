@@ -7,8 +7,10 @@
  * · 이 파일은 진입 버튼을 "눌렀을 때만" <script>로 지연 주입된다 (초기 로딩 0KB · 클래식 스크립트).
  *   내부에서 three.module.min.js + OrbitControls 를 로컬 vendor 에서 동적 import → 실패 시 CDN 폴백.
  * · 조작: 좌우 회전(azimuth) 자유 · 수직(polar 0.15~0.95) 제한 · 확대/축소 고정 · 패닝 없음.
- * · stays.json #019 사실만 표현: 침대 1 · 슬라이딩 유리문/테라스 · 야외 히노끼탕(수증기·잔물결) · 바다 방향.
- *   치수·면적·평수 표기 없음. "배치 예시 · 공식 평면도 아님" 문구는 UI(preview.html)에서 4개 언어로 표시.
+ * · stays.json #019 사실 + 공식 객실 안내/공개 후기에서 확인한 구성(현관·클로젯, 세면대·욕실·샤워부스, 다다미+침대,
+ *   소파/티테이블, 스탠바이미(TV), 야외 히노끼탕, 테라스)을 바탕으로 한 "대표 배치 예시".
+ *   침대 1 · 슬라이딩 유리문/테라스 · 야외 히노끼탕(수증기·잔물결) · 바다 방향 + 욕실/현관/티테이블/TV/테라스 소품.
+ *   치수·면적·평수 표기 없음 · 공식 평면도 아님. "배치 예시 · 공식 평면도 아님" 문구는 UI에서 4개 언어로 표시.
  * · 씬 데이터는 ROOM3D_SCENES 레지스트리(variants) → 호텔 등급/펜션 층별 탭으로 그대로 확장 가능.
  */
 
@@ -133,10 +135,14 @@ const ROOM3D_SCENES = {
           tub: { pos: [0.81, 5.77, 6.81], target: [-0.20, -0.81, 2.02], fov: 35, polar: 0.64, azimuth: 0.209 },
         },
         labels: [
-          { id: 'bed', anchor: [1.30, 0.06, -0.55], kind: 'room', text: { ko: '침실', en: 'Bedroom', ja: '寝室', zh: '卧室' } },
-          { id: 'door', anchor: [0.0, 0.06, 1.06], kind: 'door', text: { ko: '유리문', en: 'Glass door', ja: 'ガラスドア', zh: '玻璃门' } },
+          { id: 'bed', anchor: [-0.75, 0.35, -0.55], offset: [2, -12], kind: 'room', text: { ko: '침실', en: 'Bedroom', ja: '寝室', zh: '卧室' } },
+          { id: 'door', anchor: [0.0, 0.06, 1.28], offset: [0, -4], kind: 'door', text: { ko: '유리문', en: 'Glass door', ja: 'ガラスドア', zh: '玻璃门' } },
           { id: 'terrace', anchor: [-1.62, 0.06, 2.32], kind: 'deck', text: { ko: '테라스 · 히노끼탕', en: 'Terrace · Hinoki tub', ja: 'テラス・ヒノキ風呂', zh: '露台 · 桧木浴池' } },
           { id: 'sea', anchor: [0.0, 0.04, 4.32], kind: 'sea', text: { ko: '바다 방향', en: 'Sea side', ja: '海の方向', zh: '海的方向' } },
+          { id: 'entry', anchor: [1.82, 0.05, 0.05], offset: [1, -9], kind: 'entry', text: { ko: '현관', en: 'Entrance', ja: '玄関', zh: '玄关' } },
+          { id: 'bath', anchor: [1.55, 0.20, -1.10], offset: [-1, -6], kind: 'bath', text: { ko: '욕실', en: 'Bath', ja: '浴室', zh: '浴室' } },
+          { id: 'tea', anchor: [1.12, 0.22, 0.85], offset: [0, -18], kind: 'tea', text: { ko: '티 테이블', en: 'Tea table', ja: 'ティーテーブル', zh: '茶桌' } },
+          { id: 'tv', anchor: [2.05, 0.55, 0.85], offset: [2, 20], kind: 'tv', text: { ko: 'TV', en: 'TV', ja: 'テレビ', zh: '电视' } },
         ],
       },
     },
@@ -385,6 +391,62 @@ async function mountViewer3D(stageEl, opts = {}) {
     }
   });
 
+  // 6-c) 린넨 러그 (웜 아이보리 직조 + 보더 + 다이아몬드 모티프)
+  const rugTex = canvasTex(512, 512, (g, w, h) => {
+    const rnd = mulberry32(241);
+    g.fillStyle = '#e9ddc7';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1500; i++) {
+      g.fillStyle = `rgba(${rnd() < 0.5 ? '255,250,240' : '176,158,130'},${0.03 + rnd() * 0.07})`;
+      g.fillRect(rnd() * w, rnd() * h, 10 + rnd() * 42, 1.3);
+    }
+    for (let i = 0; i < 900; i++) {
+      g.fillStyle = `rgba(${rnd() < 0.5 ? '255,252,244' : '160,142,114'},${0.025 + rnd() * 0.05})`;
+      g.fillRect(rnd() * w, rnd() * h, 1.3, 10 + rnd() * 30);
+    }
+    g.strokeStyle = 'rgba(150,124,92,0.5)'; g.lineWidth = 20; g.strokeRect(30, 30, w - 60, h - 60);
+    g.strokeStyle = 'rgba(122,98,70,0.34)'; g.lineWidth = 4; g.strokeRect(58, 58, w - 116, h - 116);
+    g.strokeStyle = 'rgba(140,112,80,0.2)'; g.lineWidth = 3;
+    for (let k = 0; k < 3; k++) {
+      const m = 122 + k * 68;
+      g.beginPath(); g.moveTo(w / 2, m); g.lineTo(w - m, h / 2); g.lineTo(w / 2, h - m); g.lineTo(m, h / 2); g.closePath(); g.stroke();
+    }
+  });
+
+  // 6-d) 욕실 석재 타일 (밝은 회베이지 4×4 그리드 + 줄눈)
+  const bathTileTex = canvasTex(256, 256, (g, w, h) => {
+    const rnd = mulberry32(277);
+    const n = 4, s = w / n;
+    g.fillStyle = '#cfc7b8';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const v = 0.97 + rnd() * 0.05;
+      g.fillStyle = `rgb(${Math.round(232 * v)},${Math.round(226 * v)},${Math.round(214 * v)})`;
+      g.fillRect(i * s + 1.5, j * s + 1.5, s - 3, s - 3);
+      for (let k = 0; k < 14; k++) {
+        g.fillStyle = `rgba(${rnd() < 0.5 ? '255,253,246' : '150,140,124'},${0.03 + rnd() * 0.05})`;
+        g.fillRect(i * s + rnd() * s, j * s + rnd() * s, 1 + rnd() * 2, 1 + rnd() * 2);
+      }
+    }
+  }, { repeat: [1.7, 1.9] });
+
+  // 6-e) 현관 타일 (따뜻한 그레이 3×3 그리드)
+  const entryTileTex = canvasTex(256, 256, (g, w, h) => {
+    const rnd = mulberry32(283);
+    const n = 3, s = w / n;
+    g.fillStyle = '#b8ae9e';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const v = 0.96 + rnd() * 0.06;
+      g.fillStyle = `rgb(${Math.round(206 * v)},${Math.round(198 * v)},${Math.round(184 * v)})`;
+      g.fillRect(i * s + 2, j * s + 2, s - 4, s - 4);
+    }
+    for (let i = 0; i < 260; i++) {
+      g.fillStyle = `rgba(${rnd() < 0.5 ? '255,250,240' : '120,110,96'},${0.03 + rnd() * 0.05})`;
+      g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2);
+    }
+  }, { repeat: [1.15, 1.3] });
+
   // 7) 유리문·물 반사용 환경맵 (밝은 스튜디오: 화이트 스카이 + 웜 아이보리 바닥)
   {
     const c = document.createElement('canvas');
@@ -442,6 +504,33 @@ async function mountViewer3D(stageEl, opts = {}) {
   hinokiInnerMat.map.repeat.set(2.5, 1.2); track(hinokiInnerMat.map);
   const hinokiRimMat = track(new THREE.MeshStandardMaterial({ map: hinokiTex.clone(), color: 0xf6e2bd, roughness: 0.46, metalness: 0, envMapIntensity: 0.45 }));
   hinokiRimMat.map.repeat.set(6, 1); track(hinokiRimMat.map);
+  // --- rich ryokan interior materials (아늑한 부티크 료칸 실내) ---
+  const oakMat = track(new THREE.MeshStandardMaterial({ map: hinokiTex.clone(), color: 0xc99b64, roughness: 0.6, metalness: 0, envMapIntensity: 0.35 }));
+  oakMat.map.repeat.set(2, 2); track(oakMat.map);
+  const walnutMat = track(new THREE.MeshStandardMaterial({ map: hinokiTex.clone(), color: 0x6f4a2d, roughness: 0.58, metalness: 0, envMapIntensity: 0.35 }));
+  walnutMat.map.repeat.set(2, 2); track(walnutMat.map);
+  const whitePorcelainMat = track(new THREE.MeshStandardMaterial({ color: 0xfbf9f3, roughness: 0.24, metalness: 0.02, envMapIntensity: 0.75 }));
+  const basinMat = track(new THREE.MeshStandardMaterial({ color: 0xf3f1ea, roughness: 0.3, metalness: 0.02, envMapIntensity: 0.6 }));
+  const mirrorMat = track(new THREE.MeshStandardMaterial({ color: 0xd2e2ea, roughness: 0.06, metalness: 0.92, envMapIntensity: 1.45 }));
+  const partitionMat = track(new THREE.MeshStandardMaterial({ map: plasterTex, color: 0xd9cdb9, roughness: 0.95, metalness: 0, envMapIntensity: 0.12 }));
+  const partitionCutMat = track(new THREE.MeshStandardMaterial({ map: sectionTex, color: 0xbcae97, roughness: 0.9, metalness: 0, envMapIntensity: 0.1 }));
+  const showerFloorMat = track(new THREE.MeshStandardMaterial({ color: 0xc8c0b1, roughness: 0.62, metalness: 0, envMapIntensity: 0.25 }));
+  const screenMat = track(new THREE.MeshStandardMaterial({ color: 0x0c0f13, roughness: 0.16, metalness: 0.45, envMapIntensity: 0.9 }));
+  const darkFrameMat = track(new THREE.MeshStandardMaterial({ color: 0x1c1c1f, roughness: 0.42, metalness: 0.55, envMapIntensity: 0.55 }));
+  const cushionIndigoMat = track(new THREE.MeshStandardMaterial({ map: linenTex.clone(), color: 0x5d7286, roughness: 1, metalness: 0, envMapIntensity: 0.08 }));
+  cushionIndigoMat.map.repeat.set(3, 3); track(cushionIndigoMat.map);
+  const cushionTanMat = track(new THREE.MeshStandardMaterial({ map: linenTex.clone(), color: 0xb58c5e, roughness: 1, metalness: 0, envMapIntensity: 0.08 }));
+  cushionTanMat.map.repeat.set(3, 3); track(cushionTanMat.map);
+  const basketMat = track(new THREE.MeshStandardMaterial({ map: hinokiTex.clone(), color: 0xd9ae74, roughness: 0.7, metalness: 0, envMapIntensity: 0.25 }));
+  basketMat.map.repeat.set(2, 1); track(basketMat.map);
+  const ceramicDarkMat = track(new THREE.MeshStandardMaterial({ color: 0x474d45, roughness: 0.42, metalness: 0.05, envMapIntensity: 0.5 }));
+  const leafMat = track(new THREE.MeshStandardMaterial({ color: 0x557a52, roughness: 0.9, metalness: 0, envMapIntensity: 0.1 }));
+  const leafMat2 = track(new THREE.MeshStandardMaterial({ color: 0x6a9163, roughness: 0.9, metalness: 0, envMapIntensity: 0.1 }));
+  const potMat = track(new THREE.MeshStandardMaterial({ color: 0xb28a68, roughness: 0.86, metalness: 0, envMapIntensity: 0.15 }));
+  const rugMat = track(new THREE.MeshStandardMaterial({ map: rugTex, color: 0xffffff, roughness: 1, metalness: 0, envMapIntensity: 0.08 }));
+  const bathTileMat = track(new THREE.MeshStandardMaterial({ map: bathTileTex, color: 0xffffff, roughness: 0.55, metalness: 0, envMapIntensity: 0.3 }));
+  const entryTileMat = track(new THREE.MeshStandardMaterial({ map: entryTileTex, color: 0xffffff, roughness: 0.66, metalness: 0, envMapIntensity: 0.25 }));
+  const lampShadeMat = track(new THREE.MeshStandardMaterial({ color: 0xffe0b0, emissive: 0xff9a33, emissiveIntensity: 1.55, roughness: 0.85, metalness: 0 }));
 
   /* ---------- bright studio backdrop + soft sea band ---------- */
   // 배경은 renderer alpha(투명) 위에 CSS의 화이트/웜 아이보리 스튜디오 그라데이션이 비친다.
@@ -652,6 +741,201 @@ async function mountViewer3D(stageEl, opts = {}) {
     bed.position.set(BX, 0, BZ);
     scene.add(bed);
   }
+
+  /* ---------- rich ryokan interior (정적 소품은 재질별 병합 → 드로우콜 최소화) ---------- */
+  const PROP_BUCKETS = new Map();
+  const _pm = new THREE.Matrix4(), _pq = new THREE.Quaternion(), _pe = new THREE.Euler();
+  const _pv = new THREE.Vector3(), _ps = new THREE.Vector3();
+  function prop(mat, geo, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+    const g = geo.index ? geo.toNonIndexed() : geo;
+    _pe.set(rx, ry, rz);
+    _pq.setFromEuler(_pe);
+    _pv.set(x, y, z); _ps.set(sx, sy, sz);
+    _pm.compose(_pv, _pq, _ps);
+    g.applyMatrix4(_pm);
+    let b = PROP_BUCKETS.get(mat);
+    if (!b) { b = []; PROP_BUCKETS.set(mat, b); }
+    b.push(g);
+  }
+  function mergePropGeos(geos) {
+    let total = 0;
+    for (const g of geos) total += g.attributes.position.count;
+    const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), uv = new Float32Array(total * 2);
+    let o = 0;
+    for (const g of geos) {
+      const n = g.attributes.position.count;
+      pos.set(g.attributes.position.array, o * 3);
+      nor.set(g.attributes.normal.array, o * 3);
+      if (g.attributes.uv) uv.set(g.attributes.uv.array, o * 2);
+      o += n;
+    }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    return out;
+  }
+
+  const bucketInnerMat = track(new THREE.MeshStandardMaterial({ color: 0x3f2c18, roughness: 0.8, metalness: 0 }));
+  const soilMat = track(new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 1, metalness: 0 }));
+
+  /* #1 : 린넨 러그 (침대 아래 포근한 카펫) */
+  prop(rugMat, new THREE.BoxGeometry(2.04, 0.022, 2.20), -0.55, 0.013, -0.55);
+
+  /* #2 : 양옆 협탁 + 따뜻한 미니 스탠드 램프 (은은한 앰버 글로우) */
+  for (const [cx, cz, side] of [[-1.74, -1.42, -1], [0.64, -1.42, 1]]) {
+    prop(oakMat, roundedBoxGeo(0.34, 0.035, 0.32, 0.012, 2), cx, 0.285, cz);
+    prop(walnutMat, new THREE.BoxGeometry(0.30, 0.21, 0.28), cx, 0.165, cz);
+    prop(slabSideMat, new THREE.BoxGeometry(0.303, 0.008, 0.283), cx, 0.19, cz);
+    prop(bronzeMat, new THREE.SphereGeometry(0.013, 8, 6), cx + side * 0.05, 0.155, cz + 0.145);
+    for (const lx of [-0.12, 0.12]) for (const lz of [-0.11, 0.11]) {
+      prop(walnutMat, new THREE.CylinderGeometry(0.012, 0.01, 0.06, 6), cx + lx, 0.03, cz + lz);
+    }
+    const tipX = cx + side * 0.07, tipZ = cz - 0.07;
+    prop(bronzeMat, new THREE.CylinderGeometry(0.045, 0.055, 0.025, 16), tipX, 0.315, tipZ);
+    prop(bronzeMat, new THREE.CylinderGeometry(0.008, 0.008, 0.12, 6), tipX, 0.385, tipZ);
+    prop(lampShadeMat, new THREE.CylinderGeometry(0.055, 0.075, 0.10, 18), tipX, 0.47, tipZ);
+    if (side > 0) {
+      prop(pillowMat, roundedBoxGeo(0.15, 0.022, 0.11, 0.006, 1), cx - 0.06, 0.313, cz + 0.05, 0, 0.22, 0);
+    } else {
+      prop(ceramicDarkMat, new THREE.CylinderGeometry(0.03, 0.026, 0.045, 12), cx - 0.06, 0.325, cz + 0.05);
+    }
+  }
+
+  /* #3 : 욕실 (낮은 실내 칸막이 벽 · 세면대·거울 · 샤워부스 · 변기) */
+  const BATH = { x0: 0.90, x1: 2.20, z0: -1.75, z1: -0.45 };
+  const PART_H = 0.30;
+  const PART_T = 0.07;
+  function addPartition(w, h, d, x, z) {
+    const mats = [partitionMat, partitionMat, partitionCutMat, partitionMat, partitionMat, partitionMat];
+    const m = new THREE.Mesh(track(new THREE.BoxGeometry(w, h, d)), mats);
+    m.position.set(x, h / 2, z);
+    m.castShadow = true; m.receiveShadow = true;
+    scene.add(m); return m;
+  }
+  addPartition(PART_T, PART_H, BATH.z1 - BATH.z0, BATH.x0 + PART_T / 2, (BATH.z0 + BATH.z1) / 2); // left partition
+  addPartition(BATH.x1 - BATH.x0, PART_H, PART_T, (BATH.x0 + BATH.x1) / 2, BATH.z1 - PART_T / 2); // front partition facing the room
+  {
+    // bright stone-tile bathroom floor
+    prop(bathTileMat, new THREE.PlaneGeometry(BATH.x1 - BATH.x0, BATH.z1 - BATH.z0), (BATH.x0 + BATH.x1) / 2, 0.006, (BATH.z0 + BATH.z1) / 2, -Math.PI / 2, 0, 0);
+    // vanity counter + vessel basin + mirror (back wall)
+    prop(walnutMat, new THREE.BoxGeometry(0.52, 0.24, 0.28), 1.28, 0.13, -1.60);
+    prop(basinMat, new THREE.BoxGeometry(0.58, 0.035, 0.32), 1.28, 0.2725, -1.60);
+    prop(whitePorcelainMat, new THREE.CylinderGeometry(0.115, 0.095, 0.04, 20), 1.28, 0.31, -1.585);
+    prop(showerFloorMat, new THREE.CylinderGeometry(0.09, 0.08, 0.012, 18), 1.28, 0.333, -1.585);
+    prop(bronzeMat, new THREE.CylinderGeometry(0.011, 0.011, 0.12, 8), 1.28, 0.35, -1.72);
+    prop(bronzeMat, new THREE.CylinderGeometry(0.009, 0.009, 0.10, 8), 1.28, 0.405, -1.675, Math.PI / 2, 0, 0);
+    prop(mirrorMat, new THREE.BoxGeometry(0.50, 0.30, 0.02), 1.28, 0.37, -1.735);
+    prop(bronzeMat, new THREE.BoxGeometry(0.54, 0.34, 0.012), 1.28, 0.37, -1.742);
+    prop(pillowMat, roundedBoxGeo(0.16, 0.035, 0.10, 0.012, 1), 1.47, 0.308, -1.60);
+    // shower booth (back-right corner) with glass partitions
+    prop(showerFloorMat, new THREE.PlaneGeometry(0.51, 0.56), 1.945, 0.008, -1.45, -Math.PI / 2, 0, 0);
+    prop(glassMat, new THREE.BoxGeometry(0.02, 0.42, 0.58), 1.68, 0.21, -1.45);
+    prop(glassMat, new THREE.BoxGeometry(0.52, 0.42, 0.02), 1.945, 0.21, -1.16);
+    prop(bronzeMat, new THREE.BoxGeometry(0.03, 0.022, 0.58), 1.68, 0.425, -1.45);
+    prop(bronzeMat, new THREE.BoxGeometry(0.52, 0.022, 0.03), 1.945, 0.425, -1.16);
+    prop(bronzeMat, new THREE.CylinderGeometry(0.011, 0.011, 0.36, 8), 2.175, 0.26, -1.45);
+    prop(bronzeMat, new THREE.CylinderGeometry(0.01, 0.01, 0.10, 8), 2.13, 0.44, -1.45, 0, 0, Math.PI / 2);
+    prop(bronzeMat, new THREE.CylinderGeometry(0.05, 0.05, 0.014, 18), 2.085, 0.432, -1.45);
+    prop(bronzeMat, new THREE.BoxGeometry(0.055, 0.008, 0.055), 1.95, 0.014, -1.45);
+    // simple white 3D toilet (against the left partition, facing into the room)
+    prop(whitePorcelainMat, roundedBoxGeo(0.10, 0.32, 0.30, 0.02, 2), 1.03, 0.16, -0.80);
+    prop(whitePorcelainMat, new THREE.CylinderGeometry(0.125, 0.105, 0.15, 16), 1.235, 0.075, -0.80, 0, 0, 0, 1.12, 1, 1);
+    prop(whitePorcelainMat, new THREE.CylinderGeometry(0.13, 0.13, 0.04, 16), 1.235, 0.17, -0.80, 0, 0, 0, 1.1, 1, 1.0);
+    prop(bronzeMat, new THREE.CylinderGeometry(0.022, 0.022, 0.012, 10), 1.03, 0.326, -0.80);
+  }
+
+  /* #4 : 현관 (도어 표시선 · 타일 바닥 · 슬림 수납) */
+  {
+    prop(entryTileMat, new THREE.PlaneGeometry(0.78, 0.87), 1.81, 0.005, -0.015, -Math.PI / 2, 0, 0);
+    // slim shoe / wardrobe cabinet against the bathroom partition
+    prop(oakMat, roundedBoxGeo(0.52, 0.50, 0.18, 0.02, 2), 1.70, 0.25, -0.35);
+    prop(walnutMat, new THREE.BoxGeometry(0.008, 0.44, 0.184), 1.70, 0.25, -0.35);
+    for (const kx of [1.675, 1.725]) prop(bronzeMat, new THREE.SphereGeometry(0.013, 8, 6), kx, 0.27, -0.255);
+    // entrance door on the right wall + threshold line on the floor
+    prop(walnutMat, new THREE.BoxGeometry(0.035, 0.50, 0.60), 2.185, 0.25, 0.0);
+    for (const dz of [-0.315, 0.315]) prop(bronzeMat, new THREE.BoxGeometry(0.045, 0.52, 0.025), 2.18, 0.26, dz);
+    prop(bronzeMat, new THREE.BoxGeometry(0.045, 0.025, 0.655), 2.18, 0.515, 0.0);
+    prop(bronzeMat, new THREE.BoxGeometry(0.035, 0.025, 0.11), 2.155, 0.26, 0.20);
+    prop(bronzeMat, new THREE.BoxGeometry(0.05, 0.012, 0.62), 2.10, 0.010, 0.0);
+    // a pair of linen slippers welcomed at the entry
+    prop(pillowMat, roundedBoxGeo(0.095, 0.028, 0.21, 0.012, 2), 1.56, 0.02, 0.16, 0, 0.18, 0);
+    prop(pillowMat, roundedBoxGeo(0.095, 0.028, 0.21, 0.012, 2), 1.69, 0.02, 0.19, 0, -0.12, 0);
+  }
+
+  /* #5 : 티 테이블 (낮은 원목 티테이블 + 방석 2 + 다기 트레이) */
+  {
+    const TX = 1.12, TZ = 0.84;
+    prop(oakMat, roundedBoxGeo(0.62, 0.05, 0.42, 0.02, 2), TX, 0.235, TZ);
+    for (const lx of [-0.26, 0.26]) for (const lz of [-0.16, 0.16]) {
+      prop(walnutMat, new THREE.BoxGeometry(0.036, 0.21, 0.036), TX + lx, 0.105, TZ + lz);
+    }
+    // lacquer tray + teapot + two cups (웰컴 티 / 다도)
+    prop(walnutMat, roundedBoxGeo(0.34, 0.02, 0.22, 0.008, 1), TX - 0.08, 0.27, TZ);
+    prop(ceramicDarkMat, new THREE.SphereGeometry(0.055, 16, 12), TX - 0.16, 0.325, TZ, 0, 0, 0, 1, 0.82, 1);
+    prop(ceramicDarkMat, new THREE.CylinderGeometry(0.03, 0.034, 0.016, 12), TX - 0.16, 0.375, TZ);
+    prop(ceramicDarkMat, new THREE.SphereGeometry(0.012, 8, 6), TX - 0.16, 0.392, TZ);
+    prop(ceramicDarkMat, new THREE.CylinderGeometry(0.011, 0.016, 0.06, 8), TX - 0.105, 0.345, TZ, 0, 0, Math.PI / 3);
+    for (const [cx, cz] of [[TX + 0.01, TZ - 0.055], [TX + 0.05, TZ + 0.05]]) {
+      prop(whitePorcelainMat, new THREE.CylinderGeometry(0.028, 0.023, 0.042, 12), cx, 0.301, cz);
+    }
+    // two zabuton cushions flanking the table
+    for (const [cx, mat] of [[0.63, cushionIndigoMat], [1.63, cushionTanMat]]) {
+      prop(mat, roundedBoxGeo(0.30, 0.075, 0.30, 0.035, 4), cx, 0.04, 0.84);
+      prop(mat, new THREE.SphereGeometry(0.022, 8, 6), cx, 0.082, 0.84, 0, 0, 0, 1, 0.5, 1);
+    }
+  }
+
+  /* #6 : TV (침대 쪽을 향한 슬림 콘솔 + 다크 스크린) */
+  {
+    prop(walnutMat, roundedBoxGeo(0.19, 0.26, 0.80, 0.02, 2), 2.085, 0.13, 0.82);
+    prop(oakMat, roundedBoxGeo(0.21, 0.025, 0.84, 0.01, 1), 2.08, 0.2725, 0.82);
+    for (const kz of [0.62, 1.02]) prop(bronzeMat, new THREE.SphereGeometry(0.013, 8, 6), 1.985, 0.15, kz);
+    prop(darkFrameMat, roundedBoxGeo(0.15, 0.02, 0.30, 0.008, 1), 2.10, 0.295, 0.82);
+    prop(darkFrameMat, new THREE.BoxGeometry(0.04, 0.10, 0.14), 2.13, 0.35, 0.82);
+    prop(darkFrameMat, new THREE.BoxGeometry(0.035, 0.42, 0.66), 2.08, 0.49, 0.82);
+    prop(screenMat, new THREE.PlaneGeometry(0.62, 0.36), 2.060, 0.49, 0.82, 0, -Math.PI / 2, 0);
+    prop(darkFrameMat, new THREE.BoxGeometry(0.055, 0.03, 0.36), 2.05, 0.30, 0.82);
+    // aroma-oil diffuser with reeds (체크인 아로마 테라피 포인트)
+    prop(ceramicDarkMat, new THREE.CylinderGeometry(0.024, 0.03, 0.055, 12), 2.10, 0.313, 1.12);
+    for (const rx of [-0.012, 0.012]) {
+      prop(oakMat, new THREE.CylinderGeometry(0.003, 0.003, 0.13, 5), 2.10 + rx, 0.39, 1.12, 0, 0, rx * 9);
+    }
+  }
+
+  /* #7 : 테라스 소품 (우드 스툴 · 수건 · 나무 바가지 · 화분) */
+  {
+    // small hinoki stool with folded towel (right of the tub)
+    prop(hinokiOuterMat, new THREE.CylinderGeometry(0.16, 0.17, 0.24, 20), 1.05, 0.12, 2.28);
+    prop(pillowMat, roundedBoxGeo(0.22, 0.05, 0.15, 0.016, 2), 1.05, 0.27, 2.28);
+    prop(pillowMat, roundedBoxGeo(0.20, 0.035, 0.13, 0.014, 2), 1.05, 0.31, 2.28);
+    // wooden bath bucket (바가지) on the deck
+    prop(basketMat, new THREE.CylinderGeometry(0.105, 0.09, 0.13, 18), 0.86, 0.065, 3.02);
+    prop(bucketInnerMat, new THREE.CircleGeometry(0.088, 16), 0.86, 0.128, 3.02, -Math.PI / 2, 0, 0);
+    prop(basketMat, new THREE.TorusGeometry(0.10, 0.009, 6, 20, Math.PI), 0.86, 0.125, 3.02, 0, Math.PI / 2, 0);
+    // second small stool on the left with a rolled towel
+    prop(hinokiOuterMat, new THREE.CylinderGeometry(0.155, 0.165, 0.23, 20), -1.04, 0.115, 2.42);
+    prop(pillowMat, new THREE.CylinderGeometry(0.055, 0.055, 0.22, 14), -1.04, 0.285, 2.42, 0, 0, Math.PI / 2);
+    // boutique potted plant near the glass door
+    prop(potMat, new THREE.CylinderGeometry(0.15, 0.11, 0.22, 18), -1.92, 0.11, 1.90);
+    prop(soilMat, new THREE.CircleGeometry(0.135, 16), -1.92, 0.221, 1.90, -Math.PI / 2, 0, 0);
+    prop(leafMat, new THREE.SphereGeometry(0.16, 14, 10), -1.92, 0.40, 1.90, 0, 0, 0, 1, 1.15, 1);
+    prop(leafMat2, new THREE.SphereGeometry(0.12, 12, 9), -1.83, 0.52, 1.95);
+    prop(leafMat2, new THREE.SphereGeometry(0.105, 12, 9), -2.00, 0.50, 1.84);
+    prop(leafMat, new THREE.ConeGeometry(0.07, 0.22, 9), -1.92, 0.66, 1.90);
+  }
+
+  // 재질별로 한 메시로 병합해 씬에 추가 (그림자·수광 플래그 동일)
+  for (const [mat, geos] of PROP_BUCKETS) {
+    const merged = track(mergePropGeos(geos));
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    if (mat === glassMat) mesh.renderOrder = 5;
+    scene.add(mesh);
+    for (const g of geos) { try { g.dispose(); } catch (_) {} }
+  }
+  PROP_BUCKETS.clear();
 
   /* ---------- hinoki tub (야외 우드 데크 위 · 테라스 바깥쪽 중앙) ---------- */
   const TUB = SCENE.tub;
@@ -886,7 +1170,7 @@ async function mountViewer3D(stageEl, opts = {}) {
     el.dataset.label = cfg.id;
     el.dataset.kind = cfg.kind || 'room';
     labelsLayer.appendChild(el);
-    return { cfg, el, v: new THREE.Vector3(cfg.anchor[0], cfg.anchor[1], cfg.anchor[2]), half: 40 };
+    return { cfg, el, v: new THREE.Vector3(cfg.anchor[0], cfg.anchor[1], cfg.anchor[2]), half: 40, halfH: 11, lx: -999, ly: -999, lop: null };
   });
   const labelScratch = new THREE.Vector3();
   let labelLang = null;
@@ -899,18 +1183,33 @@ async function mountViewer3D(stageEl, opts = {}) {
       const t = it.cfg.text || {};
       it.el.textContent = t[lang] || t.ko || it.cfg.id;
       it.half = Math.ceil((it.el.offsetWidth || 72) / 2) + 2;
+      it.halfH = Math.ceil((it.el.offsetHeight || 18) / 2) + 1;
+      it.lx = -999; it.ly = -999; it.lop = null;
     }
   }
   refreshLabels();
   function updateLabels() {
+    // 겹침/가장자리 자동 숨김: 앞선(핵심) 라벨부터 자리를 잡고, 겹치면 뒤 라벨이 숨는다.
+    const placed = [];
     for (const it of labelItems) {
       labelScratch.copy(it.v).project(camera);
-      const x = (labelScratch.x * 0.5 + 0.5) * viewW;
-      const y = (-labelScratch.y * 0.5 + 0.5) * viewH;
+      const off = it.cfg.offset || [0, 0];
+      const x = (labelScratch.x * 0.5 + 0.5) * viewW + off[0];
+      const y = (-labelScratch.y * 0.5 + 0.5) * viewH + off[1];
       // keep pills clear of the canvas edge, the top chip and the bottom preset bar
-      const on = labelScratch.z < 1 && x - it.half > 4 && x + it.half < viewW - 4 && y > 52 && y < viewH - 46;
-      it.el.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-      it.el.style.opacity = on ? '1' : '0';
+      let on = labelScratch.z < 1 && x - it.half > 4 && x + it.half < viewW - 4 && y - it.halfH > 50 && y + it.halfH < viewH - 44;
+      if (on) {
+        for (const p of placed) {
+          if (x + it.half > p.x0 && x - it.half < p.x1 && y + it.halfH > p.y0 && y - it.halfH < p.y1) { on = false; break; }
+        }
+      }
+      const op = on ? '1' : '0';
+      if (it.lop !== op || Math.abs(it.lx - x) > 0.2 || Math.abs(it.ly - y) > 0.2) {
+        it.el.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+        it.el.style.opacity = op;
+        it.lx = x; it.ly = y; it.lop = op;
+      }
+      if (on) placed.push({ x0: x - it.half, x1: x + it.half, y0: y - it.halfH, y1: y + it.halfH });
     }
   }
 
@@ -1010,6 +1309,10 @@ async function mountViewer3D(stageEl, opts = {}) {
     steamGeo.attributes.aAlpha.needsUpdate = true;
     steamGeo.attributes.aSize.needsUpdate = true;
   }
+
+  // 정적 씬 최적화: 그림자를 매 프레임 다시 그리지 않고 1회만 굽는다 (조명·그림자 주체 모두 고정, 카메라 이동과 무관)
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
 
   /* ---------- render loop ---------- */
   let raf = 0;
