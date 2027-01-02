@@ -703,6 +703,48 @@
       color: #f4e9d6; text-shadow: 0 1px 3px rgba(0,0,0,0.55);
     }
     .ny27-caption span { display: block; opacity: 0.82; font-size: 11px; }
+
+    /* ---------- #019 3D viewer entry (lazy · Three.js loads only after tap) ---------- */
+    .v3d-wrap{position:relative;margin:0 0 11px}
+    .v3d-wrap[hidden]{display:none}
+    .v3d-entry{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #d3c2a8;border-radius:16px;padding:11px 11px 11px 10px;background:linear-gradient(135deg,#f3eadc 0%,#e8d9c2 55%,#dfcfb6 100%);box-shadow:0 4px 14px rgba(92,63,36,0.12),inset 0 1px 0 rgba(255,255,255,0.65);cursor:pointer;font-family:inherit;color:var(--text);transition:transform .15s ease,box-shadow .15s ease}
+    .v3d-entry:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(92,63,36,0.18),inset 0 1px 0 rgba(255,255,255,0.7)}
+    .v3d-entry:active{transform:translateY(0) scale(.995)}
+    .v3d-entry[hidden]{display:none}
+    .v3d-entry-ico{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(160deg,#33485e 0%,#16263a 60%,#0c1828 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 2px 6px rgba(15,25,40,0.35)}
+    .v3d-entry-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+    .v3d-entry-title{font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:#36281a}
+    .v3d-entry-sub{font-size:11px;font-weight:700;color:#8a5627;display:flex;flex-wrap:wrap;gap:0 2px;align-items:baseline}
+    .v3d-entry-meta{font-weight:600;color:#8b7963;font-size:10px}
+    .v3d-entry-chev{font-size:22px;line-height:1;color:#8a6a49;flex-shrink:0;margin-right:2px}
+    .v3d-viewer{margin:0 -16px -12px;border-top:1px solid var(--border)}
+    .v3d-viewer[hidden]{display:none}
+    .v3d-stage{position:relative;width:100%;height:480px;overflow:hidden;background:linear-gradient(180deg,#142438 0%,#2b4663 42%,#5a6d7e 62%,#0a1624 100%);touch-action:none;user-select:none;-webkit-user-select:none}
+    .v3d-canvas-host{position:absolute;inset:0}
+    .v3d-canvas{display:block;width:100%;height:100%;touch-action:none}
+    .v3d-top{position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;pointer-events:none;z-index:6}
+    .v3d-chip{display:flex;flex-direction:column;gap:1px;background:rgba(12,20,32,0.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.14);border-radius:11px;padding:6px 9px;color:#f4f7fb;max-width:64%}
+    .v3d-chip b{font-size:10.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+    .v3d-chip span{font-size:9px;color:rgba(230,238,248,0.78);line-height:1.3}
+    .v3d-close{pointer-events:auto;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,0.2);background:rgba(12,20,32,0.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f4f7fb;border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+    .v3d-close:active{transform:scale(.97)}
+    .v3d-presets{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:3;pointer-events:auto;padding:0 8px}
+    .v3d-preset{border:1px solid rgba(255,255,255,0.22);background:rgba(10,18,30,0.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#eef3f9;border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .18s,border-color .18s,transform .1s;white-space:nowrap}
+    .v3d-preset:active{transform:scale(.96)}
+    .v3d-preset.active{background:#e8d3b4;border-color:#f6ead8;color:#33241a;box-shadow:0 3px 10px rgba(0,0,0,0.35)}
+    .v3d-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#e9eff7;font-size:12px;font-weight:700;z-index:4;background:rgba(10,18,30,0.35)}
+    .v3d-loading[hidden]{display:none}
+    .v3d-spin{width:26px;height:26px;border-radius:50%;border:2.5px solid rgba(233,239,247,0.25);border-top-color:#e9d3b2;animation:v3dspin .9s linear infinite}
+    @keyframes v3dspin{to{transform:rotate(360deg)}}
+    .v3d-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 18px;text-align:center;color:#eef3f9;font-size:12px;line-height:1.5;z-index:5;background:rgba(10,18,30,0.88);overflow-y:auto}
+    .v3d-fallback[hidden]{display:none}
+    .v3d-fallback p{margin:0;max-width:340px}
+    .v3d-fallback-img{display:block;width:auto;max-width:min(90%,320px);max-height:290px;border-radius:12px;background:#f4efe6;box-shadow:0 8px 22px rgba(0,0,0,0.4)}
+    .v3d-fallback-img[hidden]{display:none}
+    .v3d-fallback a{display:inline-block;text-decoration:none;color:#2c241b;background:#e8d3b4;border-radius:999px;padding:8px 14px;font-size:11.5px;font-weight:800}
+    @media (max-width: 860px) {
+      .v3d-viewer{margin:0 -14px -10px}
+    }
   </style>
   <!-- Structured data (JSON-LD): WebSite + ItemList of the 20 stays -->
   <script type="application/ld+json" id="ldWebsite">{"@context":"https://schema.org","@type":"WebSite","name":"Hidden Korea Stays","alternateName":"HiddenKoreaStays (HKS)","url":"https://ttllout1191-blip.github.io/hidden-korea-stays/","description":"Curated hidden hanoks, ocean villas, and forest stays across South Korea — interactive map with airport transit, nearby spots, weather and booking links.","inLanguage":["en","ko","ja","zh-Hans"]}</script>
@@ -795,6 +837,38 @@
 
         <div class="tab-panel active" id="panelStay">
           <ul class="card-highlights" id="cHighlights"></ul>
+
+          <!-- #019 3D layout viewer entry (shown only for #019; Three.js loads only after tap · 0 requests before) -->
+          <div class="v3d-wrap" id="v3dWrap" hidden>
+            <button type="button" class="v3d-entry" id="v3dEntry" aria-expanded="false" aria-controls="v3dViewer">
+              <span class="v3d-entry-ico" aria-hidden="true">🧊</span>
+              <span class="v3d-entry-txt">
+                <span class="v3d-entry-title" id="v3dEntryTitle">3D 배치 예시 둘러보기 · 공식 평면도 아님</span>
+                <span class="v3d-entry-sub"><span id="v3dEntrySub">눌러서 활성화</span><span class="v3d-entry-meta" id="v3dEntryMeta"> · 기본 0KB · 누른 뒤에만 로드</span></span>
+              </span>
+              <span class="v3d-entry-chev" aria-hidden="true">›</span>
+            </button>
+            <div class="v3d-viewer" id="v3dViewer" hidden>
+              <div class="v3d-stage" id="v3dStage" role="img" aria-label="3D 배치 예시 · 공식 평면도 아님">
+                <div class="v3d-canvas-host"></div>
+                <div class="v3d-top">
+                  <div class="v3d-chip"><b id="v3dChipTitle">3D 배치 예시 · 공식 평면도 아님</b><span id="v3dHint">드래그 회전 · 핀치/휠 확대</span></div>
+                  <button type="button" class="v3d-close" id="v3dClose">✕&nbsp;<span id="v3dCloseTxt">닫기 / 절전</span></button>
+                </div>
+                <div class="v3d-loading" id="v3dLoading"><span class="v3d-spin" aria-hidden="true"></span><span id="v3dLoadingTxt">3D 불러오는 중…</span></div>
+                <div class="v3d-fallback" id="v3dFallback" hidden>
+                  <p id="v3dFallbackTxt"></p>
+                  <img class="v3d-fallback-img" id="v3dFallbackImg" alt="2D layout example" hidden />
+                  <a id="v3dFallbackLink" href="assets/room3d/room3d_019_v2.svg" target="_blank" rel="noopener">2D 배치 예시 보기</a>
+                </div>
+                <div class="v3d-presets" id="v3dPresets" role="group" aria-label="Camera preset">
+                  <button type="button" class="v3d-preset active" data-preset="overview" aria-pressed="true">전체</button>
+                  <button type="button" class="v3d-preset" data-preset="room" aria-pressed="false">객실</button>
+                  <button type="button" class="v3d-preset" data-preset="tub" aria-pressed="false">히노끼탕</button>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div class="transit-box">
             <div class="transit-head">
@@ -1355,6 +1429,7 @@
       document.body.classList.remove('hks-card-open');
       setCardMini(false); // isCardOpen is already false → no refit here
       document.getElementById('stayCard').classList.add('hidden');
+      close3D({ silent: true }); // #019 3D viewer: stop RAF + release WebGL context when the card closes
       if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
       document.querySelectorAll('.stay-pin').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.mini-item').forEach(el => el.classList.remove('active'));
@@ -1889,6 +1964,7 @@
       renderLandmarks();
       renderMapAndList(false);
       if (activeId) selectStay(activeId, false, isCardOpen);
+      applyV3DLang();
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -2112,6 +2188,7 @@
 
       updateRouteAndTransit(fly);
       updateWeather(st);
+      syncRoom3DForStay(st.id);
     }
 
     function buildListItem(st) {
@@ -2237,6 +2314,155 @@
     ['essKlook', 'essAiralo', 'essSaily'].forEach(id => {
       document.getElementById(id).addEventListener('click', (e) => trackEvent('click_essentials', { partner: e.currentTarget.dataset.partner, stay_id: activeId || '', lang: currentLang }));
     });
+
+    /* ── #019 이제 부산 · 인터랙티브 3D 배치 뷰어 (Lazy Activation + v2 SVG 폴백) ── */
+    const V3D_STAY_ID = '019';
+    const V3D_SCRIPT_SRC = 'assets/room3d/viewer3d.js';
+    const V3D_FALLBACK_SVG = 'assets/room3d/room3d_019_v2.svg';
+    const V3D_UI = {
+      ko: { entryTitle: '3D 배치 예시 둘러보기 · 공식 평면도 아님', entrySub: '눌러서 활성화', entryMeta: ' · 기본 0KB · 누른 뒤에만 로드', chip: '3D 배치 예시 · 공식 평면도 아님', hint: '드래그 회전 · 핀치/휠 확대', close: '닫기 / 절전', loading: '3D 불러오는 중…', presets: { overview: '전체', room: '객실', tub: '히노끼탕' }, fallback: '이 기기에서는 3D를 표시할 수 없어요. 2D 배치 예시로 보여드릴게요.', fallbackLink: '2D 배치 예시 보기', fallbackAlt: '#019 이제 부산 2D 배치 예시 · 공식 평면도 아님' },
+      en: { entryTitle: 'Explore 3D layout example · not an official floor plan', entrySub: 'Tap to activate', entryMeta: ' · 0KB by default · loads only after tap', chip: '3D layout example · not an official floor plan', hint: 'Drag to rotate · pinch/wheel to zoom', close: 'Close / Sleep', loading: 'Loading 3D…', presets: { overview: 'Overview', room: 'Room', tub: 'Hinoki tub' }, fallback: '3D cannot be shown on this device. Here is the 2D layout example instead.', fallbackLink: 'View 2D layout example', fallbackAlt: '#019 Ije Busan 2D layout example · not an official floor plan' },
+      ja: { entryTitle: '3Dレイアウト例を見る · 公式図面ではありません', entrySub: 'タップして起動', entryMeta: ' · 通常0KB · タップ後のみ読込', chip: '3Dレイアウト例 · 公式図面ではありません', hint: 'ドラッグで回転 · ピンチ/ホイールでズーム', close: '閉じる / スリープ', loading: '3Dを読み込み中…', presets: { overview: '全体', room: '客室', tub: 'ヒノキ風呂' }, fallback: 'この端末では3Dを表示できません。2Dレイアウト例をご覧ください。', fallbackLink: '2Dレイアウト例を見る', fallbackAlt: '#019 イジェ釜山 2Dレイアウト例 · 公式図面ではありません' },
+      zh: { entryTitle: '查看 3D 布局示例 · 非官方平面图', entrySub: '点击激活', entryMeta: ' · 默认 0KB · 点击后才加载', chip: '3D 布局示例 · 非官方平面图', hint: '拖动旋转 · 双指/滚轮缩放', close: '关闭 / 休眠', loading: '正在加载 3D…', presets: { overview: '全景', room: '客房', tub: '桧木浴池' }, fallback: '此设备无法显示 3D。请查看 2D 布局示例。', fallbackLink: '查看 2D 布局示例', fallbackAlt: '#019 伊济釜山 2D 布局示例 · 非官方平面图' },
+    };
+    let v3dViewer = null;
+    let v3dState = 'idle'; // idle | loading | active | closed | error
+    let v3dStayId = null;
+
+    function v3dEl(id) { return document.getElementById(id); }
+
+    function applyV3DLang() {
+      const u = V3D_UI[currentLang] || V3D_UI.ko;
+      if (!v3dEl('v3dEntry')) return;
+      v3dEl('v3dEntryTitle').textContent = u.entryTitle;
+      v3dEl('v3dEntrySub').textContent = u.entrySub;
+      v3dEl('v3dEntryMeta').textContent = u.entryMeta;
+      v3dEl('v3dEntry').setAttribute('aria-label', u.entryTitle + ' — ' + u.entrySub);
+      v3dEl('v3dChipTitle').textContent = u.chip;
+      v3dEl('v3dHint').textContent = u.hint;
+      v3dEl('v3dCloseTxt').textContent = u.close;
+      v3dEl('v3dLoadingTxt').textContent = u.loading;
+      v3dEl('v3dFallbackTxt').textContent = u.fallback;
+      v3dEl('v3dFallbackLink').textContent = u.fallbackLink;
+      const fimg = v3dEl('v3dFallbackImg');
+      if (fimg) fimg.alt = u.fallbackAlt;
+      document.querySelectorAll('.v3d-preset').forEach(b => { b.textContent = u.presets[b.dataset.preset] || b.dataset.preset; });
+      const cv = document.querySelector('#v3dStage canvas');
+      if (cv) cv.setAttribute('aria-label', u.chip);
+      v3dEl('v3dStage').setAttribute('aria-label', u.chip);
+    }
+
+    function markV3DPreset(name) {
+      document.querySelectorAll('.v3d-preset').forEach(b => {
+        const on = b.dataset.preset === name;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function showV3DFallback(reason, err) {
+      v3dState = 'error';
+      v3dEl('v3dLoading').hidden = true;
+      v3dEl('v3dFallback').hidden = false;
+      const fimg = v3dEl('v3dFallbackImg');
+      if (fimg) { if (!fimg.getAttribute('src')) fimg.src = V3D_FALLBACK_SVG; fimg.hidden = false; }
+      if (err) { try { console.warn('[v3d] fallback:', reason, err && err.message ? err.message : err); } catch (_) {} }
+      trackEvent('viewer3d_fallback', { reason: String(reason) });
+      trackEvent('room3d_open', { stay_id: V3D_STAY_ID, mode: 'svg', lang: currentLang });
+    }
+
+    function loadViewerScript() {
+      return new Promise((resolve, reject) => {
+        if (window.HKSViewer3D) return resolve(window.HKSViewer3D);
+        const s = document.createElement('script');
+        s.src = V3D_SCRIPT_SRC;
+        s.async = true;
+        s.onload = () => window.HKSViewer3D ? resolve(window.HKSViewer3D) : reject(new Error('viewer3d.js did not register'));
+        s.onerror = () => reject(new Error('viewer3d.js load failed'));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function activate3D() {
+      if (activeId !== V3D_STAY_ID) return;
+      if (v3dState === 'loading' || v3dState === 'active') return;
+      v3dState = 'loading';
+      v3dEl('v3dEntry').hidden = true;
+      v3dEl('v3dEntry').setAttribute('aria-expanded', 'true');
+      v3dEl('v3dViewer').hidden = false;
+      v3dEl('v3dFallback').hidden = true;
+      v3dEl('v3dLoading').hidden = false;
+      trackEvent('viewer3d_activate_click', { stay_id: V3D_STAY_ID, lang: currentLang });
+      try {
+        // 진입 버튼을 누른 뒤에만 viewer3d.js → 내부에서 Three.js r160 + OrbitControls 로드
+        const mod = await loadViewerScript();
+        if (v3dState !== 'loading') return; // 로딩 중 닫힘
+        const stage = v3dEl('v3dStage');
+        const ctrl = await mod.mountViewer3D(stage, {
+          getLang: () => currentLang,
+          onPreset: (p) => markV3DPreset(p),
+          onContextLost: () => {
+            if (v3dViewer) { try { v3dViewer.dispose(); } catch (_) {} v3dViewer = null; }
+            showV3DFallback('webgl_context_lost');
+          },
+        });
+        if (v3dState !== 'loading') { try { ctrl.dispose(); } catch (_) {} return; }
+        v3dViewer = ctrl;
+        v3dState = 'active';
+        v3dEl('v3dLoading').hidden = true;
+        markV3DPreset('overview');
+        applyV3DLang();
+        trackEvent('viewer3d_active', { lib: v3dViewer.libSource });
+        trackEvent('room3d_open', { stay_id: V3D_STAY_ID, mode: '3d', lang: currentLang });
+        try { stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+      } catch (err) {
+        showV3DFallback(err && err.message ? err.message : String(err), err);
+      }
+    }
+
+    function close3D(opts) {
+      opts = opts || {};
+      const wasActive = v3dState === 'active' || v3dState === 'loading';
+      if (v3dState === 'loading') v3dState = 'closed';
+      if (v3dViewer) { try { v3dViewer.dispose(); } catch (e) {} v3dViewer = null; }
+      v3dState = 'closed';
+      if (!v3dEl('v3dViewer')) return;
+      v3dEl('v3dViewer').hidden = true;
+      v3dEl('v3dEntry').hidden = false;
+      v3dEl('v3dEntry').setAttribute('aria-expanded', 'false');
+      v3dEl('v3dLoading').hidden = true;
+      if (wasActive && !opts.silent) trackEvent('viewer3d_close', { stay_id: V3D_STAY_ID, lang: currentLang });
+    }
+
+    function syncRoom3DForStay(id) {
+      const wrap = v3dEl('v3dWrap');
+      if (!wrap) return;
+      if (v3dStayId !== id) {
+        if (v3dState === 'active' || v3dState === 'loading' || v3dViewer) close3D({ silent: true });
+        v3dStayId = id;
+      }
+      const on = id === V3D_STAY_ID;
+      wrap.hidden = !on;
+      if (on) applyV3DLang();
+    }
+
+    (function initViewer3D() {
+      const entry = v3dEl('v3dEntry');
+      if (!entry) return;
+      entry.addEventListener('click', activate3D);
+      v3dEl('v3dClose').addEventListener('click', () => close3D({}));
+      document.querySelectorAll('.v3d-preset').forEach(b => b.addEventListener('click', () => {
+        if (v3dViewer) v3dViewer.presetTo(b.dataset.preset);
+      }));
+      window.__viewer3d = {
+        activate: activate3D,
+        close: () => close3D({}),
+        get state() { return v3dState; },
+        get viewer() { return v3dViewer; },
+        get lang() { return currentLang; },
+        svgFallbackUrl: V3D_FALLBACK_SVG,
+      };
+    })();
 
     let lastMobileLayout = isMobile();
     window.addEventListener('resize', () => {

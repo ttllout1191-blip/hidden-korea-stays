@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 356" role="img" aria-label="부산 바다 앞 료칸 배치 예시 — 침대, 야외 히노끼탕, 유리문과 테라스, 바다. 공식 평면도가 아닙니다."><title>부산 바다 앞 료칸 배치 예시 (공식 평면도 아님)</title><style>.bg{fill:url(#bgG)}.bgL{fill:url(#bgL)}
+.sea{fill:url(#seaG)}.haze{fill:url(#hazeG)}.hor{fill:url(#horG)}
+.shim{fill:none;stroke:#e9f1f6;stroke-width:.8;stroke-linecap:round;opacity:.3}
+.gsh{fill:url(#shR)}.gsh2{fill:url(#shR);opacity:.85}
+.baseTop{fill:#eae5dc}.baseLipY{fill:#dcd3c5}.baseLipX{fill:#b6ab9b}
+.baseLF{fill:url(#baseLF)}.baseRF{fill:url(#baseRF)}
+.lipSh{fill:none;stroke:#3a3229;stroke-width:.8;opacity:.45}
+.edgeD{fill:none;stroke:#332c24;stroke-width:.9;opacity:.6}
+.edgeL{fill:none;stroke:#fffaf0;stroke-width:.7;opacity:.6}
+.wb{fill:url(#wbG)}.wa{fill:url(#waG)}.wTop{fill:#f6f1e8}.wEnd{fill:#bcb1a0}
+.cutLn{fill:none;stroke:#c4b7a2;stroke-width:.6;opacity:.85}
+.aoUpY{fill:url(#aoUp)}
+.flr{fill:url(#floorG)}.pk{fill:#fff1d8;fill-opacity:.14}
+.pl{fill:none;stroke:#7a5934;stroke-width:.6;opacity:.34}
+.gr{fill:none;stroke:#7f5f3a;stroke-width:.5;opacity:.2}
+.sheen{fill:#bfdcec;fill-opacity:.2}
+.aoFA{fill:url(#aoFA)}.aoFB{fill:url(#aoFB)}
+.flEdge{fill:none;stroke:#8f6a3f;stroke-width:1.1;opacity:.75}
+.bedSh{fill:url(#bedSh)}
+.frX{fill:#583820}.frY{fill:#7c5333}.frT{fill:#8a6039}
+.hiLine{fill:none;stroke:#c9a274;stroke-width:.6;opacity:.5}
+.mtX{fill:#c7beac}.mtY{fill:#e0d8c8}.mtT{fill:#f5f0e5}
+.duvT{fill:url(#duvG)}.duvY{fill:#d3cabb}.duvX{fill:#bdb4a2}
+.fold{fill:#f9f5ed}.foldSh{fill:none;stroke:#b3a997;stroke-width:.6;opacity:.75}
+.wr{fill:none;stroke:#b0a591;stroke-width:.7;opacity:.7;stroke-linecap:round}
+.thT{fill:url(#throwG)}.thY{fill:#31435a}.thX{fill:#273648}
+.thSh{fill:none;stroke:#283748;stroke-width:1.4;opacity:.5;stroke-linecap:round}
+.wrf{fill:none;stroke:#93a8ba;stroke-width:.75;opacity:.55;stroke-linecap:round}
+.pilSh{fill:#776e58;opacity:.25}
+.pilX{fill:#c6bdac}.pilY{fill:#dcd4c3}
+.pilV{fill:url(#pillowG)}
+.pilSeam{fill:none;stroke:#c5bca9;stroke-width:.6;opacity:.85}
+.gls{fill:url(#glassG);stroke:#eaf3f7;stroke-opacity:.45;stroke-width:.5}
+.glB{fill:url(#glHi)}
+.glC{fill:#fff;opacity:.32}.glTop{fill:#d3e8f3;opacity:.3}
+.brX{fill:#221c17}.brY{fill:#463c33}.brT{fill:#5f5246}
+.brHi{fill:none;stroke:#a3937e;stroke-width:.55;opacity:.65}
+.dk{fill:url(#deckG)}.dkL{fill:#ffd9a6;fill-opacity:.08}
+.bl{fill:none;stroke:#4a2e16;stroke-width:.6;opacity:.42}
+.gr2{fill:none;stroke:#43280f;stroke-width:.5;opacity:.26}
+.dkAO1{fill:url(#dkAO1)}.dkAO2{fill:url(#dkAO2)}
+.dkEdge{fill:none;stroke:#5d3c1e;stroke-width:1.1;opacity:.8}
+.tubSh{fill:url(#tubSh)}.tubB{fill:url(#tubG)}
+.stHi{fill:#fff3d8;opacity:.26}.stSh{fill:#2a1606;opacity:.2}
+.stv{fill:none;stroke:#43290f;stroke-width:.55;opacity:.5}
+.tubBot{fill:none;stroke:#2a1808;stroke-width:1.4;opacity:.55}
+.rim{fill:url(#rimG);stroke:#8b6131;stroke-width:.55;stroke-opacity:.65}
+.tin{fill:url(#tubIn)}.tinHi{fill:none;stroke:#c79b64;stroke-width:1;opacity:.6}
+.wat{fill:url(#waterG);stroke:#0c2f3a;stroke-width:.7;stroke-opacity:.65}
+.watSh{fill:none;stroke:#0b2831;stroke-width:1.3;opacity:.5}
+.watHi{fill:none;stroke:#e6f7f5;stroke-linecap:round;opacity:.62}
+.rip{fill:none;stroke:#cdeeee;stroke-width:.7;opacity:.42}
+.stm{fill:none;stroke:url(#steamG);stroke-width:1.5;stroke-linecap:round;opacity:.78}
+.parX{fill:#a89d8c}.parY{fill:#d0c6b6}.parT{fill:#eee8dc}
+.parX2{fill:#9a8f7e}
+.parHi{fill:none;stroke:#fbf7ef;stroke-width:.7;opacity:.7}
+.ld{fill:none;stroke:#332b23;stroke-width:.8;opacity:.9}
+.dot{fill:#2b241d}
+.cardEdge{fill:none;stroke:#8f8576;stroke-opacity:.4;stroke-width:.8}
+text{font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Hiragino Sans','Yu Gothic','PingFang SC','Microsoft YaHei','Noto Sans CJK KR',sans-serif}
+.lb{font-size:11.2px;font-weight:600;fill:#2a231c;letter-spacing:.02em}
+.lbs{font-size:11px;font-weight:600;fill:#e8f1f5;letter-spacing:.16em}
+.cp{font-size:9.6px;font-weight:500;fill:#ccd9e2;letter-spacing:.02em}</style><defs><clipPath id="card"><rect x="1" y="1" width="398" height="354" rx="20"/></clipPath><linearGradient id="bgG" y2="1"><stop offset="0" stop-color="#e9e4dc"/><stop offset=".45" stop-color="#d6cfc4"/><stop offset="1" stop-color="#a9a092"/></linearGradient><radialGradient id="bgL" cx=".18" cy=".1" r=".95"><stop offset="0" stop-color="#fffdf8b2"/><stop offset="1" stop-color="#fffdf800"/></radialGradient><linearGradient id="seaG" gradientUnits="userSpaceOnUse" x1="0" y1="257" x2="0" y2="356"><stop offset="0" stop-color="#8ca3b2"/><stop offset=".07" stop-color="#5a7588"/><stop offset=".4" stop-color="#2c4254"/><stop offset="1" stop-color="#131f2a"/></linearGradient><linearGradient id="horG"><stop offset="0" stop-color="#dce9f100"/><stop offset=".2" stop-color="#dce9f16b"/><stop offset=".68" stop-color="#dce9f18f"/></linearGradient><linearGradient id="hazeG" gradientUnits="userSpaceOnUse" x1="0" y1="231" x2="0" y2="257"><stop offset="0" stop-color="#a9bfce00"/><stop offset="1" stop-color="#a9bfce80"/></linearGradient><radialGradient id="shR"><stop offset="0" stop-color="#1d1812b8"/><stop offset=".42" stop-color="#1d181275"/><stop offset=".78" stop-color="#1d181226"/><stop offset="1" stop-color="#1d181200"/></radialGradient><linearGradient id="baseLF" gradientUnits="userSpaceOnUse" x1="30" y1="122" x2="250" y2="250"><stop offset="0" stop-color="#bbaf9e"/><stop offset=".5" stop-color="#a09585"/><stop offset="1" stop-color="#827768"/></linearGradient><linearGradient id="baseRF" gradientUnits="userSpaceOnUse" x1="240" y1="250" x2="332" y2="198"><stop offset="0" stop-color="#8c8172"/><stop offset=".55" stop-color="#796e60"/><stop offset="1" stop-color="#5d554b"/></linearGradient><linearGradient id="wbG" gradientUnits="userSpaceOnUse" x1="118" y1="92" x2="40" y2="60"><stop offset="0" stop-color="#dfcfb4"/><stop offset=".45" stop-color="#d2c2a8"/><stop offset="1" stop-color="#b8ad9c"/></linearGradient><linearGradient id="waG" gradientUnits="userSpaceOnUse" x1="112" y1="52" x2="244" y2="106"><stop offset="0" stop-color="#ecd8b6"/><stop offset=".42" stop-color="#dfcaaa"/><stop offset="1" stop-color="#b3b4b0"/></linearGradient><linearGradient id="aoUp" y1="1" x2="0"><stop offset="0" stop-color="#3a261257"/><stop offset="1" stop-color="#3a261200"/></linearGradient><linearGradient id="floorG" gradientUnits="userSpaceOnUse" x1="79" y1="96" x2="197" y2="164"><stop offset="0" stop-color="#ddb585"/><stop offset=".48" stop-color="#d2a978"/><stop offset=".82" stop-color="#c4a482"/><stop offset="1" stop-color="#b7a390"/></linearGradient><linearGradient id="aoFA" gradientUnits="userSpaceOnUse" x1="177" y1="105" x2="168" y2="110"><stop offset="0" stop-color="#2d1c0c61"/><stop offset="1" stop-color="#2d1c0c00"/></linearGradient><linearGradient id="aoFB" gradientUnits="userSpaceOnUse" x1="79" y1="96" x2="88" y2="101"><stop offset="0" stop-color="#2d1c0c57"/><stop offset="1" stop-color="#2d1c0c00"/></linearGradient><radialGradient id="warmGl"><stop offset="0" stop-color="#ffcf8c57"/><stop offset="1" stop-color="#ffcf8c00"/></radialGradient><radialGradient id="bedSh"><stop offset="0" stop-color="#1e150c85"/><stop offset=".5" stop-color="#1e150c38"/><stop offset="1" stop-color="#1e150c00"/></radialGradient><radialGradient id="duvG" cx=".42" cy=".28" r=".85"><stop offset="0" stop-color="#f7f3ea"/><stop offset=".55" stop-color="#ece5d7"/><stop offset="1" stop-color="#dbd2c1"/></radialGradient><linearGradient id="throwG" gradientUnits="userSpaceOnUse" x1="112" y1="90" x2="98" y2="122"><stop offset="0" stop-color="#6b7d8f"/><stop offset=".55" stop-color="#4d6072"/><stop offset="1" stop-color="#3a4b5c"/></linearGradient><radialGradient id="pillowG" cx=".4" cy=".28" r=".8"><stop offset="0" stop-color="#fdfaf4"/><stop offset=".55" stop-color="#f0eadc"/><stop offset="1" stop-color="#d3cab8"/></radialGradient><linearGradient id="glassG" gradientUnits="userSpaceOnUse" x1="0" y1="82" x2="0" y2="190"><stop offset="0" stop-color="#86b0c6b8"/><stop offset=".45" stop-color="#a9c4cb57"/><stop offset="1" stop-color="#f6d8a652"/></linearGradient><linearGradient id="glHi" x2="0" y2="1"><stop offset="0" stop-color="#ffffff8c"/><stop offset="1" stop-color="#ffffff08"/></linearGradient><linearGradient id="deckG" gradientUnits="userSpaceOnUse" x1="197" y1="164" x2="280" y2="212"><stop offset="0" stop-color="#c08a59"/><stop offset=".52" stop-color="#a67240"/><stop offset="1" stop-color="#835832"/></linearGradient><linearGradient id="dkAO1" gradientUnits="userSpaceOnUse" x1="197" y1="164" x2="207" y2="170"><stop offset="0" stop-color="#1e10045c"/><stop offset="1" stop-color="#1e100400"/></linearGradient><linearGradient id="dkAO2" gradientUnits="userSpaceOnUse" x1="276" y1="209" x2="266" y2="204"><stop offset="0" stop-color="#1a0e0461"/><stop offset="1" stop-color="#1a0e0400"/></linearGradient><radialGradient id="tubSh"><stop offset="0" stop-color="#180e048f"/><stop offset=".55" stop-color="#180e043d"/><stop offset="1" stop-color="#180e0400"/></radialGradient><linearGradient id="tubG" gradientUnits="userSpaceOnUse" x1="212" y1="0" x2="268" y2="0"><stop offset="0" stop-color="#553a1c"/><stop offset=".15" stop-color="#8f6336"/><stop offset=".34" stop-color="#d6a367"/><stop offset=".64" stop-color="#a4733f"/><stop offset="1" stop-color="#4a2f16"/></linearGradient><linearGradient id="rimG" gradientUnits="userSpaceOnUse" x1="212" y1="153" x2="268" y2="177"><stop offset="0" stop-color="#f2d098"/><stop offset=".45" stop-color="#dcb077"/><stop offset="1" stop-color="#a87a47"/></linearGradient><linearGradient id="tubIn" gradientUnits="userSpaceOnUse" x1="0" y1="153" x2="0" y2="177"><stop offset="0" stop-color="#32220f"/><stop offset="1" stop-color="#6b4a28"/></linearGradient><radialGradient id="waterG" cx=".42" cy=".34" r=".72"><stop offset="0" stop-color="#86cabe"/><stop offset=".34" stop-color="#42928e"/><stop offset="1" stop-color="#123c4a"/></radialGradient><linearGradient id="steamG" gradientUnits="userSpaceOnUse" x1="0" y1="132" x2="0" y2="168"><stop offset="0" stop-color="#ffffff00"/><stop offset=".5" stop-color="#ffffff75"/><stop offset="1" stop-color="#ffffff00"/></linearGradient></defs><g clip-path="url(#card)">
+<rect class="bg" x="1" y="1" width="398" height="354" rx="20"/>
+<rect class="bgL" x="1" y="1" width="398" height="354"/>
+<rect class="sea" x="1" y="257" width="398" height="98"/>
+<rect class="haze" x="1" y="231" width="398" height="27"/>
+<path class="shim" d="M212 260H220M236 260H247M258 260H263M276 260H288M301 260H306M322 260H333M348 260H353M368 260H377M226 266H236M250 266H258M270 266H283M297 266H305M322 266H333M348 266H360M374 266H384M214 274H226M244 274H257M272 274H280M300 274H316M336 274H349M364 274H378M232 286H244M260 286H276M302 286H312M330 286H348M370 286H381M286 303H304M326 303H338M352 303H370"/>
+<rect class="hor" x="1" y="256" width="398" height="1.4"/>
+<ellipse class="gsh" cx="206" cy="196" rx="176" ry="64" transform="rotate(12.8 206 196)"/>
+<ellipse class="gsh2" cx="202" cy="192" rx="144" ry="48" transform="rotate(12.8 202 192)"/>
+<polygon class="baseTop" points="121,69 330,189 238,242 29,122"/>
+<polygon class="baseLipY" points="29,122 238,242 238,245 29,124"/>
+<polygon class="baseLipX" points="330,189 238,242 238,245 330,192"/>
+<polygon class="baseLF" points="29,124 238,245 238,258 29,137"/>
+<polygon class="baseRF" points="330,192 238,245 238,258 330,205"/>
+<path class="lipSh" d="M29 124L238 245M238 245L330 192"/>
+<path class="edgeD" d="M29 137L238 258M238 258L330 205"/>
+<path class="edgeL" d="M29 122L238 242M238 242L330 189"/>
+<polygon class="wb" points="121,74 38,122 38,66 121,18"/>
+<polygon class="wa" points="121,74 239,142 239,87 121,18"/>
+<polygon class="wTop" points="121,18 38,66 34,63 116,16"/>
+<polygon class="wTop" points="121,18 239,87 244,84 126,16"/>
+<polygon class="wEnd" points="34,119 38,122 38,66 34,63"/>
+<polygon class="wEnd" points="244,140 239,142 239,87 244,84"/>
+<path class="cutLn" d="M121 18L38 66M121 18L239 87"/>
+<polygon class="aoUpY" points="121,74 239,142 239,136 121,68"/>
+<polygon class="aoUpY" points="121,74 38,122 38,115 121,68"/>
+<polygon class="flr" points="121,74 239,142 157,190 38,122"/>
+<path class="pk" d="M111 80L229 148L219 154L100 86ZM90 92L208 160L198 166L80 98ZM69 104L188 172L177 178L59 110ZM49 116L167 184L157 190L38 122Z"/>
+<path class="pl" d="M111 80L229 148M100 86L219 154M90 92L208 160M80 98L198 166M69 104L188 172M59 110L177 178M49 116L167 184"/>
+<path class="gr" d="M125 81L177 111M144 106L211 144M135 124L197 160M96 125L163 164M86 142L152 181"/>
+<ellipse cx="121" cy="112" rx="62" ry="33" transform="rotate(12 121 112)" fill="url(#warmGl)"/>
+<polygon class="sheen" points="232,146 163,186 130,167 199,127"/>
+<polygon class="aoFA" points="121,74 239,142 231,147 113,79"/>
+<polygon class="aoFB" points="121,74 129,79 47,126 38,122"/>
+<path class="flEdge" d="M38 122L157 190"/>
+<ellipse class="bedSh" cx="121" cy="115" rx="55" ry="27" transform="rotate(116 121 115)"/>
+<polygon class="frY" points="64,121 102,143 102,135 64,113"/>
+<polygon class="frX" points="170,104 102,143 102,135 170,96"/>
+<polygon class="frT" points="132,74 170,96 102,135 64,113"/>
+<path class="hiLine" d="M64 113L102 135"/>
+<polygon class="mtY" points="66,113 102,133 102,126 66,105"/>
+<polygon class="mtX" points="167,96 102,133 102,126 167,88"/>
+<polygon class="mtT" points="131,67 167,88 102,126 66,105"/>
+<polygon class="duvT" points="107,80 144,102 102,126 65,105"/>
+<polygon class="duvY" points="65,112 102,134 102,126 65,105"/>
+<polygon class="duvX" points="144,109 102,134 102,126 144,102"/>
+<polygon class="fold" points="107,80 143,101 137,105 100,84"/>
+<path class="foldSh" d="M100 84L137 105"/>
+<path class="wr" d="M103 88Q111 93 119 96M104 98Q114 104 123 108M93 91Q98 95 102 96"/>
+<polygon class="thT" points="87,91 124,113 102,126 65,104"/>
+<polygon class="thY" points="65,113 102,134 102,126 65,104"/>
+<polygon class="thX" points="124,122 102,134 102,126 124,113"/>
+<path class="thSh" d="M87 91L124 113"/>
+<path class="wrf" d="M85 97Q96 103 105 107M85 106Q96 113 107 117M75 101Q82 106 87 108"/>
+<polygon class="pilSh" points="132,71 161,87 143,98 115,81"/>
+<polygon class="pilY" points="117,80 144,96 144,92 117,76" stroke="#dcd4c3" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon class="pilX" points="160,87 144,96 144,92 160,83" stroke="#c8bfae" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon class="pilV" points="132,67 160,83 144,91 117,76" stroke="#efe9da" stroke-width="2.6" stroke-linejoin="round"/>
+<path class="pilSeam" d="M127 72L150 86"/>
+<polygon class="brY" points="156,189 159,190 159,188 156,187"/>
+<polygon class="brX" points="240,144 159,190 159,188 240,142"/>
+<polygon class="gls" points="236,142 199,163 199,112 236,91"/>
+<polygon class="glB" points="230,96 226,99 215,127 219,124"/>
+<polygon class="gls" points="196,165 160,186 160,135 196,114"/>
+<polygon class="glB" points="190,119 186,121 175,150 179,147"/>
+<path class="glC" d="M223 102L222 103L216 120L217 120ZM184 125L183 126L176 143L177 142Z"/>
+<path class="glTop" d="M236 91L199 112L199 119L236 98ZM196 114L160 135L160 141L196 120Z"/>
+<polygon class="brY" points="234,142 237,143 237,91 234,90"/>
+<polygon class="brX" points="240,142 237,143 237,91 240,90"/>
+<polygon class="brT" points="237,88 240,90 237,91 234,90"/>
+<polygon class="brY" points="195,164 198,166 198,114 195,113"/>
+<polygon class="brX" points="201,164 198,166 198,114 201,112"/>
+<polygon class="brT" points="198,111 201,112 198,114 195,113"/>
+<polygon class="brY" points="156,187 159,188 159,137 156,135"/>
+<polygon class="brX" points="161,187 159,188 159,137 161,135"/>
+<polygon class="brT" points="159,134 161,135 159,137 156,135"/>
+<polygon class="brY" points="156,137 159,138 159,135 156,133"/>
+<polygon class="brX" points="240,92 159,138 159,135 240,88"/>
+<polygon class="brT" points="237,87 240,88 159,135 156,133"/>
+<path class="brHi" d="M240 88L159 135"/>
+<polygon class="dk" points="239,142 321,189 238,237 157,190"/>
+<path class="dkL" d="M235 145L316 192L307 197L225 150ZM216 155L298 203L289 208L207 161ZM198 166L279 213L270 218L189 171ZM180 177L261 224L252 229L170 182ZM161 187L243 234L238 237L157 190Z"/>
+<path class="bl" d="M235 145L316 192M225 150L307 197M216 155L298 203M207 161L289 208M198 166L279 213M189 171L270 218M180 177L261 224M170 182L252 229M161 187L243 234"/>
+<path class="gr2" d="M241 145L282 169M244 167L297 197M205 166L249 191M189 178L226 199M198 204L242 230"/>
+<polygon class="dkAO1" points="239,142 250,148 167,196 157,190"/>
+<polygon class="dkAO2" points="309,183 317,187 238,233 230,228"/>
+<path class="dkEdge" d="M157 190L238 237M321 189L238 237"/>
+<ellipse class="tubSh" cx="245" cy="192" rx="37" ry="21"/>
+<ellipse cx="240" cy="189" rx="28" ry="16" fill="#33200d"/>
+<path class="tubB" d="M212 165L212 189A28 16 0 0 0 268 189L268 165Z"/>
+<polygon class="stHi" points="259,177 249,180 249,204 259,201"/>
+<polygon class="stSh" points="233,181 223,178 223,201 233,204"/>
+<path class="stv" d="M267 168L267 192M265 172L265 196M262 175L262 199M257 177L257 201M252 179L252 203M246 181L246 204M240 181L240 205M234 181L234 204M228 179L228 203M222 177L222 201M218 175L218 199M215 172L215 196M213 168L213 192"/>
+<path class="tubBot" d="M212 189A28 16 0 0 0 268 189"/>
+<ellipse class="rim" cx="240" cy="165" rx="28" ry="16"/>
+<ellipse class="tin" cx="240" cy="166" rx="24" ry="14"/>
+<path class="tinHi" d="M216 166A24 14 0 0 1 264 166"/>
+<ellipse class="wat" cx="240" cy="168" rx="21" ry="12"/>
+<path class="watSh" d="M219 168A21 12 0 0 1 261 168"/>
+<path class="watHi" stroke-width="1.1" d="M220 165A21 12 0 0 1 228 158"/><path class="watHi" stroke-width="0.8" d="M231 157A21 12 0 0 1 236 156"/><path class="watHi" stroke-width="0.9" d="M259 172A21 12 0 0 1 256 176"/>
+<ellipse class="rip" cx="236" cy="171" rx="7.5" ry="2.1"/>
+<ellipse class="rip" cx="247" cy="165" rx="5" ry="1.4"/>
+<ellipse class="rip" cx="231" cy="165" rx="3.6" ry="1"/>
+<path class="stm" d="M232 163c-3.4-5 3.4-8 0-13c-2.8-4.2 1.6-6.6 0-10.6M242 161c2.8-4.2-2.8-6.8 0-11c1.8-2.6 0.3-4.6-0.3-6.8M251 164c-2.4-3.6 2.4-6 0-9.4"/>
+<polygon class="parY" points="235,235 238,237 238,222 235,221"/>
+<polygon class="parX" points="324,187 238,237 238,222 324,173"/>
+<polygon class="parT" points="321,171 324,173 238,222 235,221"/>
+<polygon class="parY" points="157,190 238,237 238,222 157,175"/>
+<polygon class="parX2" points="241,235 238,237 238,222 241,221"/>
+<polygon class="parT" points="160,174 241,221 238,222 157,175"/>
+<path class="parHi" d="M324 173L238 222M157 175L238 222"/>
+<text class="lb" data-r3d="room" x="137" y="157" text-anchor="middle">객실</text>
+<text class="lb" data-r3d="bed" x="114" y="102" text-anchor="middle">침대</text>
+<circle class="dot" cx="218" cy="112" r="1.7"/>
+<path class="ld" d="M219 111L260 82H265"/>
+<text class="lb" data-r3d="glass" x="268" y="85" text-anchor="start">유리문·테라스</text>
+<circle class="dot" cx="263" cy="156" r="1.7"/>
+<path class="ld" d="M265 155L297 116H302"/>
+<text class="lb" data-r3d="tub" x="305" y="120" text-anchor="start">야외 히노끼탕</text>
+<text class="lbs" data-r3d="sea" x="349" y="324" text-anchor="middle">바다 앞</text>
+<text class="cp" data-r3d="note" x="18" y="341" text-anchor="start">배치 예시 보기 · 공식 평면도 아님</text>
+</g>
+<rect class="cardEdge" x="1" y="1" width="398" height="354" rx="20"/></svg>
