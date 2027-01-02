@@ -1,11 +1,15 @@
 /*
- * viewer3d.js — HKS #019 이제 부산 · 3D cutaway diorama viewer (시안)
+ * viewer3d.js — HKS #019 이제 부산 · "extruded top-down floor plan" 뷰어 (v2)
  * ------------------------------------------------------------------
+ * · 스타일: 네이버 부동산 평면도처럼 밝은 화이트/웜 아이보리 스튜디오 배경 + 낮게 돌출된 차콜 벽(0.55) +
+ *   거의 수직인 탑다운 카메라(polar 기본 0.62 rad) + 미니 라벨 오버레이(침실 · 유리문 · 테라스 · 히노끼탕 · 바다 방향).
  * · Three.js r160 ESM + OrbitControls · 0원 · 로컬 벤더 우선(오프라인) → 실패 시 jsDelivr CDN 폴백
  * · 이 파일은 진입 버튼을 "눌렀을 때만" <script>로 지연 주입된다 (초기 로딩 0KB · 클래식 스크립트).
  *   내부에서 three.module.min.js + OrbitControls 를 로컬 vendor 에서 동적 import → 실패 시 CDN 폴백.
+ * · 조작: 좌우 회전(azimuth) 자유 · 수직(polar 0.15~0.95) 제한 · 확대/축소 고정 · 패닝 없음.
  * · stays.json #019 사실만 표현: 침대 1 · 슬라이딩 유리문/테라스 · 야외 히노끼탕(수증기·잔물결) · 바다 방향.
  *   치수·면적·평수 표기 없음. "배치 예시 · 공식 평면도 아님" 문구는 UI(preview.html)에서 4개 언어로 표시.
+ * · 씬 데이터는 ROOM3D_SCENES 레지스트리(variants) → 호텔 등급/펜션 층별 탭으로 그대로 확장 가능.
  */
 
 (function () {
@@ -102,19 +106,58 @@ function roundedBoxGeo(w, h, d, r = 0.05, seg = 3) {
 }
 
 /* ------------------------------------------------------------------ */
-/* camera presets (#019 · 3개)                                          */
+/* room3d scene registry — "extruded top-down floor plan" (2.5D)      */
 /* ------------------------------------------------------------------ */
-const PRESETS = {
-  overview: { pos: [8.8, 4.72, 10.5], target: [0.0, 0.66, 1.1], fov: 38 },
-  room: { pos: [1.98, 1.86, 1.24], target: [-0.82, 0.55, -0.86], fov: 54 },
-  tub: { pos: [3.95, 1.98, 1.75], target: [1.05, 0.44, 2.28], fov: 35 },
+/* 네이버 부동산 평면도처럼: 얇게 튀어나온 낮은 돌출 벽(차콜) + 밝은 스튜디오 배경 + 거의 수직인 탑다운 카메라.
+ *
+ * 확장 포인트 (호텔 디럭스/럭셔리/스위트/로열 · 펜션 1F/2F/3F 등):
+ *   ROOM3D_SCENES[sceneId].variants[variantId] 에 room/deck/door/tub/sea/presets/labels 를 정의하고
+ *   mountViewer3D(stage, { sceneId, variantId }) 로 선택한다. variant 가 여럿이면 상단 탭이 그대로 이 데이터에 매핑된다.
+ */
+const ROOM3D_SCENES = {
+  '019': {
+    id: '019',
+    kind: 'stay', // stay | hotel | pension
+    defaultVariant: 'default',
+    variants: {
+      default: {
+        room: { x0: -2.2, x1: 2.2, z0: -1.75, z1: 1.35, wallT: 0.22, wallH: 0.55 },
+        deck: { z0: 1.56, z1: 3.56 },
+        door: { x0: -1.95, x1: 1.95, zA: 1.405, zB: 1.475, h: 0.48, rail: 0.05 },
+        tub: { x: 0.0, z: 2.80, R: 0.575, H: 0.64, N: 30 },
+        sea: { z0: 3.70, z1: 4.92, halfW: 4.1 },
+        // polar = 수직에서 기울인 각도(rad) · azimuth = +Z(테라스/바다쪽)에서 +X 쪽으로 돈 각
+        presets: {
+          overview: { pos: [3.58, 11.52, 8.47], target: [-0.05, -0.08, 1.02], fov: 38, polar: 0.62, azimuth: 0.454 },
+          room: { pos: [2.10, 9.46, 5.28], target: [-0.01, 0.48, 0.06], fov: 44, polar: 0.56, azimuth: 0.384 },
+          tub: { pos: [0.81, 5.77, 6.81], target: [-0.20, -0.81, 2.02], fov: 35, polar: 0.64, azimuth: 0.209 },
+        },
+        labels: [
+          { id: 'bed', anchor: [1.30, 0.06, -0.55], kind: 'room', text: { ko: '침실', en: 'Bedroom', ja: '寝室', zh: '卧室' } },
+          { id: 'door', anchor: [0.0, 0.06, 1.06], kind: 'door', text: { ko: '유리문', en: 'Glass door', ja: 'ガラスドア', zh: '玻璃门' } },
+          { id: 'terrace', anchor: [-1.62, 0.06, 2.32], kind: 'deck', text: { ko: '테라스 · 히노끼탕', en: 'Terrace · Hinoki tub', ja: 'テラス・ヒノキ風呂', zh: '露台 · 桧木浴池' } },
+          { id: 'sea', anchor: [0.0, 0.04, 4.32], kind: 'sea', text: { ko: '바다 방향', en: 'Sea side', ja: '海の方向', zh: '海的方向' } },
+        ],
+      },
+    },
+  },
 };
+
+function resolveRoom3DScene(sceneId, variantId) {
+  const s = ROOM3D_SCENES[sceneId] || ROOM3D_SCENES['019'];
+  const vid = variantId && s.variants[variantId] ? variantId : s.defaultVariant;
+  const v = s.variants[vid];
+  return Object.assign({ id: s.id, kind: s.kind, variantId: vid, variantIds: Object.keys(s.variants) }, v);
+}
 
 /* ------------------------------------------------------------------ */
 /* mountViewer3D                                                       */
 /* ------------------------------------------------------------------ */
 async function mountViewer3D(stageEl, opts = {}) {
   await loadLibs();
+
+  const SCENE = resolveRoom3DScene(opts.sceneId || opts.stayId || '019', opts.variantId);
+  const PRESETS = SCENE.presets;
 
   const canvasHost = stageEl.querySelector('.v3d-canvas-host') || stageEl;
   const getLang = typeof opts.getLang === 'function' ? opts.getLang : () => 'ko';
@@ -342,39 +385,23 @@ async function mountViewer3D(stageEl, opts = {}) {
     }
   });
 
-  // 6) 모형 베이스 콘크리트 (단면 질감)
-  const concreteTex = canvasTex(512, 256, (g, w, h) => {
-    const rnd = mulberry32(97);
-    g.fillStyle = '#544b42';
-    g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 1400; i++) {
-      g.fillStyle = `rgba(${rnd() < 0.5 ? '255,245,230' : '20,16,12'},${0.02 + rnd() * 0.05})`;
-      g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 2);
-    }
-    for (let i = 0; i < 5; i++) {
-      g.fillStyle = 'rgba(20,16,12,0.14)';
-      g.fillRect(0, (i + 0.5) * (h / 5), w, 1.5);
-    }
-  });
-
-  // 7) 유리문 반사용 환경맵 (저녁 하늘 + 따뜻한 실내 밴드)
+  // 7) 유리문·물 반사용 환경맵 (밝은 스튜디오: 화이트 스카이 + 웜 아이보리 바닥)
   {
     const c = document.createElement('canvas');
     c.width = 512; c.height = 256;
     const g = c.getContext('2d');
     const lg = g.createLinearGradient(0, 0, 0, 256);
-    lg.addColorStop(0.0, '#1c2f48');
-    lg.addColorStop(0.36, '#3f5c79');
-    lg.addColorStop(0.49, '#c9926e');
-    lg.addColorStop(0.52, '#6b5847');
-    lg.addColorStop(0.62, '#2c241d');
-    lg.addColorStop(1.0, '#15110d');
+    lg.addColorStop(0.0, '#dfe9f2');
+    lg.addColorStop(0.38, '#f4f1ea');
+    lg.addColorStop(0.52, '#fff8ec');
+    lg.addColorStop(0.62, '#e8dcc8');
+    lg.addColorStop(1.0, '#cbbba3');
     g.fillStyle = lg;
     g.fillRect(0, 0, 512, 256);
-    // warm interior glow patch
-    const rg = g.createRadialGradient(150, 150, 4, 150, 150, 110);
-    rg.addColorStop(0, 'rgba(255,205,140,0.95)');
-    rg.addColorStop(1, 'rgba(255,205,140,0)');
+    // soft warm key glow
+    const rg = g.createRadialGradient(150, 120, 4, 150, 120, 110);
+    rg.addColorStop(0, 'rgba(255,244,225,0.9)');
+    rg.addColorStop(1, 'rgba(255,244,225,0)');
     g.fillStyle = rg;
     g.fillRect(0, 0, 512, 256);
     const eq = new THREE.CanvasTexture(c);
@@ -389,15 +416,17 @@ async function mountViewer3D(stageEl, opts = {}) {
   }
 
   /* ---------- materials ---------- */
-  const wallMat = track(new THREE.MeshStandardMaterial({ map: plasterTex, color: 0xffffff, roughness: 0.96, metalness: 0, envMapIntensity: 0.22 }));
-  const cutMat = track(new THREE.MeshStandardMaterial({ map: sectionTex, color: 0xffffff, roughness: 0.95, metalness: 0, envMapIntensity: 0.15 }));
-  const slabSideMat = track(new THREE.MeshStandardMaterial({ map: concreteTex, color: 0x9a8d7a, roughness: 0.95, metalness: 0, envMapIntensity: 0.12 }));
+  // 낮은 돌출 벽: 옆면은 깊은 차콜, 상단 컷면은 더 진한 차콜 (평면도 경계처럼 또렷하게)
+  const wallMat = track(new THREE.MeshStandardMaterial({ map: plasterTex, color: 0x3c3a37, roughness: 0.94, metalness: 0, envMapIntensity: 0.14 }));
+  const cutMat = track(new THREE.MeshStandardMaterial({ map: sectionTex, color: 0x1f1e1c, roughness: 0.9, metalness: 0, envMapIntensity: 0.12 }));
+  // 모형 받침(얕은 슬림 플린스) — 밝은 웜스톤
+  const slabSideMat = track(new THREE.MeshStandardMaterial({ map: sectionTex, color: 0xf2e9da, roughness: 0.94, metalness: 0, envMapIntensity: 0.12 }));
   const floorMat = track(new THREE.MeshStandardMaterial({ map: floorTex, color: 0xffffff, roughness: 0.46, metalness: 0, envMapIntensity: 0.5 }));
   const deckMat = track(new THREE.MeshStandardMaterial({ map: deckTex, color: 0xffffff, roughness: 0.84, metalness: 0, envMapIntensity: 0.25 }));
   const bronzeMat = track(new THREE.MeshStandardMaterial({ color: 0x2c2219, roughness: 0.36, metalness: 0.88, envMapIntensity: 1.25 }));
   const glassMat = track(new THREE.MeshPhysicalMaterial({
-    color: 0xa9c8d6, transparent: true, opacity: 0.2, roughness: 0.03, metalness: 0,
-    clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.7, side: THREE.DoubleSide, depthWrite: false,
+    color: 0x9fc6d8, transparent: true, opacity: 0.34, roughness: 0.03, metalness: 0,
+    clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.1, side: THREE.DoubleSide, depthWrite: false,
   }));
   const linenMat = track(new THREE.MeshStandardMaterial({ map: linenTex.clone(), color: 0xffffff, roughness: 0.95, metalness: 0, envMapIntensity: 0.12 }));
   linenMat.map.repeat.set(5, 5); track(linenMat.map);
@@ -414,125 +443,102 @@ async function mountViewer3D(stageEl, opts = {}) {
   const hinokiRimMat = track(new THREE.MeshStandardMaterial({ map: hinokiTex.clone(), color: 0xf6e2bd, roughness: 0.46, metalness: 0, envMapIntensity: 0.45 }));
   hinokiRimMat.map.repeat.set(6, 1); track(hinokiRimMat.map);
 
-  /* ---------- sky dome ---------- */
+  /* ---------- bright studio backdrop + soft sea band ---------- */
+  // 배경은 renderer alpha(투명) 위에 CSS의 화이트/웜 아이보리 스튜디오 그라데이션이 비친다.
+  // 테라스 앞 바깥쪽(+Z)에만 은은한 바다 띠를 깔아 방향감을 유지한다.
   {
-    const skyMat = track(new THREE.ShaderMaterial({
-      side: THREE.BackSide,
-      depthWrite: false,
-      uniforms: {},
-      vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `
-        varying vec3 vDir;
-        void main(){
-          vec3 d = normalize(vDir);
-          float h = d.y;
-          vec3 col;
-          vec3 seaDeep = vec3(0.030, 0.055, 0.085);
-          vec3 horizon = vec3(0.42, 0.44, 0.47);
-          vec3 mid = vec3(0.125, 0.215, 0.325);
-          vec3 zenith = vec3(0.035, 0.070, 0.125);
-          if (h < 0.0) {
-            col = mix(vec3(0.085, 0.145, 0.215), seaDeep, smoothstep(0.0, -0.35, h));
-          } else {
-            col = mix(horizon, mid, smoothstep(0.0, 0.20, h));
-            col = mix(col, zenith, smoothstep(0.16, 0.72, h));
-            float g = pow(max(dot(normalize(vec3(d.x, 0.0, d.z)), vec3(0.0, 0.0, 1.0)), 0.0), 3.0);
-            float band = exp(-pow(h / 0.13, 2.0));
-            col += vec3(0.52, 0.29, 0.14) * g * band * 0.55;
-          }
-          gl_FragColor = vec4(col, 1.0);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }`,
-    }));
-    const sky = new THREE.Mesh(track(new THREE.SphereGeometry(260, 48, 24)), skyMat);
-    sky.frustumCulled = false;
-    sky.renderOrder = -10;
-    scene.add(sky);
-  }
-
-  /* ---------- sea (어두운 겨울 동해 + 수평선 그라데이션) ---------- */
-  const seaUniforms = { uTime: { value: 0 } };
-  const SEA_Y = -0.56;
-  const SEA_Z0 = 3.22;
-  {
-    const seaMat = track(new THREE.ShaderMaterial({
-      uniforms: seaUniforms,
-      vertexShader: `varying vec3 vWorld; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWorld = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
-      fragmentShader: `
-        varying vec3 vWorld;
-        uniform float uTime;
-        void main(){
-          float dz = clamp((vWorld.z - ${SEA_Z0.toFixed(2)}) / 180.0, 0.0, 1.0);
-          vec3 nearC = vec3(0.030, 0.080, 0.120);
-          vec3 farC  = vec3(0.110, 0.195, 0.265);
-          vec3 col = mix(nearC, farC, pow(dz, 0.5));
-          col = mix(col, vec3(0.36, 0.40, 0.45), smoothstep(0.72, 1.0, dz));
-          // 넓은 너울의 밝기 변화 (겨울 동해)
-          float swell = 0.5 + 0.5 * sin(vWorld.z * 0.55 + sin(vWorld.x * 0.12 + uTime * 0.05) * 2.0 + uTime * 0.12);
-          col *= 0.86 + 0.22 * swell;
-          // 잔잔한 수평 물결 하이라이트
-          float w1 = sin(vWorld.z * 1.9 + uTime * 0.35 + sin(vWorld.x * 0.55 + uTime * 0.11) * 1.8);
-          float w2 = sin(vWorld.z * 3.4 - uTime * 0.22 + sin(vWorld.x * 0.9 - uTime * 0.17) * 2.2);
-          float gl = smoothstep(0.86, 1.0, w1 * 0.6 + w2 * 0.4 + 0.28);
-          float mask = smoothstep(0.008, 0.07, dz) * (1.0 - smoothstep(0.60, 0.9, dz));
-          col += vec3(0.42, 0.52, 0.62) * gl * mask * 0.42;
-          gl_FragColor = vec4(col, 1.0);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }`,
-      depthWrite: true,
-    }));
-    const sea = new THREE.Mesh(track(new THREE.PlaneGeometry(300, 200, 1, 1)), seaMat);
-    sea.rotation.x = -Math.PI / 2;
-    sea.position.set(0, SEA_Y, SEA_Z0 + 100);
-    sea.receiveShadow = false;
-    scene.add(sea);
-  }
-
-  /* ---------- diorama base + floors ---------- */
-  const ROOM = { x0: -2.2, x1: 2.2, z0: -1.75, z1: 1.35 };
-  const WALL_T = 0.22;
-  const WALL_H = 2.55;
-  const CUT_H = 0.26;
-
-  // model base slab (y: -0.5 .. 0)
-  {
-    const base = new THREE.Mesh(
-      track(new THREE.BoxGeometry(4.86, 0.5, 5.12)),
-      [slabSideMat, slabSideMat, slabSideMat, slabSideMat, slabSideMat, slabSideMat]
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    // 캔버스 위(v=1) = 데크에 붙은 안쪽, 캔버스 아래(v=0) = 바깥 먼 쪽
+    const lg = g.createLinearGradient(0, 0, 0, 256);
+    lg.addColorStop(0.0, 'rgba(150,196,222,0)');
+    lg.addColorStop(0.10, 'rgba(150,196,222,0.66)');
+    lg.addColorStop(0.45, 'rgba(166,206,228,0.58)');
+    lg.addColorStop(0.80, 'rgba(196,224,239,0.32)');
+    lg.addColorStop(1.0, 'rgba(214,234,244,0)');
+    g.fillStyle = lg;
+    g.fillRect(0, 0, 256, 256);
+    // 잔물결 (얇은 흰 선)
+    for (let i = 0; i < 3; i++) {
+      g.strokeStyle = 'rgba(255,255,255,0.55)';
+      g.lineWidth = 2;
+      g.beginPath();
+      const yy = 78 + i * 34;
+      for (let x = 26; x <= 230; x += 4) {
+        const y = yy + Math.sin(x * 0.075 + i * 1.7) * 4;
+        if (x === 26) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    // 좌우 끝은 부드럽게 사라지게
+    g.globalCompositeOperation = 'destination-in';
+    const hg = g.createLinearGradient(0, 0, 256, 0);
+    hg.addColorStop(0.0, 'rgba(0,0,0,0)');
+    hg.addColorStop(0.2, 'rgba(0,0,0,1)');
+    hg.addColorStop(0.8, 'rgba(0,0,0,1)');
+    hg.addColorStop(1.0, 'rgba(0,0,0,0)');
+    g.fillStyle = hg;
+    g.fillRect(0, 0, 256, 256);
+    const seaTex = track(new THREE.CanvasTexture(c));
+    seaTex.colorSpace = THREE.SRGBColorSpace;
+    const seaD = SCENE.sea.z1 - SCENE.sea.z0;
+    const seaMesh = new THREE.Mesh(
+      track(new THREE.PlaneGeometry(SCENE.sea.halfW * 2, seaD)),
+      track(new THREE.MeshBasicMaterial({ map: seaTex, transparent: true, depthWrite: false, toneMapped: false }))
     );
-    base.position.set(0, -0.25, 0.59);
+    seaMesh.rotation.x = -Math.PI / 2;
+    seaMesh.position.set(0, -0.01, (SCENE.sea.z0 + SCENE.sea.z1) / 2);
+    seaMesh.renderOrder = -1;
+    scene.add(seaMesh);
+  }
+
+  /* ---------- diorama plinth + floors ---------- */
+  const ROOM = SCENE.room;
+  const WALL_T = ROOM.wallT;
+  const WALL_H = ROOM.wallH;   // 낮은 돌출 벽 높이 (0.45~0.75 범위) — 평면도 스타일
+  const CUT_H = WALL_H;
+  const DECK = SCENE.deck;
+  const DOOR = SCENE.door;
+  const XO = ROOM.x1 + WALL_T;      // 외벽 바깥 반폭 (2.42)
+  const Z_BACK = ROOM.z0 - WALL_T;  // -1.97
+  const PLINTH_T = 0.16;
+  const PLINTH_D = DECK.z1 - Z_BACK;
+
+  // slender plinth (y: -0.16 .. 0) — bright warm stone, receives soft shadows
+  {
+    const base = new THREE.Mesh(track(new THREE.BoxGeometry(XO * 2, PLINTH_T, PLINTH_D)), slabSideMat);
+    base.position.set(0, -PLINTH_T / 2, (Z_BACK + DECK.z1) / 2);
     base.castShadow = true;
     base.receiveShadow = true;
     scene.add(base);
   }
-  // room wood floor (covers interior + under walls) : z -1.97 .. 1.46
+  // room wood floor (covers interior + under walls) : z Z_BACK .. 1.46
   {
-    const g = track(new THREE.PlaneGeometry(4.86, 3.43));
+    const g = track(new THREE.PlaneGeometry(XO * 2, 1.46 - Z_BACK));
     const m = new THREE.Mesh(g, floorMat);
     m.rotation.x = -Math.PI / 2;
-    m.position.set(0, 0.002, -0.255);
+    m.position.set(0, 0.002, (Z_BACK + 1.46) / 2);
     m.receiveShadow = true;
     scene.add(m);
   }
-  // threshold strip + deck : z 1.46 .. 3.16
+  // threshold strip + deck : z 1.56 .. DECK.z1
   {
-    const th = new THREE.Mesh(track(new THREE.BoxGeometry(4.86, 0.03, 0.12)), bronzeMat);
+    const th = new THREE.Mesh(track(new THREE.BoxGeometry(XO * 2, 0.03, 0.12)), bronzeMat);
     th.position.set(0, 0.012, 1.52);
     th.receiveShadow = true;
     scene.add(th);
-    const g = track(new THREE.PlaneGeometry(4.86, 1.6));
+    const g = track(new THREE.PlaneGeometry(XO * 2, DECK.z1 - DECK.z0));
     const m = new THREE.Mesh(g, deckMat);
     m.rotation.x = -Math.PI / 2;
-    m.position.set(0, 0.003, 2.36);
+    m.position.set(0, 0.003, (DECK.z0 + DECK.z1) / 2);
     m.receiveShadow = true;
     scene.add(m);
   }
 
-  /* ---------- walls (cutaway) ---------- */
+  /* ---------- walls : low extruded outline (architectural-plan style) ---------- */
   function addWall(w, h, d, x, y, z) {
-    // BoxGeometry groups: +x, -x, +y, -y, +z, -z
+    // BoxGeometry groups: +x, -x, +y(top cut cap), -y, +z, -z
     const mats = [wallMat, wallMat, cutMat, wallMat, wallMat, wallMat];
     const m = new THREE.Mesh(track(new THREE.BoxGeometry(w, h, d)), mats);
     m.position.set(x, y, z);
@@ -541,32 +547,25 @@ async function mountViewer3D(stageEl, opts = {}) {
     scene.add(m);
     return m;
   }
-  // back wall (-Z) : full width, full height
-  addWall(4.86, WALL_H, WALL_T, 0, WALL_H / 2, -1.86);
-  // left wall (-X)
-  addWall(WALL_T, WALL_H, 3.1, -2.315, WALL_H / 2, -0.2);
-  // front piers + lintel for sliding glass door (opening x -1.95 .. 1.95)
-  addWall(0.47, WALL_H, WALL_T, -2.185, WALL_H / 2, 1.46); // left pier (x -2.42..-1.95)
-  addWall(4.15, 0.2, WALL_T, 0.125, 2.45, 1.46); // lintel x -1.95..2.2 (cut at x=2.2)
-  // cutaway right wall stub (+X) : low cut, shows wall thickness (cut cap on top)
-  addWall(WALL_T, CUT_H, 3.32, 2.31, CUT_H / 2, -0.09); // x 2.2..2.42, z -1.75..1.57
-  addWall(0.25, CUT_H, WALL_T, 2.075, CUT_H / 2, 1.46); // front-right corner stub x 1.95..2.2
-  // skirting on left/back walls (subtle shadow line)
-  {
-    const sk = new THREE.Mesh(track(new THREE.BoxGeometry(0.03, 0.09, 3.1)), bedWoodMat);
-    sk.position.set(-2.19, 0.045, -0.2);
-    scene.add(sk);
-    const sk2 = new THREE.Mesh(track(new THREE.BoxGeometry(4.38, 0.09, 0.03)), bedWoodMat);
-    sk2.position.set(0, 0.045, -1.745);
-    scene.add(sk2);
-  }
+  // back wall (-Z) : full width
+  addWall(XO * 2, CUT_H, WALL_T, 0, CUT_H / 2, ROOM.z0 - WALL_T / 2);
+  // left wall (-X) : z ROOM.z0 .. ROOM.z1
+  addWall(WALL_T, CUT_H, ROOM.z1 - ROOM.z0, -(ROOM.x1 + WALL_T / 2), CUT_H / 2, (ROOM.z0 + ROOM.z1) / 2);
+  // right wall (+X) : same low height — the room reads as one closed plan outline
+  addWall(WALL_T, CUT_H, ROOM.z1 - ROOM.z0, (ROOM.x1 + WALL_T / 2), CUT_H / 2, (ROOM.z0 + ROOM.z1) / 2);
+  // front wall (z ROOM.z1 .. ROOM.z1+WALL_T): two low piers flanking the sliding-door opening
+  const PIER_W = XO - DOOR.x1; // 2.42 - 1.95 = 0.47
+  addWall(PIER_W, CUT_H, WALL_T, -(DOOR.x1 + PIER_W / 2), CUT_H / 2, ROOM.z1 + WALL_T / 2); // front-left pier x -2.42..-1.95
+  addWall(PIER_W, CUT_H, WALL_T, (DOOR.x1 + PIER_W / 2), CUT_H / 2, ROOM.z1 + WALL_T / 2);  // front-right pier x 1.95..2.42
 
-  /* ---------- sliding glass doors (dark bronze slim frame + glass) ---------- */
+  /* ---------- sliding glass doors : low extruded plan-style panels ---------- */
   {
     const doorGroup = new THREE.Group();
-    const H = 2.35;
+    const H = DOOR.h;            // 0.48 — 벽과 같은 낮은 돌출 높이 (상단 헤더 빔 없음)
     const frameD = 0.04;
-    const railW = 0.05;
+    const railW = DOOR.rail;     // 0.05
+    const span = DOOR.x1 - DOOR.x0;       // 3.9
+    const zMid = (DOOR.zA + DOOR.zB) / 2; // 1.44
     function addPanel(x0, x1, z) {
       const w = x1 - x0;
       const cx = (x0 + x1) / 2;
@@ -588,16 +587,16 @@ async function mountViewer3D(stageEl, opts = {}) {
       glass.renderOrder = 5;
       doorGroup.add(glass);
       // slim vertical handle bar
-      const hb = new THREE.Mesh(track(new THREE.BoxGeometry(0.022, 0.42, 0.03)), bronzeMat);
-      hb.position.set(x0 + railW + 0.07, 1.12, z + frameD / 2 + 0.02);
+      const hb = new THREE.Mesh(track(new THREE.BoxGeometry(0.022, 0.16, 0.03)), bronzeMat);
+      hb.position.set(x0 + railW + 0.07, H * 0.5, z + frameD / 2 + 0.02);
       doorGroup.add(hb);
     }
-    // panel A (fixed, left track) x -1.95 .. 0.02 ; panel B (slid open 0.42 → right track) x -0.40 .. 1.95
-    addPanel(-1.95, 0.02, 1.405);
-    addPanel(-0.40, 1.95, 1.475);
-    // bottom track rail
-    const trackBar = new THREE.Mesh(track(new THREE.BoxGeometry(3.9, 0.025, 0.13)), bronzeMat);
-    trackBar.position.set(0, 0.0125, 1.44);
+    // panel A (fixed, left track) DOOR.x0 .. 0.02 ; panel B (slid open 0.42 → right track) -0.40 .. DOOR.x1
+    addPanel(DOOR.x0, 0.02, DOOR.zA);
+    addPanel(-0.40, DOOR.x1, DOOR.zB);
+    // bottom track rail : spans the whole opening, ends flush with the two front piers
+    const trackBar = new THREE.Mesh(track(new THREE.BoxGeometry(span, 0.025, 0.13)), bronzeMat);
+    trackBar.position.set(0, 0.0125, zMid);
     doorGroup.add(trackBar);
     scene.add(doorGroup);
   }
@@ -654,8 +653,9 @@ async function mountViewer3D(stageEl, opts = {}) {
     scene.add(bed);
   }
 
-  /* ---------- hinoki tub (야외 우드 데크 위) ---------- */
-  const TUB = { x: 1.12, z: 2.28, R: 0.575, H: 0.78, N: 30 };
+  /* ---------- hinoki tub (야외 우드 데크 위 · 테라스 바깥쪽 중앙) ---------- */
+  const TUB = SCENE.tub;
+  const WATER_Y = TUB.H - 0.07;
   const waterTex = (() => {
     const c = document.createElement('canvas');
     c.width = 256; c.height = 256;
@@ -708,7 +708,7 @@ async function mountViewer3D(stageEl, opts = {}) {
     rim.castShadow = true; rim.receiveShadow = true;
     tub.add(rim);
     // bronze hoops
-    for (const hy of [0.2, 0.56]) {
+    for (const hy of [0.16, TUB.H - 0.17]) {
       const hoop = new THREE.Mesh(track(new THREE.TorusGeometry(0.606, 0.016, 8, 64)), bronzeMat);
       hoop.rotation.x = -Math.PI / 2;
       hoop.position.y = hy;
@@ -723,7 +723,7 @@ async function mountViewer3D(stageEl, opts = {}) {
     }));
     waterMesh = new THREE.Mesh(track(new THREE.CircleGeometry(WATER_R, 64)), waterMat);
     waterMesh.rotation.x = -Math.PI / 2;
-    waterMesh.position.y = 0.64;
+    waterMesh.position.y = WATER_Y;
     tub.add(waterMesh);
 
     // steam sprite texture
@@ -750,9 +750,9 @@ async function mountViewer3D(stageEl, opts = {}) {
       steamBase.rad[i] = 0.06 + r2() * 0.48;
       steamBase.phase[i] = r2();
       steamBase.speed[i] = 0.075 + r2() * 0.075;
-      steamBase.size[i] = 0.16 + r2() * 0.28;
+      steamBase.size[i] = 0.10 + r2() * 0.18;
       pos[i * 3] = Math.cos(steamBase.ang[i]) * steamBase.rad[i];
-      pos[i * 3 + 1] = 0.7 + steamBase.phase[i] * 1.2;
+      pos[i * 3 + 1] = WATER_Y + 0.04 + steamBase.phase[i] * 0.5;
       pos[i * 3 + 2] = Math.sin(steamBase.ang[i]) * steamBase.rad[i];
       alpha[i] = 0.2;
       size[i] = steamBase.size[i];
@@ -793,13 +793,13 @@ async function mountViewer3D(stageEl, opts = {}) {
     scene.add(tub);
   }
 
-  /* ---------- lights ---------- */
-  const hemi = new THREE.HemisphereLight(0x9db7d6, 0x4b3826, 0.8);
+  /* ---------- lights (bright, even studio lighting for a clean plan look) ---------- */
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xe6dccb, 1.25);
   scene.add(hemi);
 
-  const key = new THREE.DirectionalLight(0xffe0c2, 2.05);
-  key.position.set(5.2, 9.0, 7.2);
-  key.target.position.set(0, 0.4, 0.6);
+  const key = new THREE.DirectionalLight(0xfff2df, 1.75);
+  key.position.set(4.6, 9.0, 6.4);
+  key.target.position.set(0, 0.1, 0.8);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.left = -6.2;
@@ -813,23 +813,23 @@ async function mountViewer3D(stageEl, opts = {}) {
   scene.add(key);
   scene.add(key.target);
 
-  // cool rim from sea side
-  const rim = new THREE.DirectionalLight(0x86a7d6, 0.55);
-  rim.position.set(-4.5, 5.0, 9.0);
+  // soft cool fill from the sea side
+  const rim = new THREE.DirectionalLight(0x9fc0e2, 0.35);
+  rim.position.set(-4.5, 6.0, 8.0);
   scene.add(rim);
 
   // warm interior lamp (실내 간접조명 · 상상의 등기구 형상 없이 빛만)
-  const roomLight = new THREE.PointLight(0xffc690, 18, 10, 2);
-  roomLight.position.set(-0.25, 2.3, -0.35);
+  const roomLight = new THREE.PointLight(0xffc690, 5.0, 8, 2);
+  roomLight.position.set(-0.2, 1.4, -0.3);
   scene.add(roomLight);
 
-  const roomFill = new THREE.PointLight(0xffd9b0, 4.5, 7, 2);
-  roomFill.position.set(0.9, 1.7, 0.5);
+  const roomFill = new THREE.PointLight(0xffd9b0, 2.0, 6, 2);
+  roomFill.position.set(0.9, 1.1, 0.6);
   scene.add(roomFill);
 
   // warm tub glow (수면 반사)
-  const tubLight = new THREE.PointLight(0xffcf9d, 5.5, 5.5, 2);
-  tubLight.position.set(TUB.x, 1.75, TUB.z - 0.1);
+  const tubLight = new THREE.PointLight(0xffcf9d, 3.0, 4, 2);
+  tubLight.position.set(TUB.x, TUB.H + 0.5, TUB.z - 0.1);
   scene.add(tubLight);
 
   /* ---------- OrbitControls ---------- */
@@ -837,11 +837,13 @@ async function mountViewer3D(stageEl, opts = {}) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
+  controls.enableZoom = false; // 대표님 확정: 확대/축소 고정(핀치·힐 막음) — 전체 평면도가 딱 맞는 거리 유지
   controls.minDistance = 1.5;
   controls.maxDistance = 20;
-  controls.minPolarAngle = 0.12;
-  controls.maxPolarAngle = 1.53;
-  controls.rotateSpeed = 0.75;
+  // 좌우 회전(azimuth)은 자유, 수직 기울기는 0.15~0.95 rad 탑다운 범위로 제한 (벽 뒤/아래로 파고들지 않음)
+  controls.minPolarAngle = 0.15;
+  controls.maxPolarAngle = 0.95;
+  controls.rotateSpeed = 0.62;
   controls.zoomSpeed = 0.85;
   controls.target.set(...PRESETS.overview.target);
   camera.position.set(...PRESETS.overview.pos);
@@ -873,6 +875,45 @@ async function mountViewer3D(stageEl, opts = {}) {
   ro.observe(stageEl);
   resize();
 
+  /* ---------- plan labels : HTML overlay pinned to 3D anchors ---------- */
+  const labelsLayer = document.createElement('div');
+  labelsLayer.className = 'v3d-labels';
+  labelsLayer.setAttribute('aria-hidden', 'true');
+  stageEl.appendChild(labelsLayer);
+  const labelItems = (SCENE.labels || []).map((cfg) => {
+    const el = document.createElement('span');
+    el.className = 'v3d-label';
+    el.dataset.label = cfg.id;
+    el.dataset.kind = cfg.kind || 'room';
+    labelsLayer.appendChild(el);
+    return { cfg, el, v: new THREE.Vector3(cfg.anchor[0], cfg.anchor[1], cfg.anchor[2]), half: 40 };
+  });
+  const labelScratch = new THREE.Vector3();
+  let labelLang = null;
+  function refreshLabels() {
+    const raw = String(getLang() || 'ko');
+    const lang = ['ko', 'en', 'ja', 'zh'].includes(raw) ? raw : 'ko';
+    if (lang === labelLang) return;
+    labelLang = lang;
+    for (const it of labelItems) {
+      const t = it.cfg.text || {};
+      it.el.textContent = t[lang] || t.ko || it.cfg.id;
+      it.half = Math.ceil((it.el.offsetWidth || 72) / 2) + 2;
+    }
+  }
+  refreshLabels();
+  function updateLabels() {
+    for (const it of labelItems) {
+      labelScratch.copy(it.v).project(camera);
+      const x = (labelScratch.x * 0.5 + 0.5) * viewW;
+      const y = (-labelScratch.y * 0.5 + 0.5) * viewH;
+      // keep pills clear of the canvas edge, the top chip and the bottom preset bar
+      const on = labelScratch.z < 1 && x - it.half > 4 && x + it.half < viewW - 4 && y > 52 && y < viewH - 46;
+      it.el.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      it.el.style.opacity = on ? '1' : '0';
+    }
+  }
+
   /* ---------- preset tween ---------- */
   let tween = null;
   let activePreset = 'overview';
@@ -880,6 +921,11 @@ async function mountViewer3D(stageEl, opts = {}) {
     const p = PRESETS[name];
     if (!p) return false;
     activePreset = name;
+    // clear any leftover drag inertia so the preset lands on its exact pose
+    const wasDamping = controls.enableDamping;
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = wasDamping;
     if (instant) {
       tween = null;
       camera.position.set(p.pos[0], p.pos[1], p.pos[2]);
@@ -955,9 +1001,9 @@ async function mountViewer3D(stageEl, opts = {}) {
       const spread = steamBase.rad[i] * (0.3 + 0.7 * ph);
       const ang = steamBase.ang[i] + Math.sin(t * 0.22 + i) * 0.25;
       pos[i * 3] = Math.cos(ang) * spread + Math.sin(t * 0.5 + i * 1.7) * 0.035;
-      pos[i * 3 + 1] = 0.72 + ph * 1.3;
+      pos[i * 3 + 1] = (WATER_Y + 0.04) + ph * 0.5;
       pos[i * 3 + 2] = Math.sin(ang) * spread + Math.cos(t * 0.37 + i * 1.3) * 0.035;
-      al[i] = Math.pow(Math.sin(Math.PI * ph), 1.15) * 0.4;
+      al[i] = Math.pow(Math.sin(Math.PI * ph), 1.15) * 0.26;
       steamGeo.attributes.aSize.array[i] = steamBase.size[i] * (0.75 + 0.75 * ph);
     }
     steamGeo.attributes.position.needsUpdate = true;
@@ -983,11 +1029,10 @@ async function mountViewer3D(stageEl, opts = {}) {
     if (disposed) return;
     raf = requestAnimationFrame(tick);
     const t = Math.max(0, (now - clockStart) / 1000);
-    seaUniforms.uTime.value = t;
     if (frame % 2 === 0) paintWater(t);
     updateSteam(t);
     if (waterMesh) {
-      waterMesh.position.y = 0.64 + Math.sin(t * 0.9) * 0.0025;
+      waterMesh.position.y = WATER_Y + Math.sin(t * 0.9) * 0.0025;
     }
     if (tween) {
       const k = Math.min(1, (now - tween.t0) / tween.dur);
@@ -1000,6 +1045,7 @@ async function mountViewer3D(stageEl, opts = {}) {
       if (k >= 1) tween = null;
     }
     controls.update();
+    updateLabels();
     renderer.render(scene, camera);
     frame++;
   }
@@ -1008,6 +1054,11 @@ async function mountViewer3D(stageEl, opts = {}) {
   /* ---------- controller ---------- */
   const controller = {
     libSource,
+    sceneId: SCENE.id,
+    variantId: SCENE.variantId,
+    variants: SCENE.variantIds,
+    labelIds: labelItems.map((it) => it.cfg.id),
+    refreshLabels,
     presets: Object.keys(PRESETS),
     presetTo,
     get activePreset() { return activePreset; },
@@ -1017,6 +1068,8 @@ async function mountViewer3D(stageEl, opts = {}) {
         target: controls.target.toArray().map((n) => +n.toFixed(3)),
         fov: +camera.fov.toFixed(1),
         preset: activePreset,
+        polar: +controls.getPolarAngle().toFixed(3),
+        azimuth: +controls.getAzimuthalAngle().toFixed(3),
       };
     },
     get isTweening() { return !!tween; },
@@ -1044,6 +1097,7 @@ async function mountViewer3D(stageEl, opts = {}) {
       try { renderer.dispose(); } catch (_) {}
       try { renderer.forceContextLoss(); } catch (_) {}
       if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+      if (labelsLayer.parentNode) labelsLayer.parentNode.removeChild(labelsLayer);
     },
     get disposed() { return disposed; },
     get contextLost() { return contextLost; },
@@ -1052,5 +1106,5 @@ async function mountViewer3D(stageEl, opts = {}) {
 }
 
   // 클래식 스크립트로 노출 (file:// 더블클릭·로컬 서버 모두에서 lazy 로드 가능)
-  window.HKSViewer3D = { mountViewer3D, getLibSource };
+  window.HKSViewer3D = { mountViewer3D, getLibSource, scenes: ROOM3D_SCENES };
 })();
